@@ -611,47 +611,9 @@
 
     function buildAvatarUrl(charObj) {
       if (!charObj || charObj.isDefaultPlayer) return makeDefaultPlayerAvatar();
-
-      // Original 16-bit portrait sprites for the two central, contrasting characters.
-      const customPortraits = {
-        ranzou: `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges">
-          <rect width="64" height="64" fill="#172a25"/>
-          <path fill="#090f12" d="M10 64V27L14 12 25 5 42 6 54 17 58 34V64H49L47 47H17L15 64Z"/>
-          <path fill="#171d20" d="M13 25L18 12 29 7 42 9 52 19 54 34 48 29 44 19 34 16 25 20 19 34Z"/>
-          <path fill="#d9b28e" d="M21 24L27 18H40L47 25V41L41 49H27L20 41Z"/>
-          <path fill="#b98769" d="M20 31H23V41H20ZM44 31H47V41H44Z"/>
-          <path fill="#090f12" d="M20 23L27 16 42 16 49 24 44 26 40 22 29 22 24 28Z"/>
-          <path fill="#11191b" d="M25 31H31V34H25ZM37 31H43V34H37Z"/>
-          <path fill="#d7e5bd" d="M27 31H30V32H27ZM39 31H42V32H39Z"/>
-          <path fill="#141719" d="M31 39H37V41H31Z"/>
-          <path fill="#0c1215" d="M17 44L25 48 32 52 39 48 48 44 54 64H10Z"/>
-          <path fill="#243c31" d="M28 49H36L39 64H25Z"/>
-          <path fill="#b5d86c" d="M30 52H34V57H30Z"/>
-          <path fill="#090f12" d="M15 29L19 43 23 50 19 64H12V42Z M49 29L45 44 42 51 46 64H53V42Z"/>
-          <path fill="#354b3c" d="M8 61H56V64H8Z"/>
-        </svg>`,
-        shin: `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges">
-          <rect width="64" height="64" fill="#172a25"/>
-          <path fill="#080d12" d="M9 64V25L14 11 27 5 44 7 54 17 57 34V64H48L46 47H18L16 64Z"/>
-          <path fill="#303b46" d="M13 23L18 11 29 6 44 8 52 18 53 29 47 25 43 16 30 14 20 21 18 34Z"/>
-          <path fill="#d7b996" d="M21 24L28 18H41L47 25V41L41 49H27L20 41Z"/>
-          <path fill="#b48c70" d="M20 32H23V41H20ZM44 32H47V41H44Z"/>
-          <path fill="#202b35" d="M19 24L25 15 42 14 49 23 43 24 39 20 28 20 23 28Z"/>
-          <path fill="#101820" d="M25 31H31V33H25ZM37 31H43V33H37Z"/>
-          <path fill="#d8e2dc" d="M27 31H30V32H27ZM39 31H42V32H39Z"/>
-          <path fill="#171c22" d="M32 38H38V40H32Z"/>
-          <path fill="#101820" d="M17 44L25 48 32 52 39 48 48 44 54 64H10Z"/>
-          <path fill="#283746" d="M24 49H40L43 64H21Z"/>
-          <path fill="#b94d48" d="M30 51H34V58H30Z"/>
-          <path fill="#080d12" d="M15 29L19 43 23 50 19 64H12V42Z M49 29L45 44 42 51 46 64H53V42Z"/>
-          <path fill="#536273" d="M8 61H56V64H8Z"/>
-        </svg>`
-      };
-      if (customPortraits[charObj.id]) {
-        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(customPortraits[charObj.id]);
-      }
       const base = `https://api.dicebear.com/9.x/pixel-art/svg?seed=${encodeURIComponent(charObj.seed)}`;
-      return charObj.avatarParams ? `${base}&${charObj.avatarParams}` : base;
+      const style = 'backgroundColor=17231f&backgroundType=solid&glassesProbability=0&hatProbability=0&accessoriesProbability=0&beardProbability=0';
+      return charObj.avatarParams ? `${base}&${style}&${charObj.avatarParams}` : `${base}&${style}`;
     }
 
     /**
