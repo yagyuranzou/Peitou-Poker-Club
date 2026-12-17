@@ -1953,7 +1953,8 @@
         allIn: false,
         streetBet: 0,
         totalContribution: 0,
-        actedThisStreet: false
+        actedThisStreet: false,
+        raiseLocked: false
       });
       pushPokerLog(`${nextNpc.name} 坐上了牌桌。`);
     }
@@ -1977,7 +1978,8 @@
         allIn: false,
         streetBet: 0,
         totalContribution: 0,
-        actedThisStreet: false
+        actedThisStreet: false,
+        raiseLocked: false
       };
 
       const npcSeats = pokerState.opponents.map(npc => ({
@@ -1995,7 +1997,8 @@
         allIn: false,
         streetBet: 0,
         totalContribution: 0,
-        actedThisStreet: false
+        actedThisStreet: false,
+        raiseLocked: false
       }));
 
       pokerState.seats = [playerSeat, ...npcSeats];
@@ -2070,6 +2073,7 @@
         s.streetBet = 0;
         s.totalContribution = 0;
         s.actedThisStreet = false;
+        s.raiseLocked = false;
       }
 
       const sbIdx = nextSeatFrom(pokerState.dealerIdx, s => s.stack > 0);
@@ -2245,6 +2249,7 @@
         pushPokerLog(`${seat.name} FOLD`);
       } else if (action === 'check') {
         seat.actedThisStreet = true;
+        seat.raiseLocked = true;
         pushPokerLog(`${seat.name} CHECK`);
       } else if (action === 'call') {
         const pay = Math.min(seat.stack, toCall);
@@ -2253,6 +2258,7 @@
         seat.totalContribution += pay;
         if (seat.stack === 0) seat.allIn = true;
         seat.actedThisStreet = true;
+        seat.raiseLocked = true;
         pokerState.pot += pay;
         if (seat.isHuman) {
           saveData.chips = seat.stack;
@@ -2260,6 +2266,7 @@
         }
         pushPokerLog(`${seat.name} CALL ${pay}${seat.allIn ? ' (ALL-IN)' : ''}`);
       } else if (action === 'raise' || action === 'allin') {
+        if (seat.raiseLocked) return;
         let targetTotal = desiredRaiseTo;
         const minTarget = pokerState.currentBet > 0
           ? pokerState.currentBet + pokerState.minRaiseIncrement
@@ -2311,12 +2318,14 @@
             for (const other of pokerState.seats) {
               if (other !== seat && !other.folded && !other.allIn) {
                 other.actedThisStreet = false;
+                other.raiseLocked = false;
               }
             }
           }
           pokerState.currentBet = seat.streetBet;
         }
         seat.actedThisStreet = true;
+        seat.raiseLocked = true;
         if (seat.isHuman) {
           saveData.chips = seat.stack;
           persistSave();
@@ -2530,8 +2539,8 @@
       document.getElementById('btn-act-check').disabled = !isHumanTurn || toCall > 0;
       document.getElementById('btn-act-call').disabled = !isHumanTurn || toCall === 0;
       document.getElementById('btn-act-call').textContent = toCall > 0 ? `CALL ${Math.min(human.stack, toCall)}` : 'CALL';
-      document.getElementById('btn-act-raise').disabled = !isHumanTurn || (human && human.stack <= toCall);
-      document.getElementById('btn-act-allin').disabled = !isHumanTurn || (human && human.stack <= 0);
+      document.getElementById('btn-act-raise').disabled = !isHumanTurn || (human && (human.stack <= toCall || human.raiseLocked));
+      document.getElementById('btn-act-allin').disabled = !isHumanTurn || (human && (human.stack <= 0 || human.raiseLocked));
 
       const rebuyBtn = document.getElementById('btn-rebuy');
       if (pokerState.stage === 'BUSTED' || (human && human.stack <= 0)) {
@@ -2552,7 +2561,7 @@
       }
 
       document.querySelectorAll('[data-raise-preset]').forEach(presetBtn => {
-        presetBtn.disabled = !isHumanTurn || !human || human.stack <= toCall;
+        presetBtn.disabled = !isHumanTurn || !human || human.stack <= toCall || human.raiseLocked;
       });
 
       const pokerLog = document.getElementById('poker-log');
