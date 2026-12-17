@@ -2371,7 +2371,7 @@
       const potOdds = toCall > 0 ? toCall / Math.max(1, pokerState.pot + toCall) : 0;
 
       if (toCall === 0) {
-        if (effective > 0.68 && Math.random() < ai.aggression && seat.stack > 50) {
+        if (!seat.raiseLocked && effective > 0.68 && Math.random() < ai.aggression && seat.stack > 50) {
           const raiseTo = Math.min(seat.stack, Math.max(50, Math.round((pokerState.pot * 0.5 + 50) / 25) * 25));
           return { type: 'raise', amount: raiseTo };
         }
@@ -2382,12 +2382,12 @@
         return { type: 'fold' };
       }
 
-      if (effective > 0.78 && Math.random() < ai.aggression * 0.7 && seat.stack > toCall + 50) {
+      if (!seat.raiseLocked && effective > 0.78 && Math.random() < ai.aggression * 0.7 && seat.stack > toCall + 50) {
         const raiseTo = seat.streetBet + Math.min(seat.stack, toCall + 100);
         return { type: 'raise', amount: raiseTo };
       }
 
-      if (toCall >= seat.stack && effective > 0.72 && Math.random() < ai.risk) {
+      if (!seat.raiseLocked && toCall >= seat.stack && effective > 0.72 && Math.random() < ai.risk) {
         return { type: 'allin' };
       }
 
