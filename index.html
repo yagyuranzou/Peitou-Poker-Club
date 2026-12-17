@@ -2283,6 +2283,7 @@
           seat.totalContribution += pay;
           if (seat.stack === 0) seat.allIn = true;
           seat.actedThisStreet = true;
+          seat.raiseLocked = true;
           pokerState.pot += pay;
           if (seat.isHuman) {
             saveData.chips = seat.stack;
