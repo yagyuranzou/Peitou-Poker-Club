@@ -227,6 +227,90 @@
     ::-webkit-scrollbar-track { background: #050805; }
     ::-webkit-scrollbar-thumb { background: #1b5e2e; border-radius: 3px; }
     ::-webkit-scrollbar-thumb:hover { background: #33ff66; }
+
+    /* ChatGPT optimized build: keyboard focus, compact turn feedback, mobile controls */
+    :focus-visible { outline: 2px solid var(--amber) !important; outline-offset: 3px; }
+    button, input { touch-action: manipulation; }
+    button { -webkit-tap-highlight-color: transparent; }
+    #poker-turn-status {
+      min-height: 38px; padding: 8px 11px; display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      border: 1px solid rgba(51,255,102,.3); border-radius: 5px;
+      background: rgba(5,12,7,.92); color: var(--text-soft); font-size: 11px;
+    }
+    #poker-turn-status.is-your-turn { border-color: var(--amber); color: var(--amber); }
+    #poker-turn-status .turn-hint { color: rgba(200,247,210,.68); font-size: 10px; }
+    #poker-log > div { overflow-wrap: anywhere; border-bottom: 1px solid rgba(27,94,46,.2); padding: 2px 0; }
+    @media (max-width: 640px) {
+      #poker-container .btn-term { min-height: 38px; }
+      #raise-amount-input { min-height: 38px; }
+      #poker-npc-seats { grid-template-columns: minmax(0,1fr) !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
+    /* PPAC GBA / Emerald-inspired visual pass */
+    :root {
+      --gba-ink:#182b24; --gba-deep:#203e32; --gba-leaf:#5c9a59;
+      --gba-mint:#b9d8a0; --gba-paper:#e5e6bb; --gba-shadow:#354b3c;
+      --gba-gold:#d7a94b; --gba-blue:#6d9eaa;
+    }
+    html,body { background:#172a25; color:#e5e6bb; font-family:'VT323','JetBrains Mono',monospace; font-size:18px; }
+    .glow,.glow-amber { text-shadow:none; }
+    .panel { background:#314b3b; border:3px solid #172a25; border-radius:0!important;
+      box-shadow:inset 0 0 0 2px #829b68, 4px 4px 0 #101c19; }
+    .btn-term { border:2px solid #182b24; border-radius:0; background:#d9dfae; color:#263a2d;
+      box-shadow:inset 2px 2px #f3f0c9,inset -2px -2px #83956d,2px 2px 0 #14221d;
+      font-family:'VT323',monospace;font-size:20px;letter-spacing:.03em; }
+    .btn-term:hover:not(:disabled) { background:#f1e8a7;color:#182b24;box-shadow:inset 2px 2px #fff4c6,inset -2px -2px #b18a42,2px 2px 0 #14221d; }
+    .btn-amber,.btn-amber:hover:not(:disabled) { background:#d8b65c;color:#342c1c;border-color:#182b24; }
+    .unified-room-box { height:410px; image-rendering:pixelated; }
+    .scene-hotspot { border:2px solid transparent;border-radius:0;background:transparent; }
+    .scene-hotspot:hover,.scene-hotspot:focus-visible { border:2px solid #f2e6a0;background:rgba(242,230,160,.12);box-shadow:none; }
+    .scene-hotspot.amber-zone { border-color:transparent; }
+    .avatar-token { width:44px;height:52px;padding:1px;border:2px solid #172a25;border-radius:0;background:#d7dcae;
+      box-shadow:2px 2px 0 #101c19;image-rendering:pixelated; }
+    @media(min-width:640px){.avatar-token{width:50px;height:58px}}
+    .avatar-token img { border-radius:0!important; image-rendering:pixelated; }
+    .avatar-token:hover,.avatar-token:focus-visible { transform:translate(-50%,-50%) translateY(-3px)!important;border-color:#f4e9a5;box-shadow:2px 4px 0 #101c19; }
+    .pixel-scene-img { image-rendering:pixelated; }
+    .crt-overlay { opacity:.07;background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(14,28,23,.2) 4px); }
+    #scene-container > div:first-child { background:#243c31!important;border-color:#829b68!important; }
+    #scene-container .unified-room-box { border-top:2px solid #172a25; }
+    #persistent-club-log { background:#243c31;border:2px solid #172a25;border-radius:0;box-shadow:2px 2px 0 #101c19; }
+    .club-bottom-log-box { font-family:'VT323',monospace;font-size:17px; }
+    #dialogue-modal { background:rgba(8,19,17,.78); }
+    #dialogue-modal > div { max-width:620px;padding:10px;background:#d9dfae;border:4px solid #172a25;border-radius:0;
+      box-shadow:inset 0 0 0 3px #829b68,6px 6px 0 rgba(0,0,0,.55);color:#24372d;gap:9px; }
+    #dlg-avatar { width:64px;height:64px;border:3px solid #172a25!important;border-radius:0;background:#b7c895; }
+    #dlg-speaker { color:#203b2d!important;font-family:'VT323',monospace;font-size:27px;text-shadow:none; }
+    #dlg-sub { color:#52684d!important;font-family:'VT323',monospace;font-size:17px; }
+    #dlg-text { background:#f0edc9!important;border:3px solid #263b30!important;border-radius:0!important;
+      color:#24372d!important;min-height:106px;padding:13px!important;font-family:'VT323',monospace;font-size:23px;line-height:1.15; }
+    #dlg-counter { color:#52684d!important;font-family:'VT323',monospace;font-size:17px; }
+    #dialogue-modal .btn-term { min-height:38px; }
+    .gba-dialog-caret { color:#314b3b;animation:gbaBlink .8s steps(2,end) infinite; }
+    @keyframes gbaBlink { 50%{opacity:0} }
+    .gba-nameplate { display:inline-block;padding:1px 8px;background:#314b3b;color:#f0edc9;border:2px solid #172a25; }
+    #club-journal-modal { background:rgba(8,19,17,.82); }
+    #club-journal-modal .journal-shell { width:min(680px,100%);max-height:82vh;overflow:auto;background:#d9dfae;color:#24372d;
+      border:4px solid #172a25;box-shadow:inset 0 0 0 3px #829b68,6px 6px 0 rgba(0,0,0,.55);padding:12px; }
+    .journal-entry { display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:9px 4px;border-bottom:2px solid #a4b58a; }
+    .journal-entry img { width:44px;height:48px;object-fit:cover;image-rendering:pixelated;border:2px solid #263b30;background:#b7c895; }
+    .journal-entry .j-name { font:24px 'VT323',monospace;color:#203b2d; }
+    .journal-entry .j-meta { font:16px 'VT323',monospace;color:#52684d; }
+    .journal-entry .j-quote { font:18px 'VT323',monospace;color:#344b39; }
+    .journal-tab { padding:5px 12px;border:2px solid #263b30;background:#c3d09c;color:#24372d;font:20px 'VT323',monospace; }
+    .journal-tab.active { background:#314b3b;color:#f0edc9; }
+    @media(max-width:639px) {
+      .unified-room-box { height:430px; }
+      #dialogue-modal { padding:10px;align-items:flex-end; }
+      #dialogue-modal > div { padding:9px; }
+      #dlg-text { font-size:21px;min-height:112px; }
+      .journal-entry { grid-template-columns:42px 1fr auto;gap:7px; }
+      .journal-entry img { width:40px;height:44px; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -236,7 +320,7 @@
   <!-- 俱樂部標題畫面（無大門視覺與熱區） -->
   <section id="entrance-view" class="relative flex-1 flex flex-col justify-between overflow-hidden bg-[#050805]">
     <div class="relative z-20 max-w-5xl w-full mx-auto px-4 pt-6 flex items-center justify-between text-xs text-[#c8f7d2]/80">
-      <span>PPAC // VIRTUAL CHIPS ONLY</span>
+      <span>PPAC // VIRTUAL CHIPS ONLY · OPTIMIZED BUILD 2.0</span>
       <span id="entrance-chip-preview" class="text-[#ffb000] font-bold">CHIPS: 5,000</span>
     </div>
 
@@ -285,6 +369,7 @@
           <span class="px-2.5 py-1 rounded border border-[#ffb000]/70 bg-[#140e03] text-[#ffb000] font-bold">
             CHIPS: <span id="hud-chips">5,000</span>
           </span>
+          <button id="btn-open-journal" type="button" class="btn-term text-xs py-1 px-2.5">JOURNAL</button>
           <button id="btn-toggle-vibe" type="button" class="btn-term text-xs py-1 px-2.5">
             VIBE: <span id="hud-vibe">CAFE</span>
           </button>
@@ -391,7 +476,11 @@
             </div>
           </div>
 
-          <!-- 3 位 NPC 座位（含完整人物介紹） -->
+          <div id="poker-turn-status" role="status" aria-live="polite">
+            <span>等待牌局開始。</span><span class="turn-hint">YOUR TABLE / 25—50</span>
+          </div>
+
+          <!-- 3 位 NPC 座位（人物透過互動逐步認識） -->
           <div id="poker-npc-seats" class="grid grid-cols-1 md:grid-cols-3 gap-2 shrink-0"></div>
 
           <!-- 公共牌與牌桌訊息 -->
@@ -455,6 +544,19 @@
     </main>
   </div>
 
+  <!-- 角色圖鑑 / CLUB JOURNAL -->
+  <div id="club-journal-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-3">
+    <section class="journal-shell">
+      <div class="flex items-center justify-between gap-2 border-b-2 border-[#829b68] pb-2">
+        <div><div class="j-name">CLUB JOURNAL</div><div class="j-meta">PEITOU POKER ASCII CLUB / FIELD NOTES</div></div>
+        <button id="btn-close-journal" class="btn-term">CLOSE</button>
+      </div>
+      <div class="flex gap-2 py-3"><button class="journal-tab active" data-journal-tab="people">PEOPLE</button><button class="journal-tab" data-journal-tab="history">RECENT TALKS</button></div>
+      <div id="journal-content" class="min-h-[180px]"></div>
+      <div class="j-meta pt-2">A record of the people and moments you have discovered.</div>
+    </section>
+  </div>
+
   <!-- 對話視窗 Modal -->
   <div id="dialogue-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
     <div class="panel rounded-lg w-full max-w-lg p-5 flex flex-col gap-4">
@@ -497,19 +599,9 @@
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
-    function makeDefaultPlayerAvatar() {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-        <rect width="64" height="64" fill="#071009"/>
-        <rect x="2" y="2" width="60" height="60" fill="none" stroke="#33ff66" stroke-width="2" opacity="0.7"/>
-        <circle cx="32" cy="24" r="10" fill="#1b5e2e" stroke="#33ff66" stroke-width="1.5"/>
-        <path d="M16 52 C16 40 48 40 48 52 Z" fill="#1b5e2e" stroke="#33ff66" stroke-width="1.5"/>
-      </svg>`;
-      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-    }
-
     function buildAvatarUrl(charObj) {
       if (!charObj || charObj.isDefaultPlayer) return makeDefaultPlayerAvatar();
-      const base = `https://api.dicebear.com/9.x/pixel-art/svg?seed=${encodeURIComponent(charObj.seed)}`;
+      const base = `https://api.dicebear.com/9.x/pixel-art/svg?seed=${encodeURIComponent(charObj.seed || 'PPAC-PLAYER-1')}`;
       return charObj.avatarParams ? `${base}&${charObj.avatarParams}` : base;
     }
 
@@ -526,7 +618,7 @@
         quote: 'NO PATTERN. NO MERCY.',
         preferredRooms: ['counter', 'lounge'],
         seed: 'ppac-ranzou-y-founder-v3',
-        avatarParams: `skinColor=f5cfa0,eac393&hair=long14&hairColor=181c20&clothing=variant06&clothingColor=121614&${MALE_CLEAN_MOUTH}`,
+        avatarParams: `skinColor=c99572,b98769&hair=long14&hairColor=101719&clothing=variant06&clothingColor=111916,263b2c&${MALE_CLEAN_MOUTH}`,
         ai: { risk: 0.85, aggression: 0.82, bluff: 0.65, stability: 0.25 },
         lines: [
           'You walked past the neon without blinking—good, this place wasn\'t built for tourists.',
@@ -554,7 +646,7 @@
         quote: 'WHY RISK WHAT YOU ALREADY HAVE?',
         preferredRooms: ['counter', 'lounge'],
         seed: 'ppac-tkse-housekeeper-v3',
-        avatarParams: `skinColor=e6be92,d9ad7e&hair=short01&hairColor=1b1817&clothing=variant02&clothingColor=232a25&${MALE_CLEAN_MOUTH}`,
+        avatarParams: `skinColor=d5aa85,c49370&hair=short01&hairColor=171a1c&clothing=variant02&clothingColor=202a29,48534c&${MALE_CLEAN_MOUTH}`,
         ai: { risk: 0.25, aggression: 0.28, bluff: 0.12, stability: 0.88 },
         lines: [
           '今日も静かだな……急ぐ必要はない、湯気が出るまで待てばいい。',
@@ -582,7 +674,7 @@
         quote: 'IT\'S NOT THAT DEEP.',
         preferredRooms: ['listening', 'lounge'],
         seed: 'ppac-kusg-floating-v3',
-        avatarParams: `skinColor=f5cfa0,eac393&hair=short12&hairColor=3a332d&clothing=variant04&clothingColor=2e3d36&${MALE_CLEAN_MOUTH}`,
+        avatarParams: `skinColor=e0b58f,c99572&hair=short12&hairColor=292b31&clothing=variant04&clothingColor=26323a,53616a&${MALE_CLEAN_MOUTH}`,
         ai: { risk: 0.52, aggression: 0.45, bluff: 0.28, stability: 0.92 },
         lines: [
           'Hmm, it\'s really not that deep—just let the sound drift around for a bit.',
@@ -610,7 +702,7 @@
         quote: 'SOME DAYS YOU JUST CALL.',
         preferredRooms: ['smoking', 'lounge'],
         seed: 'ppac-eric-bluemonday-v3',
-        avatarParams: `skinColor=e6be92,f1cfa8&hair=short05&hairColor=1c1a19&clothing=variant03&clothingColor=1b2229&${MALE_CLEAN_MOUTH}`,
+        avatarParams: `skinColor=c99572,b98769&hair=short05&hairColor=151719&clothing=variant03&clothingColor=171e27,34414e&${MALE_CLEAN_MOUTH}`,
         ai: { risk: 0.42, aggression: 0.36, bluff: 0.2, stability: 0.35 },
         lines: [
           '...Yeah. Some days the air just feels heavier than usual.',
@@ -666,7 +758,7 @@
         quote: 'EVERYBODY KNOWS THE CHORUS.',
         preferredRooms: ['listening', 'smoking'],
         seed: 'ppac-ly13-outlaw-v3',
-        avatarParams: `skinColor=e6be92,d9ad7e&hair=short10&hairColor=241e1b&clothing=variant05&clothingColor=2b1d24&${MALE_CLEAN_MOUTH}`,
+        avatarParams: `skinColor=d5aa85,c49370&hair=short10&hairColor=211a1d&clothing=variant05&clothingColor=30202a,68404a&${MALE_CLEAN_MOUTH}`,
         ai: { risk: 0.64, aggression: 0.66, bluff: 0.45, stability: 0.58 },
         lines: [
           'That bassline has hook written all over it—even the walls know the chorus.',
@@ -694,7 +786,7 @@
         quote: 'YOUR HAND IS BORING.',
         preferredRooms: ['counter', 'smoking'],
         seed: 'ppac-c-artcritic-v3',
-        avatarParams: `skinColor=f5cfa0,eac393&hair=short08&hairColor=f0c84b&clothing=variant01&clothingColor=3b2d18&${MALE_CLEAN_MOUTH}`,
+        avatarParams: `skinColor=d6ad8a,c18c68&hair=short08&hairColor=d6a92e&clothing=variant01&clothingColor=302819,75602c&${MALE_CLEAN_MOUTH}`,
         ai: { risk: 0.78, aggression: 0.88, bluff: 0.62, stability: 0.4 },
         lines: [
           'Bold choice walking in here with that expression—unfortunately, it\'s derivative.',
@@ -725,7 +817,7 @@
         quote: 'CALCULATE BEFORE YOU COMMIT.',
         isHidden: true,
         seed: 'ppac-stephen-ledger-v3',
-        avatarParams: `skinColor=f5cfa0,ffdbac&hair=short02&hairColor=2b2623&clothing=variant02&clothingColor=1b232b&${MALE_CLEAN_MOUTH}`,
+        avatarParams: `skinColor=e0b58f,c99572&hair=short02&hairColor=242629&clothing=variant02&clothingColor=171f2a,394657&${MALE_CLEAN_MOUTH}`,
         ai: { risk: 0.35, aggression: 0.42, bluff: 0.16, stability: 0.94 },
         lines: [
           'Every number leaves a ledger, even when people pretend it doesn\'t count.',
@@ -753,7 +845,7 @@
         quote: 'TEST THE LIMIT UNTIL IT CLICKS.',
         isHidden: true,
         seed: 'ppac-br-breaker-v3',
-        avatarParams: `skinColor=eac393,f5cfa0&hair=short14&hairColor=1e2421&clothing=variant04&clothingColor=17261f&${MALE_CLEAN_MOUTH}`,
+        avatarParams: `skinColor=c99572,b98769&hair=short14&hairColor=18221f&clothing=variant04&clothingColor=17251f,3e5947&${MALE_CLEAN_MOUTH}`,
         ai: { risk: 0.9, aggression: 0.85, bluff: 0.72, stability: 0.2 },
         lines: [
           'Everything trips eventually if you feed enough current into a tight loop.',
@@ -781,7 +873,7 @@
         quote: 'STILLNESS ANSWERS NOISE.',
         isHidden: true,
         seed: 'ppac-shin-antithesis-v3',
-        avatarParams: `skinColor=f5cfa0,e6be92&hair=short03&hairColor=14171a&clothing=variant06&clothingColor=1e2226&${MALE_CLEAN_MOUTH}`,
+        avatarParams: `skinColor=d2ad8e,b98d70&hair=short03&hairColor=111820&clothing=variant06&clothingColor=1a222d,46505f&${MALE_CLEAN_MOUTH}`,
         ai: { risk: 0.48, aggression: 0.58, bluff: 0.25, stability: 0.9 },
         lines: [
           'Mirror images look identical until you realize every angle is reversed.',
@@ -837,7 +929,7 @@
       id: 'barista',
       name: 'BARTENDER',
       seed: 'ppac-house-barista-v2',
-      avatarParams: `skinColor=f5cfa0,eac393&hair=short07&hairColor=241b15&clothing=variant01&clothingColor=1e272e&${MALE_CLEAN_MOUTH}`,
+      avatarParams: `skinColor=d5aa85,c49370&hair=short07&hairColor=211a17&clothing=variant01&clothingColor=202a32,4a5c65&${MALE_CLEAN_MOUTH}`,
       lines: [
         'Welcome in. Coffee machine is hot, bar lights are low.',
         'I just pour the drinks and wipe the counter—the real stories are at the tables.',
@@ -970,7 +1062,9 @@
         talkCounts: {},
         revealedNames: {},
         metHidden: {},
-        unlockedOffice: false
+        unlockedOffice: false,
+        encounterCounts: {},
+        dialogueHistory: {}
       };
     }
 
@@ -987,6 +1081,8 @@
           talkCounts: parsed.talkCounts && typeof parsed.talkCounts === 'object' ? parsed.talkCounts : {},
           revealedNames: parsed.revealedNames && typeof parsed.revealedNames === 'object' ? parsed.revealedNames : {},
           metHidden: parsed.metHidden && typeof parsed.metHidden === 'object' ? parsed.metHidden : {},
+          encounterCounts: parsed.encounterCounts && typeof parsed.encounterCounts === 'object' ? parsed.encounterCounts : {},
+          dialogueHistory: parsed.dialogueHistory && typeof parsed.dialogueHistory === 'object' ? parsed.dialogueHistory : {},
           unlockedOffice: Boolean(parsed.unlockedOffice)
         };
       } catch {
@@ -1538,7 +1634,6 @@
           >
             <img
               src="${buildAvatarUrl(charObj)}"
-              onerror="this.onerror=null;this.src='${makeSvgFallback(charObj.name, isOrange ? '#ff8800' : '#33ff66')}'"
               alt=""
               class="w-full h-full object-cover rounded-[5px] pixel-img pointer-events-none"
             />
@@ -1556,7 +1651,6 @@
         >
           <img
             src="${buildAvatarUrl(BARISTA_CHAR)}"
-            onerror="this.onerror=null;this.src='${makeSvgFallback('BT', '#66f0ff')}'"
             alt=""
             class="w-full h-full object-cover rounded-[5px] pixel-img pointer-events-none"
           />
@@ -1617,6 +1711,7 @@
      * 6. 對話系統（非牌桌：超過 5 句即第 6 句起揭曉名字；牌桌：不含自我介紹；亦可顯示牌桌 LOG）
      */
     const dlgModal = document.getElementById('dialogue-modal');
+    let activeJournalTab = 'people';
     let activeDlg = null;
 
     function openDialogueModal(charObj, opts = {}) {
@@ -1626,17 +1721,17 @@
       const isOrange = Boolean(charObj.isHidden);
 
       const avatarImg = document.getElementById('dlg-avatar');
-      avatarImg.onerror = () => {
-        avatarImg.onerror = null;
-        avatarImg.src = makeSvgFallback(charObj.name, isOrange ? '#ff8800' : (isLogModal ? '#66f0ff' : '#33ff66'));
-      };
+      avatarImg.onerror = null;
       avatarImg.src = buildAvatarUrl(charObj);
       avatarImg.style.borderColor = isOrange ? '#ff8800' : (isLogModal ? '#66f0ff' : '#33ff66');
 
-      let pool = charObj.lines;
+      const roomKey = isPokerTalk ? 'poker' : (currentRoom || 'counter');
+      const scenePool = SCENE_DIALOGUE[charObj.id]?.[roomKey] || [];
+      const originalPool = charObj.lines || [];
+      let pool = scenePool.length ? scenePool : originalPool;
       if (isPokerTalk) {
-        const filtered = charObj.lines.filter(line => !/call me|name's|i'm |ich bin|stephen mein name|the name is/i.test(line));
-        pool = filtered.length > 0 ? filtered : charObj.lines.slice(0, 5);
+        const filtered = originalPool.filter(line => !/call me|name's|i'm |ich bin|stephen mein name|the name is/i.test(line));
+        pool = scenePool.length ? scenePool : (filtered.length > 0 ? filtered : originalPool.slice(0, 5));
       }
 
       activeDlg = {
@@ -1649,6 +1744,16 @@
         pool,
         lineIdx: 0
       };
+
+      if (!isLogModal && !noIntro) {
+        const id = charObj.id;
+        saveData.encounterCounts[id] = (saveData.encounterCounts[id] || 0) + 1;
+        saveData.dialogueHistory[id] = saveData.dialogueHistory[id] || [];
+        saveData.dialogueHistory[id].unshift({ room: roomKey, text: pool[0], at: Date.now() });
+        saveData.dialogueHistory[id] = saveData.dialogueHistory[id].slice(0, 12);
+        if (charObj.isHidden) saveData.metHidden[id] = true;
+        persistSave();
+      }
 
       renderDialogueStep();
       dlgModal.classList.remove('hidden');
@@ -1709,6 +1814,38 @@
         : `LINE ${lineIdx + 1} / ${pool.length}`;
     }
 
+    function renderClubJournal(tab = activeJournalTab) {
+      activeJournalTab = tab;
+      document.querySelectorAll('[data-journal-tab]').forEach(b => b.classList.toggle('active', b.dataset.journalTab === tab));
+      const root = document.getElementById('journal-content');
+      if (tab === 'history') {
+        const all = Object.entries(saveData.dialogueHistory || {}).flatMap(([id, rows]) => rows.map(row => ({id,...row})));
+        all.sort((a,b) => b.at-a.at);
+        root.innerHTML = all.length ? all.slice(0,30).map(row => {
+          const c = ALL_CHARACTERS.find(x => x.id === row.id);
+          const safe = String(row.text).replace(/[&<>\"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
+          return `<article class="journal-entry"><img src="${c ? buildAvatarUrl(c) : makeSvgFallback('?')}" alt=""><div><div class="j-name">${c ? c.name : '???'}</div><div class="j-meta">${String(row.room).toUpperCase()} · ${new Date(row.at).toLocaleString()}</div><div class="j-quote">${safe}</div></div></article>`;
+        }).join('') : '<p class="j-meta py-5">No conversations recorded yet. Explore the club and talk to someone.</p>';
+        return;
+      }
+      const discovered = ALL_CHARACTERS.filter(c => c.isHidden ? Boolean(saveData.metHidden[c.id]) : Boolean(saveData.encounterCounts[c.id]));
+      const unknown = PEITOU_MEMBERS.filter(c => !discovered.some(d => d.id === c.id));
+      root.innerHTML = discovered.map(c => {
+        const count = saveData.encounterCounts[c.id] || 0;
+        const history = saveData.dialogueHistory[c.id] || [];
+        const last = history[0]?.text || 'No notes yet.';
+        const safe = String(last).replace(/[&<>\"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
+        return `<article class="journal-entry"><img src="${buildAvatarUrl(c)}" alt=""><div><div class="j-name">${c.name}</div><div class="j-meta">${c.title} · ${count} ENCOUNTER${count===1?'':'S'}</div><div class="j-quote">${safe}</div></div><span class="j-meta">✓</span></article>`;
+      }).join('') + unknown.map(c => `<article class="journal-entry"><div class="w-11 h-12 flex items-center justify-center border-2 border-[#52684d] text-2xl">?</div><div><div class="j-name">UNKNOWN</div><div class="j-meta">UNDISCOVERED · ???</div><div class="j-quote">Someone is around, somewhere.</div></div><span class="j-meta">LOCK</span></article>`).join('');
+    }
+
+    function openClubJournal() {
+      renderClubJournal('people');
+      document.getElementById('club-journal-modal').classList.remove('hidden');
+    }
+
+    function closeClubJournal() { document.getElementById('club-journal-modal').classList.add('hidden'); }
+
     function nextDialogueLine() {
       if (!activeDlg) return;
       activeDlg.lineIdx += 1;
@@ -1719,6 +1856,88 @@
       dlgModal.classList.add('hidden');
       activeDlg = null;
     }
+
+
+    // Scene-aware dialogue: conversations vary by location, encounter count and poker context.
+    const SCENE_DIALOGUE = {
+      ranzou: {
+        counter:["The espresso machine sounds better when nobody is trying to talk over it.","I keep the counter bright enough to find your drink, not bright enough to explain the whole place.","People ask who this club is for. I prefer finding out who stays."],
+        listening:["Listen to the room before you listen to the record. The room tells you what the track is doing.","I don't want a perfect mix. I want one sound that makes the whole night tilt.","That little crackle between tracks? Leave it. It belongs here."],
+        lounge:["You can sit here without performing a personality. That's the whole point.","The lounge is where people stop pretending they came only to play cards.","I built doors between rooms so people could choose what to reveal."],
+        smoking:["Outside, everybody looks like a silhouette. Makes introductions easier.","The city keeps moving. This little room doesn't have to follow it.","Don't confuse leaving the room with leaving the night."],
+        poker:["A predictable player is a gift. A predictable person is a tragedy.","I remember how you handled the last big pot. You looked away before you called.","Cards are only half the table. The other half is what people think you saw."]
+      },
+tkse: {
+        counter:["今日も静かだな。 The coffee is still hot, take your time.","急ぐ必要はない。No need to rush just to keep up with everyone else.","カウンターは整っている。 A little order makes the night easier."],
+        listening:["音量を少し下げよう。You can hear more when you stop forcing it.","レコードの最後まで聴いてみろ。The quiet parts matter too.","同じ曲でも、聴く時間によって印象は変わる。 That's why I never skip ahead."],
+        lounge:["その席は空いている。You don't have to fill every silence.","休めるときに休んでおけ。Decide after you've caught your breath.","慎重であることと、臆病であることは違う。 Remember that."],
+        smoking:["外は少し冷えるな。Don't stay out too long.","頭を冷やしたいなら、五分だけここにいればいい。Then we can go back inside.","何もしない時間も大切だ。Sometimes doing nothing is the sensible move."],
+        poker:["すべてのブラインドを守る必要はない。Choose your spots.","さっきの大きなベット、コールする理由はあったのか？ Don't let pride make the call.","チップを守ることは臆病じゃない。It keeps your options open."]
+      },
+      kusg:{
+        counter:["This coffee is nice. Not amazing, not terrible. Just exactly where it needs to be.","I like places where nobody asks what you are doing every thirty seconds.","The ice is melting. I guess that's also a kind of schedule."],
+        listening:["That bass is sitting just under the conversation. Nice balance.","I don't always know the track name. Sometimes the texture is enough.","The room feels slower when the drums leave. I like that."],
+        lounge:["You can stay quiet. I won't try to fill every gap.","I was going to move seats, then this one felt fine. So, here we are.","Not everything needs a conclusion tonight."],
+        smoking:["The breeze is doing most of the talking right now.","Funny how the outside feels louder when you stop speaking.","You can come back in whenever. No ceremony."],
+        poker:["You tanked before that call. Interesting. Maybe you were just thinking about dinner.","I don't mind losing a hand. I mind making the same decision twice without noticing.","Your pace changes when the pot gets large. Mine probably does too."]
+      },
+      eric:{
+        counter:["I ordered coffee and forgot to drink it. Happens more than I'd like.","The person who was here earlier left a book behind. I hope they come back for it.","Some nights the counter feels like an airport lounge. Everyone is between somewhere."],
+        listening:["I like the part after the song ends, when the room hasn't decided what to do next.","That track reminds me of a Monday that lasted a whole month.","You can hear the room breathing when the music gets quiet."],
+        lounge:["I don't mind company. I just don't always know what to do with it.","I used to think silence meant something was wrong. Not anymore.","You ever stay somewhere because going home feels like another task?"],
+        smoking:["The street is wet. The reflections look better than the signs.","I come out here when the room gets too warm. Not because I need anything.","It's easier to talk when nobody has to look directly at anyone."],
+        poker:["I called because folding felt worse. That's not a strategy I'd recommend.","You looked disappointed before the river. I know that look.","Sometimes the hand is fine. It's the day that's doing the damage."]
+      },
+      occult:{
+        counter:["The cup left a ring on the wood. It looks almost like a tiny map.","You glanced at the door before you sat down. Waiting for someone?","I had a strange dream about a green light that wouldn't turn off."],
+        listening:["There is a tiny click before the bass comes in. I keep waiting for it.","The same song means something different at 2 a.m.","I think the room remembers what people say in it. Maybe that's just the walls."],
+        lounge:["You chose the seat with a view of both doors. Interesting.","I keep seeing the same faces in different dreams. Not always in the same order.","You don't have to believe in signs. You only have to notice patterns."],
+        smoking:["The wind changed just before you came outside. I noticed.","I like the sky from here. The buildings make it look like a narrow screen.","Something is about to happen. Or maybe I'm just bored."],
+        poker:["You looked at the board, then at the exit. That was the interesting part.","I had a feeling you'd call. I didn't say it because I wanted to be wrong.","The river changes the story, but it doesn't rewrite the earlier chapters."]
+      },
+      ly13:{
+        counter:["They should put a jukebox here. Not a playlist. A proper jukebox.","I heard that chorus outside and now it's stuck in my head. Again.","A good hook is not a crime. People who say otherwise are lying."],
+        listening:["The bassline is carrying the whole track. Give it some respect.","I know it's cool to hate the obvious song. I still know every word.","That transition was clean. Almost suspiciously clean."],
+        lounge:["This couch has seen more afterparties than most venues.","Everybody's got a story about the first record that got them into this.","You can be underground and still enjoy a massive chorus. It's allowed."],
+        smoking:["I came out for air and got a full conversation about football. Fair trade.","The street has better crowd noise than some festivals.","If the night needs a soundtrack, somebody better pick a good one."],
+        poker:["You play faster when somebody jokes with you. Don't let them set your tempo.","That was a brave raise. Maybe too brave, but I'll give it style points.","A table is a crowd with fewer places to hide."]
+      },
+      c:{
+        counter:["The coffee is acceptable. The cup design is doing most of the work.","I dislike menus that explain themselves. If it's good, order it.","You have the posture of someone waiting for a review. Relax. I haven't started."],
+        listening:["The mix is interesting. Not balanced, exactly. Interesting is better.","That transition was too polite. A little friction would help.","People confuse loudness with confidence. The same thing happens in art."],
+        lounge:["This room needs one terrible painting. Something with actual nerve.","You look comfortable. That's usually when people stop taking risks.","I don't dislike minimalism. I dislike minimalism used as an excuse."],
+        smoking:["The best conversations happen where nobody planned to have them.","The sign outside is ugly. Keep it. It has character.","You can tell a lot by what someone chooses not to defend."],
+        poker:["You folded quickly. Was that discipline or did you simply hate the hand?","Your last raise had no composition. All impact, no structure.","I respect a bad decision made with conviction more than a safe one made asleep."]
+      },
+stephen: {
+        counter:["Der Kaffee ist ordentlich. Nothing more is required at this hour.","Ich bevorzuge eine kurze Speisekarte. Fewer choices, fewer surprises.","Kleine Ausgaben werden oft übersehen. That's exactly why I keep track."],
+        listening:["Die Playlist hat ein Muster. Not an efficient one, but a pattern nonetheless.","Man hört, wenn sich die Stimmung im Raum verändert. You don't need to watch the mixer.","Stille ist nicht leer. It simply hasn't been allocated yet."],
+        lounge:["Warten ist kein Problem, solange man weiß, worauf man wartet. Patience needs a purpose.","Menschen zeigen ihre Prioritäten, wenn sie glauben, niemand würde Buch führen. I always notice.","Auch ein Gefallen hat seinen Preis. The terms are simply less visible."],
+        smoking:["Die Straße ist ruhig genug, um den Verkehr fast zu vergessen. A rare moment.","Ich bin zum Nachdenken hier draußen. Numbers are easier without an audience.","Wer es eilig hat, verrät es oft schon durch seine Haltung. Interesting, isn't it?"],
+        poker:["Ich erinnere mich an deinen letzten Einsatz. The pattern could become expensive.","Ein Call ist ein Kauf. Ask yourself whether the price is justified.","Man kann eine Hand verlieren und trotzdem richtig entschieden haben. Keep those two things separate."]
+      },
+      br:{
+        counter:["I think the coffee machine has a loose contact. It makes a tiny spark sound.","This place needs a button that does absolutely nothing. I'd press it all night.","I like machines that make a noise before they work."],
+        listening:["That distortion is almost perfect. One more notch and it becomes something else.","The mixer looks like it wants to be opened. I'm resisting. Barely.","A clean signal is just a signal that hasn't met the right problem."],
+        lounge:["I found a cable behind the sofa. Nobody knows where it goes. Obviously I kept it.","The best part of a system is finding the one thing nobody thought to test.","If something breaks, tell me what happened before you tell me who touched it."],
+        smoking:["The neon sign flickers every eleven seconds. I timed it.","I can smell rain before the first drop. Or maybe that's ozone.","I should go back in. I just want to see if that light fails again."],
+        poker:["I don't bluff because I need to. I bluff because the table gets interesting.","You nearly called that. I saw your cursor hover. Well, I imagined it.","Sometimes the correct move is the one that makes the system reveal its limits."]
+      },
+      shin:{
+        counter:["The counter is orderly. That makes the rest of the room easier to read.","I don't need to know why you came in. It is enough that you did.","People often mistake a different answer for an opposite answer."],
+        listening:["The quiet sections matter as much as the loud ones.","I prefer hearing the structure beneath the sound.","A loop can be repetitive without being predictable."],
+        lounge:["You don't have to react to everything that enters the room.","I find it useful to wait until a person finishes explaining themselves.","Opposition is easy. Understanding the shape of a thing takes longer."],
+        smoking:["The view is limited. That can be an advantage.","I come outside to remove distractions, not to find inspiration.","The city continues whether anyone watches it or not."],
+        poker:["You are trying to correct the previous hand. This is a different hand.","A counter-move is not automatically a good move. It still needs a reason.","I noticed you changed your sizing. One adjustment is not yet a pattern."]
+      },
+      sheng:{
+        counter:["The smell of coffee can bring back a place you thought you had left.","Some beginnings look ordinary until you know what they caused.","I don't think a place can ever fully separate itself from its first version."],
+        listening:["There are songs I can no longer hear without remembering who played them first.","The past doesn't need to be accurate to remain present.","A sound can be familiar and still feel like a warning."],
+        lounge:["People want a clean story. Most lives refuse to provide one.","You can disagree with an origin and still be shaped by it.","Some things remain unresolved because resolving them would be dishonest."],
+        smoking:["The night air makes old memories feel closer than they are.","I don't come out here to escape. I come out to let things settle.","There are places you leave without ever quite leaving them."],
+        poker:["You can know the odds and still be attached to the outcome.","A hand ends. The reason you played it may stay with you.","Don't mistake winning the pot for winning the argument."]
+      }
+    };
 
     /**
      * 7. 德州撲克核心引擎（1 位玩家 + 3 位 NPC、盲注 25/50、邊池、手牌結束自動續局）
@@ -1885,7 +2104,11 @@
     }
 
     function pickThreeOpponents() {
-      const shuffled = [...PEITOU_MEMBERS].sort(() => Math.random() - 0.5);
+      const shuffled = [...PEITOU_MEMBERS];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
       const picks = shuffled.slice(0, 3);
 
       if (Math.random() < 0.06 && (saveData.chips >= 4000 || saveData.unlockedOffice)) {
@@ -1923,7 +2146,8 @@
         allIn: false,
         streetBet: 0,
         totalContribution: 0,
-        actedThisStreet: false
+        actedThisStreet: false,
+        raiseLocked: false
       });
       pushPokerLog(`${nextNpc.name} 坐上了牌桌。`);
     }
@@ -1947,7 +2171,8 @@
         allIn: false,
         streetBet: 0,
         totalContribution: 0,
-        actedThisStreet: false
+        actedThisStreet: false,
+        raiseLocked: false
       };
 
       const npcSeats = pokerState.opponents.map(npc => ({
@@ -1965,7 +2190,8 @@
         allIn: false,
         streetBet: 0,
         totalContribution: 0,
-        actedThisStreet: false
+        actedThisStreet: false,
+        raiseLocked: false
       }));
 
       pokerState.seats = [playerSeat, ...npcSeats];
@@ -2040,6 +2266,7 @@
         s.streetBet = 0;
         s.totalContribution = 0;
         s.actedThisStreet = false;
+        s.raiseLocked = false;
       }
 
       const sbIdx = nextSeatFrom(pokerState.dealerIdx, s => s.stack > 0);
@@ -2203,7 +2430,11 @@
       const seat = pokerState.seats[seatIdx];
       if (!seat || seat.folded || seat.allIn) return;
 
-      const toCall = Math.max(0, pokerState.currentBet - seat.streetBet);
+      if (seatIdx !== pokerState.turnIdx || pokerState.stage === 'SHOWDOWN' || pokerState.stage === 'BUSTED') return;
+
+      let toCall = Math.max(0, pokerState.currentBet - seat.streetBet);
+      if (action === 'check' && toCall > 0) return;
+      if (action === 'call' && toCall === 0) action = 'check';
 
       if (action === 'fold') {
         seat.folded = true;
@@ -2211,6 +2442,7 @@
         pushPokerLog(`${seat.name} FOLD`);
       } else if (action === 'check') {
         seat.actedThisStreet = true;
+        seat.raiseLocked = true;
         pushPokerLog(`${seat.name} CHECK`);
       } else if (action === 'call') {
         const pay = Math.min(seat.stack, toCall);
@@ -2219,6 +2451,7 @@
         seat.totalContribution += pay;
         if (seat.stack === 0) seat.allIn = true;
         seat.actedThisStreet = true;
+        seat.raiseLocked = true;
         pokerState.pot += pay;
         if (seat.isHuman) {
           saveData.chips = seat.stack;
@@ -2226,20 +2459,42 @@
         }
         pushPokerLog(`${seat.name} CALL ${pay}${seat.allIn ? ' (ALL-IN)' : ''}`);
       } else if (action === 'raise' || action === 'allin') {
+        if (seat.raiseLocked) return;
         let targetTotal = desiredRaiseTo;
-        if (action === 'allin') {
-          targetTotal = seat.streetBet + seat.stack;
+        const minTarget = pokerState.currentBet > 0
+          ? pokerState.currentBet + pokerState.minRaiseIncrement
+          : 50;
+        const maxPossible = seat.streetBet + seat.stack;
+
+        // A short raise is legal only when the player is genuinely all-in.
+        if (action === 'raise' && maxPossible < minTarget) return;
+        if (action === 'allin' && maxPossible <= pokerState.currentBet) {
+          action = 'call';
+          const pay = Math.min(seat.stack, toCall);
+          seat.stack -= pay;
+          seat.streetBet += pay;
+          seat.totalContribution += pay;
+          if (seat.stack === 0) seat.allIn = true;
+          seat.actedThisStreet = true;
+          seat.raiseLocked = true;
+          pokerState.pot += pay;
+          if (seat.isHuman) {
+            saveData.chips = seat.stack;
+            persistSave();
+          }
+          pushPokerLog(`${seat.name} CALL ${pay}${seat.allIn ? ' (ALL-IN)' : ''}`);
         } else {
-          const minTarget = pokerState.currentBet > 0
-            ? pokerState.currentBet + pokerState.minRaiseIncrement
-            : 50;
-          targetTotal = Math.max(minTarget, Number(desiredRaiseTo) || minTarget);
+          if (action === 'allin') {
+            targetTotal = maxPossible;
+          } else {
+            targetTotal = Math.max(minTarget, Number(desiredRaiseTo) || minTarget);
+            targetTotal = Math.min(targetTotal, maxPossible);
+          }
         }
 
-        const maxPossible = seat.streetBet + seat.stack;
-        if (targetTotal >= maxPossible) {
-          targetTotal = maxPossible;
-        }
+        if (action === 'call') {
+          // The all-in amount did not exceed the outstanding wager; no raise occurred.
+        } else {
 
         const added = Math.max(0, targetTotal - seat.streetBet);
         seat.stack -= added;
@@ -2248,24 +2503,29 @@
         if (seat.stack === 0) seat.allIn = true;
         pokerState.pot += added;
 
+        let fullRaise = false;
         if (seat.streetBet > pokerState.currentBet) {
           const inc = seat.streetBet - pokerState.currentBet;
-          if (inc >= pokerState.minRaiseIncrement) {
+          fullRaise = inc >= pokerState.minRaiseIncrement;
+          if (fullRaise) {
             pokerState.minRaiseIncrement = inc;
-          }
-          pokerState.currentBet = seat.streetBet;
-          for (const other of pokerState.seats) {
-            if (other !== seat && !other.folded && !other.allIn) {
-              other.actedThisStreet = false;
+            for (const other of pokerState.seats) {
+              if (other !== seat && !other.folded && !other.allIn) {
+                other.actedThisStreet = false;
+                other.raiseLocked = false;
+              }
             }
           }
+          pokerState.currentBet = seat.streetBet;
         }
         seat.actedThisStreet = true;
+        seat.raiseLocked = true;
         if (seat.isHuman) {
           saveData.chips = seat.stack;
           persistSave();
         }
-        pushPokerLog(`${seat.name} ${action === 'allin' || seat.allIn ? 'ALL-IN' : 'RAISE TO'} ${seat.streetBet}`);
+        pushPokerLog(`${seat.name} ${action === 'allin' || seat.allIn ? 'ALL-IN' : 'RAISE TO'} ${seat.streetBet}${action === 'allin' && !fullRaise && seat.streetBet > 0 ? ' (SHORT)' : ''}`);
+        }
       }
 
       syncHud();
@@ -2304,7 +2564,7 @@
       const potOdds = toCall > 0 ? toCall / Math.max(1, pokerState.pot + toCall) : 0;
 
       if (toCall === 0) {
-        if (effective > 0.68 && Math.random() < ai.aggression && seat.stack > 50) {
+        if (!seat.raiseLocked && effective > 0.68 && Math.random() < ai.aggression && seat.stack > 50) {
           const raiseTo = Math.min(seat.stack, Math.max(50, Math.round((pokerState.pot * 0.5 + 50) / 25) * 25));
           return { type: 'raise', amount: raiseTo };
         }
@@ -2315,12 +2575,12 @@
         return { type: 'fold' };
       }
 
-      if (effective > 0.78 && Math.random() < ai.aggression * 0.7 && seat.stack > toCall + 50) {
+      if (!seat.raiseLocked && effective > 0.78 && Math.random() < ai.aggression * 0.7 && seat.stack > toCall + 50) {
         const raiseTo = seat.streetBet + Math.min(seat.stack, toCall + 100);
         return { type: 'raise', amount: raiseTo };
       }
 
-      if (toCall >= seat.stack && effective > 0.72 && Math.random() < ai.risk) {
+      if (!seat.raiseLocked && toCall >= seat.stack && effective > 0.72 && Math.random() < ai.risk) {
         return { type: 'allin' };
       }
 
@@ -2384,7 +2644,6 @@
                 >
                   <img
                     src="${buildAvatarUrl(s.avatarObj)}"
-                    onerror="this.onerror=null;this.src='${makeSvgFallback(s.name, s.isHidden ? '#ff8800' : '#33ff66')}'"
                     alt="${s.name}"
                     class="w-full h-full object-cover pixel-img pointer-events-none"
                   />
@@ -2431,7 +2690,7 @@
 
       const human = pokerState.seats[0];
       const playerAvatar = document.getElementById('poker-player-avatar');
-      playerAvatar.src = makeDefaultPlayerAvatar();
+      playerAvatar.src = buildAvatarUrl({ seed: 'PPAC-PLAYER-1' });
 
       document.getElementById('player-cards').innerHTML = human && human.hand.length > 0
         ? human.hand.map(c => renderCardHtml(c, false)).join('')
@@ -2450,13 +2709,31 @@
 
       const isHumanTurn = pokerState.turnIdx === 0 && human && !human.folded && !human.allIn && pokerState.stage !== 'SHOWDOWN' && pokerState.stage !== 'BUSTED';
       const toCall = human ? Math.max(0, pokerState.currentBet - human.streetBet) : 0;
+      const turnStatus = document.getElementById('poker-turn-status');
+      turnStatus.classList.toggle('is-your-turn', Boolean(isHumanTurn));
+      const turnMain = isHumanTurn
+        ? (toCall > 0 ? `輪到你行動 · 需要補 ${Math.min(human.stack, toCall).toLocaleString()} CHIPS` : '輪到你行動 · 可以 CHECK 或下注')
+        : (pokerState.stage === 'SHOWDOWN' ? '本手結束 · 正在結算'
+          : pokerState.stage === 'BUSTED' ? '籌碼不足 · 重新買入即可繼續'
+          : pokerState.turnIdx >= 0 ? `${pokerState.seats[pokerState.turnIdx]?.name || '對手'} 正在思考…`
+          : '等待下一手牌');
+      const turnHint = toCall > 0
+        ? `POT ${pokerState.pot.toLocaleString()} · CALL ${Math.min(human.stack, toCall).toLocaleString()}`
+        : `POT ${pokerState.pot.toLocaleString()} · MIN RAISE ${Math.max(50, pokerState.currentBet + pokerState.minRaiseIncrement).toLocaleString()}`;
+      turnStatus.replaceChildren();
+      const turnMainEl = document.createElement('span');
+      turnMainEl.textContent = turnMain;
+      const turnHintEl = document.createElement('span');
+      turnHintEl.className = 'turn-hint';
+      turnHintEl.textContent = turnHint;
+      turnStatus.append(turnMainEl, turnHintEl);
 
       document.getElementById('btn-act-fold').disabled = !isHumanTurn;
       document.getElementById('btn-act-check').disabled = !isHumanTurn || toCall > 0;
       document.getElementById('btn-act-call').disabled = !isHumanTurn || toCall === 0;
       document.getElementById('btn-act-call').textContent = toCall > 0 ? `CALL ${Math.min(human.stack, toCall)}` : 'CALL';
-      document.getElementById('btn-act-raise').disabled = !isHumanTurn || (human && human.stack <= toCall);
-      document.getElementById('btn-act-allin').disabled = !isHumanTurn || (human && human.stack <= 0);
+      document.getElementById('btn-act-raise').disabled = !isHumanTurn || (human && (human.stack <= toCall || human.raiseLocked));
+      document.getElementById('btn-act-allin').disabled = !isHumanTurn || (human && (human.stack <= 0 || human.raiseLocked));
 
       const rebuyBtn = document.getElementById('btn-rebuy');
       if (pokerState.stage === 'BUSTED' || (human && human.stack <= 0)) {
@@ -2477,10 +2754,15 @@
       }
 
       document.querySelectorAll('[data-raise-preset]').forEach(presetBtn => {
-        presetBtn.disabled = !isHumanTurn || !human || human.stack <= toCall;
+        presetBtn.disabled = !isHumanTurn || !human || human.stack <= toCall || human.raiseLocked;
       });
 
-      document.getElementById('poker-log').innerHTML = pokerState.logs.map(l => `<div>${l}</div>`).join('');
+      const pokerLog = document.getElementById('poker-log');
+      pokerLog.replaceChildren(...pokerState.logs.map(line => {
+        const row = document.createElement('div');
+        row.textContent = line;
+        return row;
+      }));
     }
 
     /**
@@ -2564,6 +2846,9 @@
     });
 
     document.getElementById('btn-open-poker-log').addEventListener('click', openPokerLogInDialogue);
+    document.getElementById('btn-open-journal').addEventListener('click', openClubJournal);
+    document.getElementById('btn-close-journal').addEventListener('click', closeClubJournal);
+    document.querySelectorAll('[data-journal-tab]').forEach(btn => btn.addEventListener('click', () => renderClubJournal(btn.dataset.journalTab)));
 
     document.getElementById('btn-leave-poker').addEventListener('click', () => {
       clearTimeout(pokerState.npcTimer);
@@ -2609,7 +2894,7 @@
 
     document.addEventListener('keydown', e => {
       markUserActivity();
-      if (e.key === 'Escape') closeDialogueModal();
+      if (e.key === 'Escape') { closeDialogueModal(); closeClubJournal(); }
     });
 
     document.addEventListener('pointerdown', markUserActivity, { passive: true });
