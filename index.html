@@ -304,23 +304,71 @@
     .gba-dialog-caret { color:#314b3b;animation:gbaBlink .8s steps(2,end) infinite; }
     @keyframes gbaBlink { 50%{opacity:0} }
     .gba-nameplate { display:inline-block;padding:1px 8px;background:#314b3b;color:#f0edc9;border:2px solid #172a25; }
-    #club-journal-modal { background:rgba(8,19,17,.82); }
-    #club-journal-modal .journal-shell { width:min(680px,100%);max-height:82vh;overflow:auto;background:#d9dfae;color:#24372d;
-      border:4px solid #172a25;box-shadow:inset 0 0 0 3px #829b68,6px 6px 0 rgba(0,0,0,.55);padding:12px; }
-    .journal-entry { display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:9px 4px;border-bottom:2px solid #a4b58a; }
-    .journal-entry img { width:44px;height:48px;object-fit:cover;image-rendering:pixelated;border:2px solid #263b30;background:#b7c895; }
-    .journal-entry .j-name { font:24px 'VT323',monospace;color:#203b2d; }
-    .journal-entry .j-meta { font:16px 'VT323',monospace;color:#52684d; }
-    .journal-entry .j-quote { font:18px 'VT323',monospace;color:#344b39; }
-    .journal-tab { padding:5px 12px;border:2px solid #263b30;background:#c3d09c;color:#24372d;font:20px 'VT323',monospace; }
-    .journal-tab.active { background:#314b3b;color:#f0edc9; }
+    #club-journal-modal { background:rgba(5,12,9,.88);backdrop-filter:blur(3px); }
+    #club-journal-modal .journal-shell { width:min(920px,100%);max-height:88vh;overflow:hidden;display:flex;flex-direction:column;
+      background:#d9dfae;color:#24372d;border:4px solid #172a25;box-shadow:inset 0 0 0 3px #829b68,8px 8px 0 rgba(0,0,0,.55);padding:14px; }
+    .journal-masthead { display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:3px double #829b68;padding-bottom:10px; }
+    .journal-kicker { font:14px 'VT323',monospace;letter-spacing:2px;color:#647a55; }
+    .journal-title { font:34px 'VT323',monospace;line-height:1;color:#203b2d;letter-spacing:1px; }
+    .journal-status { display:flex;justify-content:space-between;gap:8px;padding:8px 0;color:#52684d;font:16px 'VT323',monospace; }
+    .journal-tabs { display:flex;gap:7px;padding:3px 0 10px;border-bottom:1px solid #a4b58a; }
+    .journal-tab { padding:5px 13px;border:2px solid #52684d;background:#c3d09c;color:#24372d;font:19px 'VT323',monospace;letter-spacing:.5px; }
+    .journal-tab.active { background:#314b3b;color:#f0edc9;box-shadow:2px 2px 0 #829b68; }
+    #journal-content { min-height:260px;overflow:auto;padding-top:10px; }
+    .journal-layout { display:grid;grid-template-columns:minmax(210px, .78fr) minmax(0,1.55fr);gap:12px;min-height:320px; }
+    .journal-roster { background:#c8d39f;border:2px solid #829b68;padding:7px;overflow:auto;max-height:58vh; }
+    .journal-section-label { font:15px 'VT323',monospace;letter-spacing:1.5px;color:#667b55;padding:3px 5px 7px;border-bottom:1px solid #9bad7b;margin-bottom:4px; }
+    .journal-person { width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:8px;text-align:left;padding:6px 5px;border-bottom:1px solid #a4b58a;color:#24372d; }
+    .journal-person.active { background:#e8edc5;outline:2px solid #52684d;outline-offset:-2px; }
+    .journal-person img { width:38px;height:42px;object-fit:cover;image-rendering:pixelated;border:2px solid #52684d;background:#b7c895; }
+    .journal-person .jp-name { font:20px 'VT323',monospace;line-height:1.05;color:#203b2d; }
+    .journal-person .jp-sub { font:14px 'VT323',monospace;color:#647a55; }
+    .journal-person .jp-count { font:14px 'VT323',monospace;color:#52684d; }
+    .journal-person.locked { opacity:.62;cursor:default; }
+    .journal-lock { width:38px;height:42px;display:flex;align-items:center;justify-content:center;border:2px dashed #829b68;color:#647a55;font:22px 'VT323',monospace; }
+    .journal-dossier { background:#e5e9bf;border:2px solid #829b68;padding:12px;min-width:0; }
+    .journal-profile-head { display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:center;padding-bottom:11px;border-bottom:2px solid #a4b58a; }
+    .journal-profile-head img { width:84px;height:92px;object-fit:cover;image-rendering:pixelated;border:3px solid #52684d;background:#b7c895; }
+    .journal-profile-name { font:32px 'VT323',monospace;line-height:1;color:#203b2d;overflow-wrap:anywhere; }
+    .journal-profile-title { font:16px 'VT323',monospace;color:#647a55;margin-top:4px; }
+    .journal-quote { font:20px 'VT323',monospace;color:#344b39;padding:10px 0;border-bottom:1px solid #a4b58a; }
+    .journal-stats { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 0; }
+    .journal-stat { background:#d0d9a6;border:1px solid #9bad7b;padding:6px;min-width:0; }
+    .journal-stat strong { display:block;font:22px 'VT323',monospace;color:#203b2d; }
+    .journal-stat span { display:block;font:13px 'VT323',monospace;color:#647a55; }
+    .journal-note { margin-top:8px;padding:9px;background:#d0d9a6;border-left:3px solid #52684d; }
+    .journal-note-label { font:14px 'VT323',monospace;letter-spacing:1px;color:#647a55;margin-bottom:4px; }
+    .journal-note-text { font:19px 'VT323',monospace;line-height:1.2;color:#344b39;overflow-wrap:anywhere; }
+    .journal-history-row { display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;padding:9px 4px;border-bottom:1px solid #a4b58a; }
+    .journal-history-row img { width:42px;height:46px;object-fit:cover;image-rendering:pixelated;border:2px solid #52684d;background:#b7c895; }
+    .journal-history-row .j-name { font:21px 'VT323',monospace;color:#203b2d; }
+    .journal-history-row .j-meta { font:14px 'VT323',monospace;color:#647a55; }
+    .journal-history-row .j-quote { font:19px 'VT323',monospace;color:#344b39;margin-top:3px; }
+    .journal-empty { min-height:260px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;color:#647a55;font:19px 'VT323',monospace; }
+    .journal-empty strong { font:26px 'VT323',monospace;color:#314b3b;margin-bottom:6px; }
     @media(max-width:639px) {
       .unified-room-box { height:430px; }
       #dialogue-modal { padding:10px;align-items:flex-end; }
       #dialogue-modal > div { padding:9px; }
       #dlg-text { font-size:21px;min-height:112px; }
-      .journal-entry { grid-template-columns:42px 1fr auto;gap:7px; }
-      .journal-entry img { width:40px;height:44px; }
+      #club-journal-modal { padding:7px;align-items:stretch; }
+      #club-journal-modal .journal-shell { max-height:96vh;padding:9px;border-width:3px; }
+      .journal-title { font-size:29px; }
+      .journal-masthead { align-items:center; }
+      .journal-layout { grid-template-columns:1fr;gap:8px; }
+      .journal-roster { max-height:185px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:0 5px; }
+      .journal-section-label { grid-column:1/-1; }
+      .journal-person { grid-template-columns:34px minmax(0,1fr);gap:5px;padding:5px 3px; }
+      .journal-person img,.journal-lock { width:31px;height:35px; }
+      .journal-person .jp-count { display:none; }
+      .journal-person .jp-name { font-size:18px; }
+      .journal-person .jp-sub { font-size:12px; }
+      .journal-profile-head { grid-template-columns:66px minmax(0,1fr);gap:9px; }
+      .journal-profile-head img { width:62px;height:68px; }
+      .journal-profile-name { font-size:27px; }
+      .journal-stats { gap:4px; }
+      .journal-stat { padding:5px 4px; }
+      #journal-content { min-height:0; }
     }
   </style>
 </head>
@@ -555,16 +603,27 @@
     </main>
   </div>
 
-  <!-- 角色圖鑑 / CLUB JOURNAL -->
+  <!-- CLUB JOURNAL / FIELD NOTES -->
   <div id="club-journal-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-3">
-    <section class="journal-shell">
-      <div class="flex items-center justify-between gap-2 border-b-2 border-[#829b68] pb-2">
-        <div><div class="j-name">CLUB JOURNAL</div><div class="j-meta">PEITOU POKER ASCII CLUB / FIELD NOTES</div></div>
+    <section class="journal-shell" role="dialog" aria-modal="true" aria-label="Club Journal">
+      <div class="journal-masthead">
+        <div>
+          <div class="journal-kicker">PEITOU POKER ASCII CLUB / PRIVATE ARCHIVE</div>
+          <div class="journal-title">CLUB JOURNAL</div>
+          <div class="journal-kicker">FIELD NOTES — VOL. 01</div>
+        </div>
         <button id="btn-close-journal" class="btn-term">CLOSE</button>
       </div>
-      <div class="flex gap-2 py-3"><button class="journal-tab active" data-journal-tab="people">PEOPLE</button><button class="journal-tab" data-journal-tab="history">RECENT TALKS</button></div>
-      <div id="journal-content" class="min-h-[180px]"></div>
-      <div class="j-meta pt-2">A record of the people and moments you have discovered.</div>
+      <div class="journal-status">
+        <span id="journal-discovery-count">0 RECORDS FOUND</span>
+        <span>LOCAL SAVE // PRIVATE</span>
+      </div>
+      <div class="journal-tabs">
+        <button class="journal-tab active" data-journal-tab="people">PEOPLE</button>
+        <button class="journal-tab" data-journal-tab="history">RECENT TALKS</button>
+      </div>
+      <div id="journal-content"></div>
+      <div class="journal-kicker pt-2 border-t border-[#a4b58a]">THE CLUB IS REMEMBERED THROUGH THE PEOPLE WHO PASS THROUGH IT.</div>
     </section>
   </div>
 
@@ -1112,6 +1171,7 @@
         metHidden: {},
         unlockedOffice: false,
         encounterCounts: {},
+        encounterMeta: {},
         dialogueHistory: {}
       };
     }
@@ -1131,6 +1191,7 @@
           revealedNames: parsed.revealedNames && typeof parsed.revealedNames === 'object' ? parsed.revealedNames : {},
           metHidden: parsed.metHidden && typeof parsed.metHidden === 'object' ? parsed.metHidden : {},
           encounterCounts: parsed.encounterCounts && typeof parsed.encounterCounts === 'object' ? parsed.encounterCounts : {},
+          encounterMeta: parsed.encounterMeta && typeof parsed.encounterMeta === 'object' ? parsed.encounterMeta : {},
           dialogueHistory: parsed.dialogueHistory && typeof parsed.dialogueHistory === 'object' ? parsed.dialogueHistory : {},
           unlockedOffice: Boolean(parsed.unlockedOffice)
         };
@@ -1761,6 +1822,7 @@
      */
     const dlgModal = document.getElementById('dialogue-modal');
     let activeJournalTab = 'people';
+    let activeJournalPersonId = null;
     let activeDlg = null;
 
     function openDialogueModal(charObj, opts = {}) {
@@ -1796,11 +1858,16 @@
 
       if (!isLogModal && !noIntro) {
         const id = charObj.id;
+        const now = Date.now();
         saveData.encounterCounts[id] = (saveData.encounterCounts[id] || 0) + 1;
-        saveData.dialogueHistory[id] = saveData.dialogueHistory[id] || [];
-        saveData.dialogueHistory[id].unshift({ room: roomKey, text: pool[0], at: Date.now() });
-        saveData.dialogueHistory[id] = saveData.dialogueHistory[id].slice(0, 12);
+        saveData.encounterMeta[id] = saveData.encounterMeta[id] || { firstAt: now, lastAt: now, rooms: [] };
+        const meta = saveData.encounterMeta[id];
+        if (!meta.firstAt) meta.firstAt = now;
+        meta.lastAt = now;
+        meta.rooms = Array.isArray(meta.rooms) ? meta.rooms : [];
+        if (!meta.rooms.includes(roomKey)) meta.rooms.push(roomKey);
         if (charObj.isHidden) saveData.metHidden[id] = true;
+        recordJournalLine(charObj, pool[0], roomKey);
         persistSave();
       }
 
@@ -1863,29 +1930,79 @@
         : `LINE ${lineIdx + 1} / ${pool.length}`;
     }
 
+    function escapeJournalText(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+
+    function recordJournalLine(charObj, line, roomKey) {
+      if (!charObj || !line || !charObj.id) return;
+      const rows = saveData.dialogueHistory[charObj.id] || [];
+      rows.unshift({ room: roomKey || currentRoom || 'club', text: String(line), at: Date.now() });
+      saveData.dialogueHistory[charObj.id] = rows.slice(0, 30);
+    }
+
+    function getJournalDiscovered() {
+      return ALL_CHARACTERS.filter(c => c.isHidden
+        ? Boolean(saveData.metHidden[c.id])
+        : Boolean(saveData.encounterCounts[c.id]));
+    }
+
     function renderClubJournal(tab = activeJournalTab) {
       activeJournalTab = tab;
       document.querySelectorAll('[data-journal-tab]').forEach(b => b.classList.toggle('active', b.dataset.journalTab === tab));
       const root = document.getElementById('journal-content');
+      const discovered = getJournalDiscovered();
+      const countEl = document.getElementById('journal-discovery-count');
+      if (countEl) countEl.textContent = String(discovered.length).padStart(2, '0') + ' / ' + ALL_CHARACTERS.length + ' RECORDS FOUND';
+
       if (tab === 'history') {
         const all = Object.entries(saveData.dialogueHistory || {}).flatMap(([id, rows]) => rows.map(row => ({id,...row})));
         all.sort((a,b) => b.at-a.at);
-        root.innerHTML = all.length ? all.slice(0,30).map(row => {
+        root.innerHTML = all.length ? all.slice(0,50).map(row => {
           const c = ALL_CHARACTERS.find(x => x.id === row.id);
-          const safe = String(row.text).replace(/[&<>\"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
-          return `<article class="journal-entry"><img src="${c ? buildAvatarUrl(c) : makeSvgFallback('?')}" alt=""><div><div class="j-name">${c ? c.name : '???'}</div><div class="j-meta">${String(row.room).toUpperCase()} · ${new Date(row.at).toLocaleString()}</div><div class="j-quote">${safe}</div></div></article>`;
-        }).join('') : '<p class="j-meta py-5">No conversations recorded yet. Explore the club and talk to someone.</p>';
+          const safe = escapeJournalText(row.text);
+          const date = new Date(row.at).toLocaleString();
+          return '<article class="journal-history-row"><img src="' + (c ? buildAvatarUrl(c) : makeSvgFallback('?')) + '" alt=""><div><div class="j-name">' + escapeJournalText(c ? c.name : '???') + '</div><div class="j-meta">' + escapeJournalText(String(row.room || 'club').toUpperCase()) + ' / ' + escapeJournalText(date) + '</div><div class="j-quote">' + safe + '</div></div></article>';
+        }).join('') : '<div class="journal-empty"><strong>NO ENTRIES YET</strong>Talk to someone around the club.<br>Your conversations will be kept here.</div>';
         return;
       }
-      const discovered = ALL_CHARACTERS.filter(c => c.isHidden ? Boolean(saveData.metHidden[c.id]) : Boolean(saveData.encounterCounts[c.id]));
-      const unknown = PEITOU_MEMBERS.filter(c => !discovered.some(d => d.id === c.id));
-      root.innerHTML = discovered.map(c => {
+
+      const knownIds = new Set(discovered.map(c => c.id));
+      const selectedId = knownIds.has(activeJournalPersonId) ? activeJournalPersonId : (discovered[0]?.id || null);
+      activeJournalPersonId = selectedId;
+      const roster = PEITOU_MEMBERS.map(c => {
+        const known = knownIds.has(c.id);
+        if (!known) {
+          return '<div class="journal-person locked"><span class="journal-lock">?</span><span><span class="jp-name">UNKNOWN</span><br><span class="jp-sub">UNRECORDED</span></span><span class="jp-count">LOCK</span></div>';
+        }
         const count = saveData.encounterCounts[c.id] || 0;
+        return '<button type="button" class="journal-person ' + (c.id === selectedId ? 'active' : '') + '" data-journal-person="' + c.id + '"><img src="' + buildAvatarUrl(c) + '" alt=""><span><span class="jp-name">' + escapeJournalText(c.name) + '</span><br><span class="jp-sub">' + escapeJournalText(c.title) + '</span></span><span class="jp-count">' + count + '×</span></button>';
+      }).join('');
+      const hiddenKnown = discovered.filter(c => c.isHidden).map(c => {
+        const count = saveData.encounterCounts[c.id] || 0;
+        return '<button type="button" class="journal-person ' + (c.id === selectedId ? 'active' : '') + '" data-journal-person="' + c.id + '"><img src="' + buildAvatarUrl(c) + '" alt=""><span><span class="jp-name">' + escapeJournalText(c.name) + '</span><br><span class="jp-sub">' + escapeJournalText(c.title) + '</span></span><span class="jp-count">' + count + '×</span></button>';
+      }).join('');
+
+      let dossier = '<div class="journal-empty"><strong>NO PROFILE SELECTED</strong>Meet someone in the club to begin a record.</div>';
+      const c = discovered.find(x => x.id === selectedId);
+      if (c) {
+        const count = saveData.encounterCounts[c.id] || 0;
+        const meta = saveData.encounterMeta[c.id] || {};
         const history = saveData.dialogueHistory[c.id] || [];
-        const last = history[0]?.text || 'No notes yet.';
-        const safe = String(last).replace(/[&<>\"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
-        return `<article class="journal-entry"><img src="${buildAvatarUrl(c)}" alt=""><div><div class="j-name">${c.name}</div><div class="j-meta">${c.title} · ${count} ENCOUNTER${count===1?'':'S'}</div><div class="j-quote">${safe}</div></div><span class="j-meta">✓</span></article>`;
-      }).join('') + unknown.map(c => `<article class="journal-entry"><div class="w-11 h-12 flex items-center justify-center border-2 border-[#52684d] text-2xl">?</div><div><div class="j-name">UNKNOWN</div><div class="j-meta">UNDISCOVERED · ???</div><div class="j-quote">Someone is around, somewhere.</div></div><span class="j-meta">LOCK</span></article>`).join('');
+        const last = history[0]?.text || c.quote || 'No notes recorded.';
+        const rooms = Array.isArray(meta.rooms) && meta.rooms.length ? meta.rooms.map(x => String(x).toUpperCase()).join(' / ') : 'NOT RECORDED';
+        const firstAt = meta.firstAt ? new Date(meta.firstAt).toLocaleDateString() : 'UNKNOWN';
+        const lastAt = meta.lastAt ? new Date(meta.lastAt).toLocaleDateString() : 'UNKNOWN';
+        dossier = '<div class="journal-dossier"><div class="journal-profile-head"><img src="' + buildAvatarUrl(c) + '" alt=""><div><div class="journal-kicker">PERSONAL FIELD RECORD / ' + escapeJournalText(c.id.toUpperCase()) + '</div><div class="journal-profile-name">' + escapeJournalText(c.name) + '</div><div class="journal-profile-title">' + escapeJournalText(c.title) + '</div></div></div><div class="journal-quote">“' + escapeJournalText(c.quote || 'NO QUOTE ON FILE') + '”</div><div class="journal-stats"><div class="journal-stat"><strong>' + count + '</strong><span>ENCOUNTERS</span></div><div class="journal-stat"><strong>' + (saveData.talkCounts[c.id] || 0) + '</strong><span>LINES HEARD</span></div><div class="journal-stat"><strong>' + history.length + '</strong><span>NOTES KEPT</span></div></div><div class="journal-note"><div class="journal-note-label">FIRST SEEN / ' + escapeJournalText(firstAt) + '</div><div class="journal-note-text">Last seen: ' + escapeJournalText(lastAt) + '</div></div><div class="journal-note"><div class="journal-note-label">PLACES CROSSED</div><div class="journal-note-text">' + escapeJournalText(rooms) + '</div></div><div class="journal-note"><div class="journal-note-label">LAST THING THEY SAID</div><div class="journal-note-text">“' + escapeJournalText(last) + '”</div></div></div>';
+      }
+
+      root.innerHTML = '<div class="journal-layout"><aside class="journal-roster"><div class="journal-section-label">KNOWN MEMBERS</div>' + roster + (hiddenKnown ? '<div class="journal-section-label mt-3">OFF-RECORD</div>' + hiddenKnown : '') + '</aside><section>' + dossier + '</section></div>';
+      root.onclick = event => {
+        const button = event.target.closest('[data-journal-person]');
+        if (!button) return;
+        activeJournalPersonId = button.dataset.journalPerson;
+        renderClubJournal('people');
+      };
     }
 
     function openClubJournal() {
@@ -1898,6 +2015,12 @@
     function nextDialogueLine() {
       if (!activeDlg) return;
       activeDlg.lineIdx += 1;
+      if (!activeDlg.noIntro && !activeDlg.isLogModal) {
+        const roomKey = activeDlg.isPokerTalk ? 'poker' : (currentRoom || 'counter');
+        const nextLine = activeDlg.pool[activeDlg.lineIdx % activeDlg.pool.length];
+        recordJournalLine(activeDlg.charObj, nextLine, roomKey);
+        persistSave();
+      }
       renderDialogueStep();
     }
 
