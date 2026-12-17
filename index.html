@@ -1745,8 +1745,8 @@
       const originalPool = charObj.lines || [];
       let pool = scenePool.length ? scenePool : originalPool;
       if (isPokerTalk) {
-        const filtered = charObj.lines.filter(line => !/call me|name's|i'm |ich bin|stephen mein name|the name is/i.test(line));
-        pool = filtered.length > 0 ? filtered : charObj.lines.slice(0, 5);
+        const filtered = originalPool.filter(line => !/call me|name's|i'm |ich bin|stephen mein name|the name is/i.test(line));
+        pool = scenePool.length ? scenePool : (filtered.length > 0 ? filtered : originalPool.slice(0, 5));
       }
 
       activeDlg = {
