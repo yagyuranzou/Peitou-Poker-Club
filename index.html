@@ -713,7 +713,7 @@
 
     /**
      * 2. 角色資料（PeiTou 7 位 + 隱藏 4 位 + 吧台服務生 BARTENDER）
-     * 只有 OCCULT 與 SHENG 為女性（白人/亞洲系）；其餘為男性。
+     * 只有 OCCULT 與 SHENG 為女性（白人/亞洲系）；其餘為男性。NPC 頭像必須使用各自獨立 seed，不可挪用玩家頭像池。
      */
     const PEITOU_MEMBERS = [
       {
@@ -835,8 +835,8 @@
         archetype: 'THE DREAM READER',
         quote: 'I SAW SOMETHING.',
         preferredRooms: ['lounge', 'listening'],
-        seed: 'PPAC-PLAYER-1',
-        avatarParams: '',
+        seed: 'ppac-occult-dream-reader-female-v6',
+        avatarParams: 'skinColor=f1cba5,e6b98f&hair=long07&hairColor=17111f&clothing=variant05&clothingColor=25202f,61436b&eyes=variant08&mouth=happy01,happy03&mouthColor=c4756c&beardProbability=0&backgroundColor=24172b,3c2947',
         ai: { risk: 0.62, aggression: 0.55, bluff: 0.48, stability: 0.45 },
         lines: [
           'Wait—did you see how that shadow shifted right before you spoke?',
