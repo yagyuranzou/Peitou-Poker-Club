@@ -1987,13 +1987,24 @@
       const c = discovered.find(x => x.id === selectedId);
       if (c) {
         const count = saveData.encounterCounts[c.id] || 0;
-        const meta = saveData.encounterMeta[c.id] || {};
         const history = saveData.dialogueHistory[c.id] || [];
+        let meta = saveData.encounterMeta[c.id];
+        if (!meta) {
+          const oldest = history[history.length - 1];
+          const newest = history[0];
+          meta = {
+            firstAt: oldest?.at || null,
+            lastAt: newest?.at || null,
+            rooms: [...new Set(history.map(row => row.room).filter(Boolean))]
+          };
+          saveData.encounterMeta[c.id] = meta;
+          persistSave();
+        }
         const last = history[0]?.text || c.quote || 'No notes recorded.';
         const rooms = Array.isArray(meta.rooms) && meta.rooms.length ? meta.rooms.map(x => String(x).toUpperCase()).join(' / ') : 'NOT RECORDED';
         const firstAt = meta.firstAt ? new Date(meta.firstAt).toLocaleDateString() : 'UNKNOWN';
         const lastAt = meta.lastAt ? new Date(meta.lastAt).toLocaleDateString() : 'UNKNOWN';
-        dossier = '<div class="journal-dossier"><div class="journal-profile-head"><img src="' + buildAvatarUrl(c) + '" alt=""><div><div class="journal-kicker">PERSONAL FIELD RECORD / ' + escapeJournalText(c.id.toUpperCase()) + '</div><div class="journal-profile-name">' + escapeJournalText(c.name) + '</div><div class="journal-profile-title">' + escapeJournalText(c.title) + '</div></div></div><div class="journal-quote">“' + escapeJournalText(c.quote || 'NO QUOTE ON FILE') + '”</div><div class="journal-stats"><div class="journal-stat"><strong>' + count + '</strong><span>ENCOUNTERS</span></div><div class="journal-stat"><strong>' + (saveData.talkCounts[c.id] || 0) + '</strong><span>LINES HEARD</span></div><div class="journal-stat"><strong>' + history.length + '</strong><span>NOTES KEPT</span></div></div><div class="journal-note"><div class="journal-note-label">FIRST SEEN / ' + escapeJournalText(firstAt) + '</div><div class="journal-note-text">Last seen: ' + escapeJournalText(lastAt) + '</div></div><div class="journal-note"><div class="journal-note-label">PLACES CROSSED</div><div class="journal-note-text">' + escapeJournalText(rooms) + '</div></div><div class="journal-note"><div class="journal-note-label">LAST THING THEY SAID</div><div class="journal-note-text">“' + escapeJournalText(last) + '”</div></div></div>';
+        dossier = '<div class="journal-dossier"><div class="journal-profile-head"><img src="' + buildAvatarUrl(c) + '" alt=""><div><div class="journal-kicker">PERSONAL FIELD RECORD / ' + escapeJournalText(c.id.toUpperCase()) + '</div><div class="journal-profile-name">' + escapeJournalText(c.name) + '</div><div class="journal-profile-title">' + escapeJournalText(c.title) + '</div></div></div><div class="journal-quote">“' + escapeJournalText(c.quote || 'NO QUOTE ON FILE') + '”</div><div class="journal-stats"><div class="journal-stat"><strong>' + count + '</strong><span>ENCOUNTERS</span></div><div class="journal-stat"><strong>' + (saveData.talkCounts[c.id] || 0) + '</strong><span>DIALOGUE LINES</span></div><div class="journal-stat"><strong>' + history.length + '</strong><span>NOTES KEPT</span></div></div><div class="journal-note"><div class="journal-note-label">FIRST SEEN / ' + escapeJournalText(firstAt) + '</div><div class="journal-note-text">Last seen: ' + escapeJournalText(lastAt) + '</div></div><div class="journal-note"><div class="journal-note-label">PLACES CROSSED</div><div class="journal-note-text">' + escapeJournalText(rooms) + '</div></div><div class="journal-note"><div class="journal-note-label">LAST THING THEY SAID</div><div class="journal-note-text">“' + escapeJournalText(last) + '”</div></div></div>';
       }
 
       root.innerHTML = '<div class="journal-layout"><aside class="journal-roster"><div class="journal-section-label">KNOWN MEMBERS</div>' + roster + (hiddenKnown ? '<div class="journal-section-label mt-3">OFF-RECORD</div>' + hiddenKnown : '') + '</aside><section>' + dossier + '</section></div>';
