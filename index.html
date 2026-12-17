@@ -612,7 +612,7 @@
     function buildAvatarUrl(charObj) {
       if (!charObj || charObj.isDefaultPlayer) return makeDefaultPlayerAvatar();
       const base = `https://api.dicebear.com/9.x/pixel-art/svg?seed=${encodeURIComponent(charObj.seed)}`;
-      const style = 'backgroundColor=17231f&backgroundType=solid&glassesProbability=0&hatProbability=0&accessoriesProbability=0&beardProbability=0';
+      const style = 'backgroundColor=17231f&glassesProbability=0&hatProbability=0&accessoriesProbability=0&beardProbability=0';
       return charObj.avatarParams ? `${base}&${style}&${charObj.avatarParams}` : `${base}&${style}`;
     }
 
@@ -629,7 +629,7 @@
         quote: 'NO PATTERN. NO MERCY.',
         preferredRooms: ['counter', 'lounge'],
         seed: 'ppac-ranzou-y-founder-v3',
-        avatarParams: `skinColor=f5cfa0,eac393&hair=long14&hairColor=181c20&clothing=variant06&clothingColor=121614&${MALE_CLEAN_MOUTH}`,
+        avatarParams: `skinColor=c99572,b98769&hair=long14&hairColor=101719&clothing=variant06&clothingColor=111916,263b2c&${MALE_CLEAN_MOUTH}`,
         ai: { risk: 0.85, aggression: 0.82, bluff: 0.65, stability: 0.25 },
         lines: [
           'You walked past the neon without blinking—good, this place wasn\'t built for tourists.',
@@ -657,7 +657,7 @@
         quote: 'WHY RISK WHAT YOU ALREADY HAVE?',
         preferredRooms: ['counter', 'lounge'],
         seed: 'ppac-tkse-housekeeper-v3',
-        avatarParams: `skinColor=e6be92,d9ad7e&hair=short01&hairColor=1b1817&clothing=variant02&clothingColor=232a25&${MALE_CLEAN_MOUTH}`,
+        avatarParams: `skinColor=d5aa85,c49370&hair=short01&hairColor=171a1c&clothing=variant02&clothingColor=202a29,48534c&${MALE_CLEAN_MOUTH}`,
         ai: { risk: 0.25, aggression: 0.28, bluff: 0.12, stability: 0.88 },
         lines: [
           '今日も静かだな……急ぐ必要はない、湯気が出るまで待てばいい。',
@@ -685,7 +685,7 @@
         quote: 'IT\'S NOT THAT DEEP.',
         preferredRooms: ['listening', 'lounge'],
         seed: 'ppac-kusg-floating-v3',
-        avatarParams: `skinColor=f5cfa0,eac393&hair=short12&hairColor=3a332d&clothing=variant04&clothingColor=2e3d36&${MALE_CLEAN_MOUTH}`,
+        avatarParams: `skinColor=e0b58f,c99572&hair=short12&hairColor=292b31&clothing=variant04&clothingColor=26323a,53616a&${MALE_CLEAN_MOUTH}`,
         ai: { risk: 0.52, aggression: 0.45, bluff: 0.28, stability: 0.92 },
         lines: [
           'Hmm, it\'s really not that deep—just let the sound drift around for a bit.',
@@ -713,7 +713,7 @@
         quote: 'SOME DAYS YOU JUST CALL.',
         preferredRooms: ['smoking', 'lounge'],
         seed: 'ppac-eric-bluemonday-v3',
-        avatarParams: `skinColor=e6be92,f1cfa8&hair=short05&hairColor=1c1a19&clothing=variant03&clothingColor=1b2229&${MALE_CLEAN_MOUTH}`,
+        avatarParams: `skinColor=c99572,b98769&hair=short05&hairColor=151719&clothing=variant03&clothingColor=171e27,34414e&${MALE_CLEAN_MOUTH}`,
         ai: { risk: 0.42, aggression: 0.36, bluff: 0.2, stability: 0.35 },
         lines: [
           '...Yeah. Some days the air just feels heavier than usual.',
@@ -769,7 +769,7 @@
         quote: 'EVERYBODY KNOWS THE CHORUS.',
         preferredRooms: ['listening', 'smoking'],
         seed: 'ppac-ly13-outlaw-v3',
-        avatarParams: `skinColor=e6be92,d9ad7e&hair=short10&hairColor=241e1b&clothing=variant05&clothingColor=2b1d24&${MALE_CLEAN_MOUTH}`,
+        avatarParams: `skinColor=d5aa85,c49370&hair=short10&hairColor=211a1d&clothing=variant05&clothingColor=30202a,68404a&${MALE_CLEAN_MOUTH}`,
         ai: { risk: 0.64, aggression: 0.66, bluff: 0.45, stability: 0.58 },
         lines: [
           'That bassline has hook written all over it—even the walls know the chorus.',
@@ -797,7 +797,7 @@
         quote: 'YOUR HAND IS BORING.',
         preferredRooms: ['counter', 'smoking'],
         seed: 'ppac-c-artcritic-v3',
-        avatarParams: `skinColor=f5cfa0,eac393&hair=short08&hairColor=f0c84b&clothing=variant01&clothingColor=3b2d18&${MALE_CLEAN_MOUTH}`,
+        avatarParams: `skinColor=d6ad8a,c18c68&hair=short08&hairColor=d6a92e&clothing=variant01&clothingColor=302819,75602c&${MALE_CLEAN_MOUTH}`,
         ai: { risk: 0.78, aggression: 0.88, bluff: 0.62, stability: 0.4 },
         lines: [
           'Bold choice walking in here with that expression—unfortunately, it\'s derivative.',
@@ -828,7 +828,7 @@
         quote: 'CALCULATE BEFORE YOU COMMIT.',
         isHidden: true,
         seed: 'ppac-stephen-ledger-v3',
-        avatarParams: `skinColor=f5cfa0,ffdbac&hair=short02&hairColor=2b2623&clothing=variant02&clothingColor=1b232b&${MALE_CLEAN_MOUTH}`,
+        avatarParams: `skinColor=e0b58f,c99572&hair=short02&hairColor=242629&clothing=variant02&clothingColor=171f2a,394657&${MALE_CLEAN_MOUTH}`,
         ai: { risk: 0.35, aggression: 0.42, bluff: 0.16, stability: 0.94 },
         lines: [
           'Every number leaves a ledger, even when people pretend it doesn\'t count.',
@@ -856,7 +856,7 @@
         quote: 'TEST THE LIMIT UNTIL IT CLICKS.',
         isHidden: true,
         seed: 'ppac-br-breaker-v3',
-        avatarParams: `skinColor=eac393,f5cfa0&hair=short14&hairColor=1e2421&clothing=variant04&clothingColor=17261f&${MALE_CLEAN_MOUTH}`,
+        avatarParams: `skinColor=c99572,b98769&hair=short14&hairColor=18221f&clothing=variant04&clothingColor=17251f,3e5947&${MALE_CLEAN_MOUTH}`,
         ai: { risk: 0.9, aggression: 0.85, bluff: 0.72, stability: 0.2 },
         lines: [
           'Everything trips eventually if you feed enough current into a tight loop.',
@@ -884,7 +884,7 @@
         quote: 'STILLNESS ANSWERS NOISE.',
         isHidden: true,
         seed: 'ppac-shin-antithesis-v3',
-        avatarParams: `skinColor=f5cfa0,e6be92&hair=short03&hairColor=14171a&clothing=variant06&clothingColor=1e2226&${MALE_CLEAN_MOUTH}`,
+        avatarParams: `skinColor=d2ad8e,b98d70&hair=short03&hairColor=111820&clothing=variant06&clothingColor=1a222d,46505f&${MALE_CLEAN_MOUTH}`,
         ai: { risk: 0.48, aggression: 0.58, bluff: 0.25, stability: 0.9 },
         lines: [
           'Mirror images look identical until you realize every angle is reversed.',
@@ -940,7 +940,7 @@
       id: 'barista',
       name: 'BARTENDER',
       seed: 'ppac-house-barista-v2',
-      avatarParams: `skinColor=f5cfa0,eac393&hair=short07&hairColor=241b15&clothing=variant01&clothingColor=1e272e&${MALE_CLEAN_MOUTH}`,
+      avatarParams: `skinColor=d5aa85,c49370&hair=short07&hairColor=211a17&clothing=variant01&clothingColor=202a32,4a5c65&${MALE_CLEAN_MOUTH}`,
       lines: [
         'Welcome in. Coffee machine is hot, bar lights are low.',
         'I just pour the drinks and wipe the counter—the real stories are at the tables.',
