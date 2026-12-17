@@ -202,6 +202,17 @@
     .pixel-img {
       image-rendering: pixelated;
     }
+    #poker-player-avatar { cursor:pointer; transition:transform .12s ease, box-shadow .12s ease; }
+    #poker-player-avatar:hover { transform:translateY(-2px); box-shadow:0 0 0 2px #d7a94b; }
+    #player-avatar-picker { position:fixed; inset:0; z-index:1200; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(8,19,17,.82); }
+    #player-avatar-picker.hidden { display:none; }
+    #player-avatar-picker .picker-shell { width:min(440px,100%); background:#d9dfae; color:#24372d; border:4px solid #172a25; box-shadow:inset 0 0 0 3px #829b68,6px 6px 0 rgba(0,0,0,.55); padding:14px; }
+    #player-avatar-picker .picker-title { font:27px 'VT323',monospace; color:#203b2d; }
+    #player-avatar-picker .picker-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; margin:12px 0; }
+    #player-avatar-picker .avatar-choice { border:3px solid #263b30; background:#f0edc9; padding:5px; cursor:pointer; color:#24372d; font:16px 'VT323',monospace; }
+    #player-avatar-picker .avatar-choice img { display:block; width:100%; aspect-ratio:1; image-rendering:pixelated; }
+    #player-avatar-picker .avatar-choice.selected { border-color:#b18a42; background:#f4e9a5; box-shadow:0 0 0 2px #b18a42; }
+    #player-avatar-picker .picker-note { font:17px 'VT323',monospace; color:#52684d; }
 
     .pixel-scene-img {
       image-rendering: pixelated;
@@ -599,8 +610,17 @@
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
+    const PLAYER_AVATAR_POOL = Array.from({ length: 8 }, (_, index) => ({
+      seed: ['PPAC-PLAYER-01','PPAC-PLAYER-02','PPAC-PLAYER-03','PPAC-PLAYER-04','PPAC-PLAYER-05','PPAC-PLAYER-06','PPAC-PLAYER-07','PPAC-PLAYER-08'][index],
+      label: ['01 // STATIC','02 // RUNNER','03 // GHOST','04 // SIGNAL','05 // NOMAD','06 // GLITCH','07 // AFTERHOURS','08 // UNKNOWN'][index]
+    }));
+
+    function getPlayerAvatar() {
+      return PLAYER_AVATAR_POOL[saveData.playerAvatarIndex] || PLAYER_AVATAR_POOL[0];
+    }
+
     function buildAvatarUrl(charObj) {
-      if (!charObj || charObj.isDefaultPlayer) return makeDefaultPlayerAvatar();
+      if (!charObj) charObj = getPlayerAvatar();
 
       // DiceBear 10+ uses explicit *Variant parameter names.
       // Keep character definitions readable in their legacy form, then
@@ -756,8 +776,8 @@
         archetype: 'THE DREAM READER',
         quote: 'I SAW SOMETHING.',
         preferredRooms: ['lounge', 'listening'],
-        seed: 'ppac-occult-dreamreader-v4',
-        avatarParams: 'skinColor=f5cfa0,eac393&hair=long04,long06,long08&hairColor=241933&eyes=variant06,variant09&mouth=happy01,happy02&mouthColor=c97a7e&beardProbability=0',
+        seed: 'PPAC-PLAYER-1',
+        avatarParams: '',
         ai: { risk: 0.62, aggression: 0.55, bluff: 0.48, stability: 0.45 },
         lines: [
           'Wait—did you see how that shadow shifted right before you spoke?',
@@ -1084,6 +1104,7 @@
     function defaultSave() {
       return {
         playerName: 'PLAYER 1',
+        playerAvatarIndex: 0,
         chips: 5000,
         vibe: 'CAFE',
         talkCounts: {},
@@ -1105,6 +1126,7 @@
           ...parsed,
           chips: typeof parsed.chips === 'number' && parsed.chips >= 0 ? parsed.chips : 5000,
           playerName: (typeof parsed.playerName === 'string' && parsed.playerName.trim()) ? parsed.playerName.trim() : 'PLAYER 1',
+          playerAvatarIndex: Number.isInteger(parsed.playerAvatarIndex) && parsed.playerAvatarIndex >= 0 && parsed.playerAvatarIndex < 8 ? parsed.playerAvatarIndex : 0,
           talkCounts: parsed.talkCounts && typeof parsed.talkCounts === 'object' ? parsed.talkCounts : {},
           revealedNames: parsed.revealedNames && typeof parsed.revealedNames === 'object' ? parsed.revealedNames : {},
           metHidden: parsed.metHidden && typeof parsed.metHidden === 'object' ? parsed.metHidden : {},
@@ -2191,7 +2213,7 @@ stephen: {
         name: saveData.playerName,
         isHuman: true,
         isHidden: false,
-        avatarObj: { name: saveData.playerName, isDefaultPlayer: true },
+        avatarObj: { ...getPlayerAvatar(), name: saveData.playerName },
         stack: saveData.chips,
         hand: [],
         folded: false,
@@ -2717,7 +2739,9 @@ stephen: {
 
       const human = pokerState.seats[0];
       const playerAvatar = document.getElementById('poker-player-avatar');
-      playerAvatar.src = buildAvatarUrl({ seed: 'PPAC-PLAYER-1' });
+      playerAvatar.src = buildAvatarUrl(getPlayerAvatar());
+      playerAvatar.alt = saveData.playerName;
+      playerAvatar.title = '點擊更換你的頭像';
 
       document.getElementById('player-cards').innerHTML = human && human.hand.length > 0
         ? human.hand.map(c => renderCardHtml(c, false)).join('')
@@ -2871,6 +2895,52 @@ stephen: {
       }
       renderMusicPanel();
     });
+
+    document.getElementById('poker-player-avatar').addEventListener('click', openPlayerAvatarPicker);
+
+    function openPlayerAvatarPicker() {
+      let modal = document.getElementById('player-avatar-picker');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'player-avatar-picker';
+        modal.className = 'hidden';
+        modal.innerHTML = `
+          <div class="picker-shell" role="dialog" aria-modal="true" aria-label="選擇玩家頭像">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="picker-title">SELECT YOUR AVATAR</div>
+                <div class="picker-note">CHOOSE ONE OF 8 PIXEL IDENTITIES</div>
+              </div>
+              <button type="button" class="btn-term" data-picker-close>✕</button>
+            </div>
+            <div class="picker-grid" data-picker-grid></div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="picker-note">選擇後立即套用</span>
+              <button type="button" class="btn-term" data-picker-close>CLOSE</button>
+            </div>
+          </div>`;
+        modal.addEventListener('click', event => {
+          if (event.target === modal || event.target.closest('[data-picker-close]')) modal.classList.add('hidden');
+        });
+        document.body.appendChild(modal);
+      }
+      const grid = modal.querySelector('[data-picker-grid]');
+      grid.innerHTML = PLAYER_AVATAR_POOL.map((avatar, index) => `
+        <button type="button" class="avatar-choice ${index === saveData.playerAvatarIndex ? 'selected' : ''}" data-avatar-index="${index}" aria-label="選擇頭像 ${index + 1}">
+          <img src="${buildAvatarUrl(avatar)}" alt="">
+          <span>${String(index + 1).padStart(2, '0')}</span>
+        </button>`).join('');
+      grid.querySelectorAll('[data-avatar-index]').forEach(button => {
+        button.addEventListener('click', () => {
+          saveData.playerAvatarIndex = Number(button.dataset.avatarIndex);
+          persistSave();
+          if (pokerState.seats[0]) pokerState.seats[0].avatarObj = { ...getPlayerAvatar(), name: saveData.playerName };
+          modal.classList.add('hidden');
+          renderPokerTable();
+        });
+      });
+      modal.classList.remove('hidden');
+    }
 
     document.getElementById('btn-open-poker-log').addEventListener('click', openPokerLogInDialogue);
     document.getElementById('btn-open-journal').addEventListener('click', openClubJournal);
