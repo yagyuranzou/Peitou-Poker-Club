@@ -227,6 +227,28 @@
     ::-webkit-scrollbar-track { background: #050805; }
     ::-webkit-scrollbar-thumb { background: #1b5e2e; border-radius: 3px; }
     ::-webkit-scrollbar-thumb:hover { background: #33ff66; }
+
+    /* ChatGPT optimized build: keyboard focus, compact turn feedback, mobile controls */
+    :focus-visible { outline: 2px solid var(--amber) !important; outline-offset: 3px; }
+    button, input { touch-action: manipulation; }
+    button { -webkit-tap-highlight-color: transparent; }
+    #poker-turn-status {
+      min-height: 38px; padding: 8px 11px; display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      border: 1px solid rgba(51,255,102,.3); border-radius: 5px;
+      background: rgba(5,12,7,.92); color: var(--text-soft); font-size: 11px;
+    }
+    #poker-turn-status.is-your-turn { border-color: var(--amber); color: var(--amber); }
+    #poker-turn-status .turn-hint { color: rgba(200,247,210,.68); font-size: 10px; }
+    #poker-log > div { overflow-wrap: anywhere; border-bottom: 1px solid rgba(27,94,46,.2); padding: 2px 0; }
+    @media (max-width: 640px) {
+      #poker-container .btn-term { min-height: 38px; }
+      #raise-amount-input { min-height: 38px; }
+      #poker-npc-seats { grid-template-columns: minmax(0,1fr) !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -236,7 +258,7 @@
   <!-- 俱樂部標題畫面（無大門視覺與熱區） -->
   <section id="entrance-view" class="relative flex-1 flex flex-col justify-between overflow-hidden bg-[#050805]">
     <div class="relative z-20 max-w-5xl w-full mx-auto px-4 pt-6 flex items-center justify-between text-xs text-[#c8f7d2]/80">
-      <span>PPAC // VIRTUAL CHIPS ONLY</span>
+      <span>PPAC // VIRTUAL CHIPS ONLY · OPTIMIZED BUILD 2.0</span>
       <span id="entrance-chip-preview" class="text-[#ffb000] font-bold">CHIPS: 5,000</span>
     </div>
 
@@ -391,7 +413,11 @@
             </div>
           </div>
 
-          <!-- 3 位 NPC 座位（含完整人物介紹） -->
+          <div id="poker-turn-status" role="status" aria-live="polite">
+            <span>等待牌局開始。</span><span class="turn-hint">YOUR TABLE / 25—50</span>
+          </div>
+
+          <!-- 3 位 NPC 座位（人物透過互動逐步認識） -->
           <div id="poker-npc-seats" class="grid grid-cols-1 md:grid-cols-3 gap-2 shrink-0"></div>
 
           <!-- 公共牌與牌桌訊息 -->
@@ -1885,7 +1911,11 @@
     }
 
     function pickThreeOpponents() {
-      const shuffled = [...PEITOU_MEMBERS].sort(() => Math.random() - 0.5);
+      const shuffled = [...PEITOU_MEMBERS];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
       const picks = shuffled.slice(0, 3);
 
       if (Math.random() < 0.06 && (saveData.chips >= 4000 || saveData.unlockedOffice)) {
@@ -2203,7 +2233,11 @@
       const seat = pokerState.seats[seatIdx];
       if (!seat || seat.folded || seat.allIn) return;
 
-      const toCall = Math.max(0, pokerState.currentBet - seat.streetBet);
+      if (seatIdx !== pokerState.turnIdx || pokerState.stage === 'SHOWDOWN' || pokerState.stage === 'BUSTED') return;
+
+      let toCall = Math.max(0, pokerState.currentBet - seat.streetBet);
+      if (action === 'check' && toCall > 0) return;
+      if (action === 'call' && toCall === 0) action = 'check';
 
       if (action === 'fold') {
         seat.folded = true;
@@ -2227,19 +2261,39 @@
         pushPokerLog(`${seat.name} CALL ${pay}${seat.allIn ? ' (ALL-IN)' : ''}`);
       } else if (action === 'raise' || action === 'allin') {
         let targetTotal = desiredRaiseTo;
-        if (action === 'allin') {
-          targetTotal = seat.streetBet + seat.stack;
+        const minTarget = pokerState.currentBet > 0
+          ? pokerState.currentBet + pokerState.minRaiseIncrement
+          : 50;
+        const maxPossible = seat.streetBet + seat.stack;
+
+        // A short raise is legal only when the player is genuinely all-in.
+        if (action === 'raise' && maxPossible < minTarget) return;
+        if (action === 'allin' && maxPossible <= pokerState.currentBet) {
+          action = 'call';
+          const pay = Math.min(seat.stack, toCall);
+          seat.stack -= pay;
+          seat.streetBet += pay;
+          seat.totalContribution += pay;
+          if (seat.stack === 0) seat.allIn = true;
+          seat.actedThisStreet = true;
+          pokerState.pot += pay;
+          if (seat.isHuman) {
+            saveData.chips = seat.stack;
+            persistSave();
+          }
+          pushPokerLog(`${seat.name} CALL ${pay}${seat.allIn ? ' (ALL-IN)' : ''}`);
         } else {
-          const minTarget = pokerState.currentBet > 0
-            ? pokerState.currentBet + pokerState.minRaiseIncrement
-            : 50;
-          targetTotal = Math.max(minTarget, Number(desiredRaiseTo) || minTarget);
+          if (action === 'allin') {
+            targetTotal = maxPossible;
+          } else {
+            targetTotal = Math.max(minTarget, Number(desiredRaiseTo) || minTarget);
+            targetTotal = Math.min(targetTotal, maxPossible);
+          }
         }
 
-        const maxPossible = seat.streetBet + seat.stack;
-        if (targetTotal >= maxPossible) {
-          targetTotal = maxPossible;
-        }
+        if (action === 'call') {
+          // The all-in amount did not exceed the outstanding wager; no raise occurred.
+        } else {
 
         const added = Math.max(0, targetTotal - seat.streetBet);
         seat.stack -= added;
@@ -2248,24 +2302,27 @@
         if (seat.stack === 0) seat.allIn = true;
         pokerState.pot += added;
 
+        let fullRaise = false;
         if (seat.streetBet > pokerState.currentBet) {
           const inc = seat.streetBet - pokerState.currentBet;
-          if (inc >= pokerState.minRaiseIncrement) {
+          fullRaise = inc >= pokerState.minRaiseIncrement;
+          if (fullRaise) {
             pokerState.minRaiseIncrement = inc;
-          }
-          pokerState.currentBet = seat.streetBet;
-          for (const other of pokerState.seats) {
-            if (other !== seat && !other.folded && !other.allIn) {
-              other.actedThisStreet = false;
+            for (const other of pokerState.seats) {
+              if (other !== seat && !other.folded && !other.allIn) {
+                other.actedThisStreet = false;
+              }
             }
           }
+          pokerState.currentBet = seat.streetBet;
         }
         seat.actedThisStreet = true;
         if (seat.isHuman) {
           saveData.chips = seat.stack;
           persistSave();
         }
-        pushPokerLog(`${seat.name} ${action === 'allin' || seat.allIn ? 'ALL-IN' : 'RAISE TO'} ${seat.streetBet}`);
+        pushPokerLog(`${seat.name} ${action === 'allin' || seat.allIn ? 'ALL-IN' : 'RAISE TO'} ${seat.streetBet}${action === 'allin' && !fullRaise && seat.streetBet > 0 ? ' (SHORT)' : ''}`);
+        }
       }
 
       syncHud();
@@ -2450,6 +2507,24 @@
 
       const isHumanTurn = pokerState.turnIdx === 0 && human && !human.folded && !human.allIn && pokerState.stage !== 'SHOWDOWN' && pokerState.stage !== 'BUSTED';
       const toCall = human ? Math.max(0, pokerState.currentBet - human.streetBet) : 0;
+      const turnStatus = document.getElementById('poker-turn-status');
+      turnStatus.classList.toggle('is-your-turn', Boolean(isHumanTurn));
+      const turnMain = isHumanTurn
+        ? (toCall > 0 ? `輪到你行動 · 需要補 ${Math.min(human.stack, toCall).toLocaleString()} CHIPS` : '輪到你行動 · 可以 CHECK 或下注')
+        : (pokerState.stage === 'SHOWDOWN' ? '本手結束 · 正在結算'
+          : pokerState.stage === 'BUSTED' ? '籌碼不足 · 重新買入即可繼續'
+          : pokerState.turnIdx >= 0 ? `${pokerState.seats[pokerState.turnIdx]?.name || '對手'} 正在思考…`
+          : '等待下一手牌');
+      const turnHint = toCall > 0
+        ? `POT ${pokerState.pot.toLocaleString()} · CALL ${Math.min(human.stack, toCall).toLocaleString()}`
+        : `POT ${pokerState.pot.toLocaleString()} · MIN RAISE ${Math.max(50, pokerState.currentBet + pokerState.minRaiseIncrement).toLocaleString()}`;
+      turnStatus.replaceChildren();
+      const turnMainEl = document.createElement('span');
+      turnMainEl.textContent = turnMain;
+      const turnHintEl = document.createElement('span');
+      turnHintEl.className = 'turn-hint';
+      turnHintEl.textContent = turnHint;
+      turnStatus.append(turnMainEl, turnHintEl);
 
       document.getElementById('btn-act-fold').disabled = !isHumanTurn;
       document.getElementById('btn-act-check').disabled = !isHumanTurn || toCall > 0;
@@ -2480,7 +2555,12 @@
         presetBtn.disabled = !isHumanTurn || !human || human.stack <= toCall;
       });
 
-      document.getElementById('poker-log').innerHTML = pokerState.logs.map(l => `<div>${l}</div>`).join('');
+      const pokerLog = document.getElementById('poker-log');
+      pokerLog.replaceChildren(...pokerState.logs.map(line => {
+        const row = document.createElement('div');
+        row.textContent = line;
+        return row;
+      }));
     }
 
     /**
