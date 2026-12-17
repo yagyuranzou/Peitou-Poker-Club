@@ -600,10 +600,9 @@
     }
 
     function buildAvatarUrl(charObj) {
-      const seed = charObj && charObj.seed ? charObj.seed : 'PPAC-PLAYER-1';
-      const base = `https://api.dicebear.com/9.x/pixel-art/svg?seed=${encodeURIComponent(seed)}`;
-      const style = 'backgroundColor=17231f&glassesProbability=0&hatProbability=0&accessoriesProbability=0&beardProbability=0';
-      return charObj.avatarParams ? `${base}&${style}&${charObj.avatarParams}` : `${base}&${style}`;
+      if (!charObj || charObj.isDefaultPlayer) return makeDefaultPlayerAvatar();
+      const base = `https://api.dicebear.com/9.x/pixel-art/svg?seed=${encodeURIComponent(charObj.seed || 'PPAC-PLAYER-1')}`;
+      return charObj.avatarParams ? `${base}&${charObj.avatarParams}` : base;
     }
 
     /**
@@ -1635,7 +1634,6 @@
           >
             <img
               src="${buildAvatarUrl(charObj)}"
-              onerror="this.onerror=null;this.src='${makeSvgFallback(charObj.name, isOrange ? '#ff8800' : '#33ff66')}'"
               alt=""
               class="w-full h-full object-cover rounded-[5px] pixel-img pointer-events-none"
             />
@@ -1653,7 +1651,6 @@
         >
           <img
             src="${buildAvatarUrl(BARISTA_CHAR)}"
-            onerror="this.onerror=null;this.src='${makeSvgFallback('BT', '#66f0ff')}'"
             alt=""
             class="w-full h-full object-cover rounded-[5px] pixel-img pointer-events-none"
           />
@@ -1724,10 +1721,7 @@
       const isOrange = Boolean(charObj.isHidden);
 
       const avatarImg = document.getElementById('dlg-avatar');
-      avatarImg.onerror = () => {
-        avatarImg.onerror = null;
-        avatarImg.src = makeSvgFallback(charObj.name, isOrange ? '#ff8800' : (isLogModal ? '#66f0ff' : '#33ff66'));
-      };
+      avatarImg.onerror = null;
       avatarImg.src = buildAvatarUrl(charObj);
       avatarImg.style.borderColor = isOrange ? '#ff8800' : (isLogModal ? '#66f0ff' : '#33ff66');
 
@@ -2650,7 +2644,6 @@ stephen: {
                 >
                   <img
                     src="${buildAvatarUrl(s.avatarObj)}"
-                    onerror="this.onerror=null;this.src='${makeSvgFallback(s.name, s.isHidden ? '#ff8800' : '#33ff66')}'"
                     alt="${s.name}"
                     class="w-full h-full object-cover pixel-img pointer-events-none"
                   />
