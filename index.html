@@ -599,19 +599,9 @@
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
-    function makeDefaultPlayerAvatar() {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-        <rect width="64" height="64" fill="#071009"/>
-        <rect x="2" y="2" width="60" height="60" fill="none" stroke="#33ff66" stroke-width="2" opacity="0.7"/>
-        <circle cx="32" cy="24" r="10" fill="#1b5e2e" stroke="#33ff66" stroke-width="1.5"/>
-        <path d="M16 52 C16 40 48 40 48 52 Z" fill="#1b5e2e" stroke="#33ff66" stroke-width="1.5"/>
-      </svg>`;
-      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-    }
-
     function buildAvatarUrl(charObj) {
-      if (!charObj || charObj.isDefaultPlayer) return makeDefaultPlayerAvatar();
-      const base = `https://api.dicebear.com/9.x/pixel-art/svg?seed=${encodeURIComponent(charObj.seed)}`;
+      const seed = charObj && charObj.seed ? charObj.seed : 'PPAC-PLAYER-1';
+      const base = `https://api.dicebear.com/9.x/pixel-art/svg?seed=${encodeURIComponent(seed)}`;
       const style = 'backgroundColor=17231f&glassesProbability=0&hatProbability=0&accessoriesProbability=0&beardProbability=0';
       return charObj.avatarParams ? `${base}&${style}&${charObj.avatarParams}` : `${base}&${style}`;
     }
@@ -2707,7 +2697,7 @@ stephen: {
 
       const human = pokerState.seats[0];
       const playerAvatar = document.getElementById('poker-player-avatar');
-      playerAvatar.src = makeDefaultPlayerAvatar();
+      playerAvatar.src = buildAvatarUrl({ seed: 'PPAC-PLAYER-1' });
 
       document.getElementById('player-cards').innerHTML = human && human.hand.length > 0
         ? human.hand.map(c => renderCardHtml(c, false)).join('')
