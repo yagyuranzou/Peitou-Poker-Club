@@ -249,6 +249,68 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
+
+    /* PPAC GBA / Emerald-inspired visual pass */
+    :root {
+      --gba-ink:#182b24; --gba-deep:#203e32; --gba-leaf:#5c9a59;
+      --gba-mint:#b9d8a0; --gba-paper:#e5e6bb; --gba-shadow:#354b3c;
+      --gba-gold:#d7a94b; --gba-blue:#6d9eaa;
+    }
+    html,body { background:#172a25; color:#e5e6bb; font-family:'VT323','JetBrains Mono',monospace; font-size:18px; }
+    .glow,.glow-amber { text-shadow:none; }
+    .panel { background:#314b3b; border:3px solid #172a25; border-radius:0!important;
+      box-shadow:inset 0 0 0 2px #829b68, 4px 4px 0 #101c19; }
+    .btn-term { border:2px solid #182b24; border-radius:0; background:#d9dfae; color:#263a2d;
+      box-shadow:inset 2px 2px #f3f0c9,inset -2px -2px #83956d,2px 2px 0 #14221d;
+      font-family:'VT323',monospace;font-size:20px;letter-spacing:.03em; }
+    .btn-term:hover:not(:disabled) { background:#f1e8a7;color:#182b24;box-shadow:inset 2px 2px #fff4c6,inset -2px -2px #b18a42,2px 2px 0 #14221d; }
+    .btn-amber,.btn-amber:hover:not(:disabled) { background:#d8b65c;color:#342c1c;border-color:#182b24; }
+    .unified-room-box { height:410px; image-rendering:pixelated; }
+    .scene-hotspot { border:2px solid transparent;border-radius:0;background:transparent; }
+    .scene-hotspot:hover,.scene-hotspot:focus-visible { border:2px solid #f2e6a0;background:rgba(242,230,160,.12);box-shadow:none; }
+    .scene-hotspot.amber-zone { border-color:transparent; }
+    .avatar-token { width:44px;height:52px;padding:1px;border:2px solid #172a25;border-radius:0;background:#d7dcae;
+      box-shadow:2px 2px 0 #101c19;image-rendering:pixelated; }
+    @media(min-width:640px){.avatar-token{width:50px;height:58px}}
+    .avatar-token img { border-radius:0!important; image-rendering:pixelated; }
+    .avatar-token:hover,.avatar-token:focus-visible { transform:translate(-50%,-50%) translateY(-3px)!important;border-color:#f4e9a5;box-shadow:2px 4px 0 #101c19; }
+    .pixel-scene-img { image-rendering:pixelated; }
+    .crt-overlay { opacity:.07;background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(14,28,23,.2) 4px); }
+    #scene-container > div:first-child { background:#243c31!important;border-color:#829b68!important; }
+    #scene-container .unified-room-box { border-top:2px solid #172a25; }
+    #persistent-club-log { background:#243c31;border:2px solid #172a25;border-radius:0;box-shadow:2px 2px 0 #101c19; }
+    .club-bottom-log-box { font-family:'VT323',monospace;font-size:17px; }
+    #dialogue-modal { background:rgba(8,19,17,.78); }
+    #dialogue-modal > div { max-width:620px;padding:10px;background:#d9dfae;border:4px solid #172a25;border-radius:0;
+      box-shadow:inset 0 0 0 3px #829b68,6px 6px 0 rgba(0,0,0,.55);color:#24372d;gap:9px; }
+    #dlg-avatar { width:64px;height:64px;border:3px solid #172a25!important;border-radius:0;background:#b7c895; }
+    #dlg-speaker { color:#203b2d!important;font-family:'VT323',monospace;font-size:27px;text-shadow:none; }
+    #dlg-sub { color:#52684d!important;font-family:'VT323',monospace;font-size:17px; }
+    #dlg-text { background:#f0edc9!important;border:3px solid #263b30!important;border-radius:0!important;
+      color:#24372d!important;min-height:106px;padding:13px!important;font-family:'VT323',monospace;font-size:23px;line-height:1.15; }
+    #dlg-counter { color:#52684d!important;font-family:'VT323',monospace;font-size:17px; }
+    #dialogue-modal .btn-term { min-height:38px; }
+    .gba-dialog-caret { color:#314b3b;animation:gbaBlink .8s steps(2,end) infinite; }
+    @keyframes gbaBlink { 50%{opacity:0} }
+    .gba-nameplate { display:inline-block;padding:1px 8px;background:#314b3b;color:#f0edc9;border:2px solid #172a25; }
+    #club-journal-modal { background:rgba(8,19,17,.82); }
+    #club-journal-modal .journal-shell { width:min(680px,100%);max-height:82vh;overflow:auto;background:#d9dfae;color:#24372d;
+      border:4px solid #172a25;box-shadow:inset 0 0 0 3px #829b68,6px 6px 0 rgba(0,0,0,.55);padding:12px; }
+    .journal-entry { display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:9px 4px;border-bottom:2px solid #a4b58a; }
+    .journal-entry img { width:44px;height:48px;object-fit:cover;image-rendering:pixelated;border:2px solid #263b30;background:#b7c895; }
+    .journal-entry .j-name { font:24px 'VT323',monospace;color:#203b2d; }
+    .journal-entry .j-meta { font:16px 'VT323',monospace;color:#52684d; }
+    .journal-entry .j-quote { font:18px 'VT323',monospace;color:#344b39; }
+    .journal-tab { padding:5px 12px;border:2px solid #263b30;background:#c3d09c;color:#24372d;font:20px 'VT323',monospace; }
+    .journal-tab.active { background:#314b3b;color:#f0edc9; }
+    @media(max-width:639px) {
+      .unified-room-box { height:430px; }
+      #dialogue-modal { padding:10px;align-items:flex-end; }
+      #dialogue-modal > div { padding:9px; }
+      #dlg-text { font-size:21px;min-height:112px; }
+      .journal-entry { grid-template-columns:42px 1fr auto;gap:7px; }
+      .journal-entry img { width:40px;height:44px; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -307,6 +369,7 @@
           <span class="px-2.5 py-1 rounded border border-[#ffb000]/70 bg-[#140e03] text-[#ffb000] font-bold">
             CHIPS: <span id="hud-chips">5,000</span>
           </span>
+          <button id="btn-open-journal" type="button" class="btn-term text-xs py-1 px-2.5">JOURNAL</button>
           <button id="btn-toggle-vibe" type="button" class="btn-term text-xs py-1 px-2.5">
             VIBE: <span id="hud-vibe">CAFE</span>
           </button>
@@ -479,6 +542,19 @@
         <div id="club-log-stream" class="club-bottom-log-box text-xs text-[#c8f7d2]/85 space-y-0.5 pr-1"></div>
       </section>
     </main>
+  </div>
+
+  <!-- 角色圖鑑 / CLUB JOURNAL -->
+  <div id="club-journal-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-3">
+    <section class="journal-shell">
+      <div class="flex items-center justify-between gap-2 border-b-2 border-[#829b68] pb-2">
+        <div><div class="j-name">CLUB JOURNAL</div><div class="j-meta">PEITOU POKER ASCII CLUB / FIELD NOTES</div></div>
+        <button id="btn-close-journal" class="btn-term">CLOSE</button>
+      </div>
+      <div class="flex gap-2 py-3"><button class="journal-tab active" data-journal-tab="people">PEOPLE</button><button class="journal-tab" data-journal-tab="history">RECENT TALKS</button></div>
+      <div id="journal-content" class="min-h-[180px]"></div>
+      <div class="j-meta pt-2">A record of the people and moments you have discovered.</div>
+    </section>
   </div>
 
   <!-- 對話視窗 Modal -->
@@ -996,7 +1072,9 @@
         talkCounts: {},
         revealedNames: {},
         metHidden: {},
-        unlockedOffice: false
+        unlockedOffice: false,
+        encounterCounts: {},
+        dialogueHistory: {}
       };
     }
 
@@ -1013,6 +1091,8 @@
           talkCounts: parsed.talkCounts && typeof parsed.talkCounts === 'object' ? parsed.talkCounts : {},
           revealedNames: parsed.revealedNames && typeof parsed.revealedNames === 'object' ? parsed.revealedNames : {},
           metHidden: parsed.metHidden && typeof parsed.metHidden === 'object' ? parsed.metHidden : {},
+          encounterCounts: parsed.encounterCounts && typeof parsed.encounterCounts === 'object' ? parsed.encounterCounts : {},
+          dialogueHistory: parsed.dialogueHistory && typeof parsed.dialogueHistory === 'object' ? parsed.dialogueHistory : {},
           unlockedOffice: Boolean(parsed.unlockedOffice)
         };
       } catch {
@@ -1643,6 +1723,7 @@
      * 6. 對話系統（非牌桌：超過 5 句即第 6 句起揭曉名字；牌桌：不含自我介紹；亦可顯示牌桌 LOG）
      */
     const dlgModal = document.getElementById('dialogue-modal');
+    let activeJournalTab = 'people';
     let activeDlg = null;
 
     function openDialogueModal(charObj, opts = {}) {
@@ -1659,7 +1740,10 @@
       avatarImg.src = buildAvatarUrl(charObj);
       avatarImg.style.borderColor = isOrange ? '#ff8800' : (isLogModal ? '#66f0ff' : '#33ff66');
 
-      let pool = charObj.lines;
+      const roomKey = isPokerTalk ? 'poker' : (currentRoom || 'counter');
+      const scenePool = SCENE_DIALOGUE[charObj.id]?.[roomKey] || [];
+      const originalPool = charObj.lines || [];
+      let pool = scenePool.length ? scenePool : originalPool;
       if (isPokerTalk) {
         const filtered = charObj.lines.filter(line => !/call me|name's|i'm |ich bin|stephen mein name|the name is/i.test(line));
         pool = filtered.length > 0 ? filtered : charObj.lines.slice(0, 5);
@@ -1675,6 +1759,16 @@
         pool,
         lineIdx: 0
       };
+
+      if (!isLogModal && !noIntro) {
+        const id = charObj.id;
+        saveData.encounterCounts[id] = (saveData.encounterCounts[id] || 0) + 1;
+        saveData.dialogueHistory[id] = saveData.dialogueHistory[id] || [];
+        saveData.dialogueHistory[id].unshift({ room: roomKey, text: pool[0], at: Date.now() });
+        saveData.dialogueHistory[id] = saveData.dialogueHistory[id].slice(0, 12);
+        if (charObj.isHidden) saveData.metHidden[id] = true;
+        persistSave();
+      }
 
       renderDialogueStep();
       dlgModal.classList.remove('hidden');
@@ -1735,6 +1829,38 @@
         : `LINE ${lineIdx + 1} / ${pool.length}`;
     }
 
+    function renderClubJournal(tab = activeJournalTab) {
+      activeJournalTab = tab;
+      document.querySelectorAll('[data-journal-tab]').forEach(b => b.classList.toggle('active', b.dataset.journalTab === tab));
+      const root = document.getElementById('journal-content');
+      if (tab === 'history') {
+        const all = Object.entries(saveData.dialogueHistory || {}).flatMap(([id, rows]) => rows.map(row => ({id,...row})));
+        all.sort((a,b) => b.at-a.at);
+        root.innerHTML = all.length ? all.slice(0,30).map(row => {
+          const c = ALL_CHARACTERS.find(x => x.id === row.id);
+          const safe = String(row.text).replace(/[&<>\"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
+          return `<article class="journal-entry"><img src="${c ? buildAvatarUrl(c) : makeSvgFallback('?')}" alt=""><div><div class="j-name">${c ? c.name : '???'}</div><div class="j-meta">${String(row.room).toUpperCase()} · ${new Date(row.at).toLocaleString()}</div><div class="j-quote">${safe}</div></div></article>`;
+        }).join('') : '<p class="j-meta py-5">No conversations recorded yet. Explore the club and talk to someone.</p>';
+        return;
+      }
+      const discovered = ALL_CHARACTERS.filter(c => c.isHidden ? Boolean(saveData.metHidden[c.id]) : Boolean(saveData.encounterCounts[c.id]));
+      const unknown = PEITOU_MEMBERS.filter(c => !discovered.some(d => d.id === c.id));
+      root.innerHTML = discovered.map(c => {
+        const count = saveData.encounterCounts[c.id] || 0;
+        const history = saveData.dialogueHistory[c.id] || [];
+        const last = history[0]?.text || 'No notes yet.';
+        const safe = String(last).replace(/[&<>\"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
+        return `<article class="journal-entry"><img src="${buildAvatarUrl(c)}" alt=""><div><div class="j-name">${c.name}</div><div class="j-meta">${c.title} · ${count} ENCOUNTER${count===1?'':'S'}</div><div class="j-quote">${safe}</div></div><span class="j-meta">✓</span></article>`;
+      }).join('') + unknown.map(c => `<article class="journal-entry"><div class="w-11 h-12 flex items-center justify-center border-2 border-[#52684d] text-2xl">?</div><div><div class="j-name">UNKNOWN</div><div class="j-meta">UNDISCOVERED · ???</div><div class="j-quote">Someone is around, somewhere.</div></div><span class="j-meta">LOCK</span></article>`).join('');
+    }
+
+    function openClubJournal() {
+      renderClubJournal('people');
+      document.getElementById('club-journal-modal').classList.remove('hidden');
+    }
+
+    function closeClubJournal() { document.getElementById('club-journal-modal').classList.add('hidden'); }
+
     function nextDialogueLine() {
       if (!activeDlg) return;
       activeDlg.lineIdx += 1;
@@ -1745,6 +1871,88 @@
       dlgModal.classList.add('hidden');
       activeDlg = null;
     }
+
+
+    // Scene-aware dialogue: conversations vary by location, encounter count and poker context.
+    const SCENE_DIALOGUE = {
+      ranzou: {
+        counter:["The espresso machine sounds better when nobody is trying to talk over it.","I keep the counter bright enough to find your drink, not bright enough to explain the whole place.","People ask who this club is for. I prefer finding out who stays."],
+        listening:["Listen to the room before you listen to the record. The room tells you what the track is doing.","I don't want a perfect mix. I want one sound that makes the whole night tilt.","That little crackle between tracks? Leave it. It belongs here."],
+        lounge:["You can sit here without performing a personality. That's the whole point.","The lounge is where people stop pretending they came only to play cards.","I built doors between rooms so people could choose what to reveal."],
+        smoking:["Outside, everybody looks like a silhouette. Makes introductions easier.","The city keeps moving. This little room doesn't have to follow it.","Don't confuse leaving the room with leaving the night."],
+        poker:["A predictable player is a gift. A predictable person is a tragedy.","I remember how you handled the last big pot. You looked away before you called.","Cards are only half the table. The other half is what people think you saw."]
+      },
+      tkse:{
+        counter:["The coffee is still hot. Take your time; there is no prize for drinking it quickly.","I put the cups back in the same place. It saves everyone a little trouble.","A quiet counter is a good sign. It means nobody is rushing."],
+        listening:["The volume is a little high tonight. You can enjoy music without fighting it.","A record has two sides. People tend to forget that when they are in a hurry.","Let the track finish. Skipping every quiet part makes the night feel shorter."],
+        lounge:["This seat is comfortable because nobody tries to make it important.","You look tired. Rest first, decide later.","There is a difference between being cautious and being afraid. Remember that."],
+        smoking:["The air is cooler out here. A good place to clear your head.","Don't stay out too long if you are cold. There is tea inside.","Some decisions improve after five minutes of doing nothing."],
+        poker:["You don't have to defend every blind. Choose your spots.","I noticed you called a large bet earlier. Was the price worth it?","A steady stack gives you choices. Protecting it is not cowardice."]
+      },
+      kusg:{
+        counter:["This coffee is nice. Not amazing, not terrible. Just exactly where it needs to be.","I like places where nobody asks what you are doing every thirty seconds.","The ice is melting. I guess that's also a kind of schedule."],
+        listening:["That bass is sitting just under the conversation. Nice balance.","I don't always know the track name. Sometimes the texture is enough.","The room feels slower when the drums leave. I like that."],
+        lounge:["You can stay quiet. I won't try to fill every gap.","I was going to move seats, then this one felt fine. So, here we are.","Not everything needs a conclusion tonight."],
+        smoking:["The breeze is doing most of the talking right now.","Funny how the outside feels louder when you stop speaking.","You can come back in whenever. No ceremony."],
+        poker:["You tanked before that call. Interesting. Maybe you were just thinking about dinner.","I don't mind losing a hand. I mind making the same decision twice without noticing.","Your pace changes when the pot gets large. Mine probably does too."]
+      },
+      eric:{
+        counter:["I ordered coffee and forgot to drink it. Happens more than I'd like.","The person who was here earlier left a book behind. I hope they come back for it.","Some nights the counter feels like an airport lounge. Everyone is between somewhere."],
+        listening:["I like the part after the song ends, when the room hasn't decided what to do next.","That track reminds me of a Monday that lasted a whole month.","You can hear the room breathing when the music gets quiet."],
+        lounge:["I don't mind company. I just don't always know what to do with it.","I used to think silence meant something was wrong. Not anymore.","You ever stay somewhere because going home feels like another task?"],
+        smoking:["The street is wet. The reflections look better than the signs.","I come out here when the room gets too warm. Not because I need anything.","It's easier to talk when nobody has to look directly at anyone."],
+        poker:["I called because folding felt worse. That's not a strategy I'd recommend.","You looked disappointed before the river. I know that look.","Sometimes the hand is fine. It's the day that's doing the damage."]
+      },
+      occult:{
+        counter:["The cup left a ring on the wood. It looks almost like a tiny map.","You glanced at the door before you sat down. Waiting for someone?","I had a strange dream about a green light that wouldn't turn off."],
+        listening:["There is a tiny click before the bass comes in. I keep waiting for it.","The same song means something different at 2 a.m.","I think the room remembers what people say in it. Maybe that's just the walls."],
+        lounge:["You chose the seat with a view of both doors. Interesting.","I keep seeing the same faces in different dreams. Not always in the same order.","You don't have to believe in signs. You only have to notice patterns."],
+        smoking:["The wind changed just before you came outside. I noticed.","I like the sky from here. The buildings make it look like a narrow screen.","Something is about to happen. Or maybe I'm just bored."],
+        poker:["You looked at the board, then at the exit. That was the interesting part.","I had a feeling you'd call. I didn't say it because I wanted to be wrong.","The river changes the story, but it doesn't rewrite the earlier chapters."]
+      },
+      ly13:{
+        counter:["They should put a jukebox here. Not a playlist. A proper jukebox.","I heard that chorus outside and now it's stuck in my head. Again.","A good hook is not a crime. People who say otherwise are lying."],
+        listening:["The bassline is carrying the whole track. Give it some respect.","I know it's cool to hate the obvious song. I still know every word.","That transition was clean. Almost suspiciously clean."],
+        lounge:["This couch has seen more afterparties than most venues.","Everybody's got a story about the first record that got them into this.","You can be underground and still enjoy a massive chorus. It's allowed."],
+        smoking:["I came out for air and got a full conversation about football. Fair trade.","The street has better crowd noise than some festivals.","If the night needs a soundtrack, somebody better pick a good one."],
+        poker:["You play faster when somebody jokes with you. Don't let them set your tempo.","That was a brave raise. Maybe too brave, but I'll give it style points.","A table is a crowd with fewer places to hide."]
+      },
+      c:{
+        counter:["The coffee is acceptable. The cup design is doing most of the work.","I dislike menus that explain themselves. If it's good, order it.","You have the posture of someone waiting for a review. Relax. I haven't started."],
+        listening:["The mix is interesting. Not balanced, exactly. Interesting is better.","That transition was too polite. A little friction would help.","People confuse loudness with confidence. The same thing happens in art."],
+        lounge:["This room needs one terrible painting. Something with actual nerve.","You look comfortable. That's usually when people stop taking risks.","I don't dislike minimalism. I dislike minimalism used as an excuse."],
+        smoking:["The best conversations happen where nobody planned to have them.","The sign outside is ugly. Keep it. It has character.","You can tell a lot by what someone chooses not to defend."],
+        poker:["You folded quickly. Was that discipline or did you simply hate the hand?","Your last raise had no composition. All impact, no structure.","I respect a bad decision made with conviction more than a safe one made asleep."]
+      },
+      stephen:{
+        counter:["The receipt printer is off by one millimetre. I noticed. Nobody else will.","I prefer a short menu. Fewer variables, fewer surprises.","I keep track of small expenses. They tend to become large stories."],
+        listening:["The playlist has a pattern. Not a particularly efficient one, but a pattern.","I can hear the room's volume changing before anyone touches the mixer.","Silence is not empty. It is simply unallocated."],
+        lounge:["I don't mind waiting. Waiting is only expensive when you have no plan.","People reveal their priorities when they think nobody is keeping score.","A favour is still a transaction. The terms are simply less visible."],
+        smoking:["The street is quiet enough to hear the traffic lights change.","I came out to think. The numbers are easier without an audience.","You can tell who is in a hurry by how they hold a cigarette."],
+        poker:["I remember your previous sizing. The pattern is becoming expensive.","A call is a purchase. Ask yourself whether the price is justified.","You can lose a hand and still make a sound decision. Keep those separate."]
+      },
+      br:{
+        counter:["I think the coffee machine has a loose contact. It makes a tiny spark sound.","This place needs a button that does absolutely nothing. I'd press it all night.","I like machines that make a noise before they work."],
+        listening:["That distortion is almost perfect. One more notch and it becomes something else.","The mixer looks like it wants to be opened. I'm resisting. Barely.","A clean signal is just a signal that hasn't met the right problem."],
+        lounge:["I found a cable behind the sofa. Nobody knows where it goes. Obviously I kept it.","The best part of a system is finding the one thing nobody thought to test.","If something breaks, tell me what happened before you tell me who touched it."],
+        smoking:["The neon sign flickers every eleven seconds. I timed it.","I can smell rain before the first drop. Or maybe that's ozone.","I should go back in. I just want to see if that light fails again."],
+        poker:["I don't bluff because I need to. I bluff because the table gets interesting.","You nearly called that. I saw your cursor hover. Well, I imagined it.","Sometimes the correct move is the one that makes the system reveal its limits."]
+      },
+      shin:{
+        counter:["The counter is orderly. That makes the rest of the room easier to read.","I don't need to know why you came in. It is enough that you did.","People often mistake a different answer for an opposite answer."],
+        listening:["The quiet sections matter as much as the loud ones.","I prefer hearing the structure beneath the sound.","A loop can be repetitive without being predictable."],
+        lounge:["You don't have to react to everything that enters the room.","I find it useful to wait until a person finishes explaining themselves.","Opposition is easy. Understanding the shape of a thing takes longer."],
+        smoking:["The view is limited. That can be an advantage.","I come outside to remove distractions, not to find inspiration.","The city continues whether anyone watches it or not."],
+        poker:["You are trying to correct the previous hand. This is a different hand.","A counter-move is not automatically a good move. It still needs a reason.","I noticed you changed your sizing. One adjustment is not yet a pattern."]
+      },
+      sheng:{
+        counter:["The smell of coffee can bring back a place you thought you had left.","Some beginnings look ordinary until you know what they caused.","I don't think a place can ever fully separate itself from its first version."],
+        listening:["There are songs I can no longer hear without remembering who played them first.","The past doesn't need to be accurate to remain present.","A sound can be familiar and still feel like a warning."],
+        lounge:["People want a clean story. Most lives refuse to provide one.","You can disagree with an origin and still be shaped by it.","Some things remain unresolved because resolving them would be dishonest."],
+        smoking:["The night air makes old memories feel closer than they are.","I don't come out here to escape. I come out to let things settle.","There are places you leave without ever quite leaving them."],
+        poker:["You can know the odds and still be attached to the outcome.","A hand ends. The reason you played it may stay with you.","Don't mistake winning the pot for winning the argument."]
+      }
+    };
 
     /**
      * 7. 德州撲克核心引擎（1 位玩家 + 3 位 NPC、盲注 25/50、邊池、手牌結束自動續局）
@@ -2654,6 +2862,9 @@
     });
 
     document.getElementById('btn-open-poker-log').addEventListener('click', openPokerLogInDialogue);
+    document.getElementById('btn-open-journal').addEventListener('click', openClubJournal);
+    document.getElementById('btn-close-journal').addEventListener('click', closeClubJournal);
+    document.querySelectorAll('[data-journal-tab]').forEach(btn => btn.addEventListener('click', () => renderClubJournal(btn.dataset.journalTab)));
 
     document.getElementById('btn-leave-poker').addEventListener('click', () => {
       clearTimeout(pokerState.npcTimer);
@@ -2699,7 +2910,7 @@
 
     document.addEventListener('keydown', e => {
       markUserActivity();
-      if (e.key === 'Escape') closeDialogueModal();
+      if (e.key === 'Escape') { closeDialogueModal(); closeClubJournal(); }
     });
 
     document.addEventListener('pointerdown', markUserActivity, { passive: true });
