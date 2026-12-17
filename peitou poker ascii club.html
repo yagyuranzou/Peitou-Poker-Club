@@ -1,0 +1,2622 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEITOU POKER ASCII CLUB (PPAC) — UNFILTERED</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-deep: #050805;
+      --bg-panel: #0a0f0a;
+      --green: #33ff66;
+      --green-dim: #1b5e2e;
+      --amber: #ffb000;
+      --orange: #ff8800;
+      --cyan: #66f0ff;
+      --text-soft: #c8f7d2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-deep);
+      color: var(--green);
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-vt {
+      font-family: 'VT323', 'JetBrains Mono', monospace;
+    }
+
+    .glow {
+      text-shadow: 0 0 8px rgba(51, 255, 102, 0.45);
+    }
+
+    .glow-amber {
+      text-shadow: 0 0 10px rgba(255, 176, 0, 0.55);
+    }
+
+    .panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--green-dim);
+      box-shadow: inset 0 0 24px rgba(51, 255, 102, 0.03);
+    }
+
+    /* 統一所有房間（含牌桌）的標準電腦視窗尺寸 */
+    .unified-room-box {
+      width: 100%;
+      height: 410px;
+    }
+
+    @media (max-width: 639px) {
+      .unified-room-box {
+        height: 380px;
+      }
+    }
+
+    /* 常駐底部 LOG 區：固定高度、內部滾動不撐爆畫面 */
+    .club-bottom-log-box {
+      height: 84px;
+      max-height: 84px;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 639px) {
+      .unified-room-box {
+        height: 430px;
+      }
+    }
+
+    .btn-term {
+      background: #081208;
+      color: var(--green);
+      border: 1px solid var(--green-dim);
+      padding: 0.45rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 0.375rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .btn-term:hover:not(:disabled) {
+      background: var(--green);
+      color: #050805;
+      border-color: var(--green);
+      box-shadow: 0 0 14px rgba(51, 255, 102, 0.45);
+    }
+
+    .btn-term:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .btn-amber {
+      background: #1a1203;
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .btn-amber:hover:not(:disabled) {
+      background: var(--amber);
+      color: #050805;
+      box-shadow: 0 0 14px rgba(255, 176, 0, 0.45);
+    }
+
+    /* 場景熱區與門框 */
+    .scene-hotspot {
+      position: absolute;
+      border: 1.5px dashed rgba(51, 255, 102, 0.45);
+      background: rgba(51, 255, 102, 0.03);
+      border-radius: 6px;
+      cursor: pointer;
+      z-index: 10;
+      padding: 0;
+      transition: all 0.15s ease;
+    }
+
+    .scene-hotspot:hover,
+    .scene-hotspot:focus-visible {
+      border-style: solid;
+      border-color: var(--green);
+      background: rgba(51, 255, 102, 0.14);
+      box-shadow: 0 0 16px rgba(51, 255, 102, 0.3);
+      outline: none;
+    }
+
+    .scene-hotspot.amber-zone {
+      border-color: rgba(255, 176, 0, 0.5);
+      background: rgba(255, 176, 0, 0.03);
+    }
+
+    .scene-hotspot.amber-zone:hover,
+    .scene-hotspot.amber-zone:focus-visible {
+      border-style: solid;
+      border-color: var(--amber);
+      background: rgba(255, 176, 0, 0.16);
+      box-shadow: 0 0 16px rgba(255, 176, 0, 0.32);
+    }
+
+    /* 場景內像素裝飾層（位於門框/背景之上、角色頭像之下） */
+    .scene-pixel-prop {
+      position: absolute;
+      z-index: 15;
+      pointer-events: none;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* 非牌桌房間的角色頭像（進房直接顯示，僅顯示頭像，點擊對話） */
+    .avatar-token {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      border: 2px solid var(--green);
+      background: #050805;
+      padding: 2px;
+      cursor: pointer;
+      z-index: 25;
+      opacity: 1;
+      visibility: visible;
+      box-shadow: 0 0 14px rgba(5, 8, 5, 0.9);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+
+    @media (min-width: 640px) {
+      .avatar-token {
+        width: 72px;
+        height: 72px;
+      }
+    }
+
+    .avatar-token:hover,
+    .avatar-token:focus-visible {
+      transform: translate(-50%, -50%) scale(1.08) !important;
+      border-color: var(--amber);
+      box-shadow: 0 0 18px rgba(255, 176, 0, 0.5);
+      outline: none;
+    }
+
+    .avatar-token.office-token {
+      border-color: var(--orange);
+    }
+
+    .avatar-token.office-token:hover,
+    .avatar-token.office-token:focus-visible {
+      border-color: var(--amber);
+      box-shadow: 0 0 18px rgba(255, 136, 0, 0.55);
+    }
+
+    .pixel-img {
+      image-rendering: pixelated;
+    }
+
+    .pixel-scene-img {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .crt-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.18) 3px,
+        rgba(0, 0, 0, 0.18) 4px
+      );
+      opacity: 0.35;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #050805; }
+    ::-webkit-scrollbar-thumb { background: #1b5e2e; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #33ff66; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- 非阻擋點擊的掃描線 -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- 俱樂部標題畫面（無大門視覺與熱區） -->
+  <section id="entrance-view" class="relative flex-1 flex flex-col justify-between overflow-hidden bg-[#050805]">
+    <div class="relative z-20 max-w-5xl w-full mx-auto px-4 pt-6 flex items-center justify-between text-xs text-[#c8f7d2]/80">
+      <span>PPAC // VIRTUAL CHIPS ONLY</span>
+      <span id="entrance-chip-preview" class="text-[#ffb000] font-bold">CHIPS: 5,000</span>
+    </div>
+
+    <div class="relative z-20 max-w-2xl w-full mx-auto px-4 my-auto flex flex-col items-center text-center gap-4">
+      <div class="text-xs tracking-[0.28em] text-[#66f0ff]">UNFILTERED // PEITOU</div>
+      <h1 class="font-vt text-4xl sm:text-6xl glow tracking-wider leading-none">
+        PEITOU POKER ASCII CLUB
+      </h1>
+      <div class="text-sm sm:text-base font-bold text-[#ffb000] glow-amber tracking-widest">
+        (PPAC)
+      </div>
+      <p class="text-xs sm:text-sm text-[#c8f7d2]/80 max-w-lg leading-relaxed">
+        深夜俱樂部終端機已就緒。走進吧台、聆聽室、休息區與牌桌，與各路角色交談並參與德州撲克對局。
+      </p>
+      <button id="btn-enter-club" type="button" class="btn-term btn-amber font-vt text-2xl px-8 py-2 tracking-wider mt-1">
+        [ ENTER CLUB ]
+      </button>
+    </div>
+
+    <div class="relative z-20 max-w-5xl w-full mx-auto px-4 pb-6 flex items-center justify-between text-[11px] text-[#c8f7d2]/50">
+      <span>TERMINAL MODE // ONLINE</span>
+      <span>TEXAS HOLD'EM // BLINDS 25/50</span>
+    </div>
+  </section>
+
+  <!-- 俱樂部主畫面 -->
+  <div id="clubhouse-view" class="hidden flex-1 flex-col">
+    <!-- 精簡常駐 HUD -->
+    <header class="sticky top-0 z-30 bg-[#050805]/95 backdrop-blur border-b border-[#1b5e2e] px-3 sm:px-6 py-2">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-3">
+          <button id="btn-back-to-poker-or-counter" type="button" class="font-vt text-2xl glow tracking-wider cursor-pointer bg-transparent border-0 p-0 text-[#33ff66]">
+            PPAC
+          </button>
+          <button
+            id="btn-edit-player-name"
+            type="button"
+            class="text-xs px-2.5 py-1 rounded border border-[#1b5e2e] bg-[#081208] hover:border-[#33ff66] cursor-pointer"
+            title="點擊修改訪客名稱"
+          >
+            ID: <span id="hud-player-name" class="text-[#66f0ff] font-bold">PLAYER 1</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 flex-wrap text-xs">
+          <span class="px-2.5 py-1 rounded border border-[#ffb000]/70 bg-[#140e03] text-[#ffb000] font-bold">
+            CHIPS: <span id="hud-chips">5,000</span>
+          </span>
+          <button id="btn-toggle-vibe" type="button" class="btn-term text-xs py-1 px-2.5">
+            VIBE: <span id="hud-vibe">CAFE</span>
+          </button>
+          <button id="btn-reset-save" type="button" class="btn-term text-xs py-1 px-2.5">
+            RESET
+          </button>
+        </div>
+      </div>
+
+      <!-- 玩家改名內聯列 -->
+      <div id="player-name-editor" class="hidden max-w-7xl mx-auto mt-2 pt-2 border-t border-[#1b5e2e]/60 flex items-center gap-2">
+        <input
+          id="input-player-name"
+          type="text"
+          maxlength="16"
+          placeholder="輸入訪客名稱"
+          class="bg-[#050805] border border-[#33ff66] text-[#33ff66] text-xs rounded px-2.5 py-1.5 focus:outline-none"
+        />
+        <button id="btn-save-player-name" type="button" class="btn-term btn-amber text-xs py-1 px-2.5">儲存</button>
+        <button id="btn-cancel-player-name" type="button" class="btn-term text-xs py-1 px-2.5">取消</button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-3 flex flex-col gap-3">
+      <!-- 2D 互動場景容器（非牌桌房間） -->
+      <section id="scene-container" class="panel rounded-lg overflow-hidden"></section>
+
+      <!-- LISTENING ROOM 專屬播放控制台 -->
+      <section id="listening-player-panel" class="hidden panel rounded-lg p-3.5 flex flex-col gap-2.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-xs text-[#66f0ff]">
+              PLAYLIST: <span id="playlist-name" class="font-bold text-[#ffb000]">---</span>
+            </div>
+            <div id="track-title" class="text-sm font-bold glow truncate mt-0.5">---</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="btn-shuffle-playlist" type="button" class="btn-term btn-amber text-xs">隨機清單</button>
+            <button id="btn-prev-track" type="button" class="btn-term text-xs">&lt; 上一首</button>
+            <button id="btn-toggle-play" type="button" class="btn-term text-xs">PLAY</button>
+            <button id="btn-next-track" type="button" class="btn-term text-xs">下一首 &gt;</button>
+          </div>
+        </div>
+
+        <!-- 外部播放清單（Spotify / 串流清單）連結列 -->
+        <div class="pt-2 border-t border-[#1b5e2e]/70 flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[#66f0ff]">EXTERNAL LIST:</span>
+            <a
+              id="link-external-playlist"
+              href="https://open.spotify.com/search/midnight%20dub%20lofi"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-term btn-amber text-xs py-1 px-2.5 inline-block no-underline"
+            >
+              開啟外部清單 ↗
+            </a>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 flex-1 md:justify-end">
+            <input
+              id="input-external-playlist-url"
+              type="url"
+              placeholder="貼上 Spotify / 播放清單網址..."
+              class="w-full sm:w-64 bg-[#050805] border border-[#1b5e2e] focus:border-[#33ff66] text-[#c8f7d2] rounded px-2.5 py-1 text-xs focus:outline-none"
+            />
+            <button id="btn-save-external-url" type="button" class="btn-term text-xs py-1 px-2.5">套用連結</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- POKER ROOM 牌桌容器（統一尺寸與標準電腦視窗適配） -->
+      <section id="poker-container" class="hidden relative panel rounded-lg overflow-hidden flex flex-col">
+        <img id="poker-gba-bg" src="" alt="" aria-hidden="true" class="pixel-scene-img absolute inset-0 w-full h-full object-fill opacity-55 pointer-events-none z-0" />
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 px-4 py-2 border-b border-[#1b5e2e] bg-[#070d08]/95">
+          <div class="flex items-center gap-3 flex-wrap">
+            <h2 class="text-sm sm:text-base font-bold glow">POKER ROOM // TEXAS HOLD'EM</h2>
+            <span class="text-xs text-[#c8f7d2]/75 hidden sm:inline">BLINDS: 25 / 50・3 位 NPC・點擊 NPC 頭像可簡短交談</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-open-poker-log" type="button" class="btn-term btn-amber text-xs py-1 px-2.5">TABLE LOG</button>
+            <button id="btn-leave-poker" type="button" class="btn-term text-xs py-1 px-2.5">離開牌桌回吧台</button>
+          </div>
+        </div>
+
+        <!-- 牌桌內容區（與一般房間高度一致） -->
+        <div class="relative z-10 unified-room-box p-3 flex flex-col justify-between gap-2 overflow-y-auto">
+          <!-- 牌桌狀態列 -->
+          <div class="grid grid-cols-4 gap-2 text-xs shrink-0">
+            <div class="rounded border border-[#1b5e2e] bg-[#070d08]/90 px-2.5 py-1.5">
+              <div class="text-[10px] text-[#c8f7d2]/65">MAIN POT</div>
+              <div id="poker-pot" class="text-sm font-bold text-[#ffb000]">0</div>
+            </div>
+            <div class="rounded border border-[#1b5e2e] bg-[#070d08]/90 px-2.5 py-1.5">
+              <div class="text-[10px] text-[#c8f7d2]/65">STREET</div>
+              <div id="poker-stage" class="text-sm font-bold glow">PRE-FLOP</div>
+            </div>
+            <div class="rounded border border-[#1b5e2e] bg-[#070d08]/90 px-2.5 py-1.5">
+              <div class="text-[10px] text-[#c8f7d2]/65">HAND #</div>
+              <div id="poker-hand-num" class="text-sm font-bold text-[#66f0ff]">0</div>
+            </div>
+            <div class="rounded border border-[#1b5e2e] bg-[#070d08]/90 px-2.5 py-1.5">
+              <div class="text-[10px] text-[#c8f7d2]/65">SIDE POTS</div>
+              <div id="poker-side-pots" class="text-xs font-bold text-[#ffb000] truncate">NONE</div>
+            </div>
+          </div>
+
+          <!-- 3 位 NPC 座位（含完整人物介紹） -->
+          <div id="poker-npc-seats" class="grid grid-cols-1 md:grid-cols-3 gap-2 shrink-0"></div>
+
+          <!-- 公共牌與牌桌訊息 -->
+          <div class="relative rounded border border-[#2f6b47] bg-[#132e1e] px-3 py-2 flex flex-col items-center justify-center gap-1.5 overflow-hidden shrink-0">
+            <img id="community-cards-gba-bg" src="" alt="" aria-hidden="true" class="pixel-scene-img absolute inset-0 w-full h-full object-fill opacity-55 pointer-events-none z-0" />
+            <div class="relative z-10 text-[10px] text-[#c8f7d2]/85 font-bold tracking-wider">COMMUNITY CARDS</div>
+            <div id="community-cards" class="relative z-10 flex flex-wrap items-center justify-center gap-1.5 min-h-[56px]"></div>
+            <div id="poker-banner" class="relative z-10 text-xs font-bold text-[#ffb000] text-center min-h-[18px]"></div>
+          </div>
+
+          <!-- 玩家手牌與橫向行動控制列 -->
+          <div class="rounded border border-[#1b5e2e] bg-[#08100a]/90 px-3 py-2 flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 shrink-0">
+            <!-- 左側：玩家頭像、手牌與籌碼/最佳牌型資訊 -->
+            <div class="flex items-center gap-2.5 flex-wrap shrink-0">
+              <img id="poker-player-avatar" src="" alt="PLAYER 1" class="w-11 h-11 rounded border border-[#33ff66] bg-[#050805] pixel-img shrink-0" />
+              <div>
+                <div class="text-[10px] text-[#66f0ff]">YOUR HAND</div>
+                <div id="player-cards" class="flex items-center gap-1.5 mt-0.5 min-h-[52px]"></div>
+              </div>
+              <div class="text-xs space-y-0.5 min-w-[110px]">
+                <div>STACK: <span id="player-stack-label" class="text-[#ffb000] font-bold">5,000</span></div>
+                <div>IN POT: <span id="player-bet-label" class="text-[#33ff66] font-bold">0</span></div>
+                <div id="player-hand-rank" class="text-[11px] text-[#66f0ff] truncate max-w-[140px]"></div>
+              </div>
+            </div>
+
+            <!-- 右側：橫向加注金額區 + 橫向操作按鈕列 -->
+            <div class="flex flex-wrap items-center justify-start xl:justify-end gap-2">
+              <div class="flex items-center gap-1.5 bg-[#050805]/90 border border-[#1b5e2e] rounded px-2 py-1 text-xs">
+                <span class="text-[#c8f7d2]/75 whitespace-nowrap">RAISE TO:</span>
+                <input id="raise-amount-input" type="number" step="25" min="100" value="100" class="w-20 bg-[#081208] border border-[#33ff66] text-[#33ff66] rounded px-1.5 py-0.5 text-xs focus:outline-none" />
+                <button type="button" data-raise-preset="min" class="text-[10px] px-1.5 py-0.5 rounded border border-[#1b5e2e] text-[#66f0ff] hover:border-[#33ff66] cursor-pointer">MIN</button>
+                <button type="button" data-raise-preset="half" class="text-[10px] px-1.5 py-0.5 rounded border border-[#1b5e2e] text-[#66f0ff] hover:border-[#33ff66] cursor-pointer">1/2</button>
+                <button type="button" data-raise-preset="pot" class="text-[10px] px-1.5 py-0.5 rounded border border-[#1b5e2e] text-[#66f0ff] hover:border-[#33ff66] cursor-pointer">POT</button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btn-act-fold" type="button" class="btn-term text-xs py-1 px-2.5">FOLD</button>
+                <button id="btn-act-check" type="button" class="btn-term text-xs py-1 px-2.5">CHECK</button>
+                <button id="btn-act-call" type="button" class="btn-term text-xs py-1 px-2.5">CALL</button>
+                <button id="btn-act-raise" type="button" class="btn-term btn-amber text-xs py-1 px-2.5">BET / RAISE</button>
+                <button id="btn-act-allin" type="button" class="btn-term btn-amber text-xs py-1 px-2.5">ALL-IN</button>
+                <button id="btn-rebuy" type="button" class="hidden btn-term btn-amber text-xs py-1 px-2.5">REBUY 5,000</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 預設隱藏的牌桌紀錄來源元素（由對話框呼出顯示） -->
+          <div id="poker-log" class="hidden"></div>
+        </div>
+      </section>
+
+      <!-- 所有房間（含撲克室）共用之常駐底部 LOG 區 -->
+      <section id="persistent-club-log" class="panel rounded-lg px-3.5 py-2 shrink-0">
+        <div class="flex items-center justify-between gap-2 text-[11px] mb-1">
+          <span class="text-[#66f0ff] font-bold">// CLUB LOG // AUTO-STREAM</span>
+          <span id="club-log-room-tag" class="text-[#c8f7d2]/60">ROOM: THE COUNTER</span>
+        </div>
+        <div id="club-log-stream" class="club-bottom-log-box text-xs text-[#c8f7d2]/85 space-y-0.5 pr-1"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 對話視窗 Modal -->
+  <div id="dialogue-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="panel rounded-lg w-full max-w-lg p-5 flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img id="dlg-avatar" src="" alt="" class="w-14 h-14 rounded-md border-2 border-[#33ff66] bg-[#050805] pixel-img shrink-0" />
+          <div>
+            <h3 id="dlg-speaker" class="text-base sm:text-lg font-bold glow">---</h3>
+            <div id="dlg-sub" class="text-xs text-[#c8f7d2]/70">---</div>
+          </div>
+        </div>
+        <button id="btn-close-dlg" type="button" class="btn-term text-xs px-2.5 py-1">ESC</button>
+      </div>
+
+      <p id="dlg-text" class="text-sm leading-relaxed text-[#c8f7d2] bg-[#060c08] border border-[#1b5e2e] rounded p-3.5 min-h-[84px] whitespace-pre-line"></p>
+
+      <div class="flex items-center justify-between gap-2">
+        <span id="dlg-counter" class="text-xs text-[#66f0ff]"></span>
+        <div class="flex items-center gap-2">
+          <button id="btn-next-line" type="button" class="btn-term btn-amber text-xs">下一句</button>
+          <button id="btn-done-dlg" type="button" class="btn-term text-xs">結束對話</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 1. 頭像與視覺輔助
+     */
+    const MALE_CLEAN_MOUTH = 'mouth=happy01,happy02,happy03,sad01,sad02&mouthColor=6b4423,8c5a3c,a57152&beardProbability=0';
+
+    function makeSvgFallback(label = '?', color = '#33ff66') {
+      const safe = String(label || '?').slice(0, 2).toUpperCase();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+        <rect width="64" height="64" fill="#050805"/>
+        <rect x="3" y="3" width="58" height="58" fill="none" stroke="${color}" stroke-width="2"/>
+        <text x="32" y="39" font-family="monospace" font-size="22" font-weight="bold" fill="${color}" text-anchor="middle">${safe}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function makeDefaultPlayerAvatar() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+        <rect width="64" height="64" fill="#071009"/>
+        <rect x="2" y="2" width="60" height="60" fill="none" stroke="#33ff66" stroke-width="2" opacity="0.7"/>
+        <circle cx="32" cy="24" r="10" fill="#1b5e2e" stroke="#33ff66" stroke-width="1.5"/>
+        <path d="M16 52 C16 40 48 40 48 52 Z" fill="#1b5e2e" stroke="#33ff66" stroke-width="1.5"/>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function buildAvatarUrl(charObj) {
+      if (!charObj || charObj.isDefaultPlayer) return makeDefaultPlayerAvatar();
+      const base = `https://api.dicebear.com/9.x/pixel-art/svg?seed=${encodeURIComponent(charObj.seed)}`;
+      return charObj.avatarParams ? `${base}&${charObj.avatarParams}` : base;
+    }
+
+    /**
+     * 2. 角色資料（PeiTou 7 位 + 隱藏 4 位 + 吧台服務生 BARTENDER）
+     * 只有 OCCULT 與 SHENG 為女性（白人/亞洲系）；其餘為男性。
+     */
+    const PEITOU_MEMBERS = [
+      {
+        id: 'ranzou',
+        name: 'RANZOU.Y',
+        title: 'THE CHAOTIC VARIABLE',
+        archetype: 'THE CHAOTIC VARIABLE',
+        quote: 'NO PATTERN. NO MERCY.',
+        preferredRooms: ['counter', 'lounge'],
+        seed: 'ppac-ranzou-y-founder-v3',
+        avatarParams: `skinColor=f5cfa0,eac393&hair=long14&hairColor=181c20&clothing=variant06&clothingColor=121614&${MALE_CLEAN_MOUTH}`,
+        ai: { risk: 0.85, aggression: 0.82, bluff: 0.65, stability: 0.25 },
+        lines: [
+          'You walked past the neon without blinking—good, this place wasn\'t built for tourists.',
+          'People think they\'re just grabbing a drink; they never notice I wrote the rules on the walls.',
+          'The coffee\'s bitter, the bass is too low, and the lights stay dark because I like it that way.',
+          'Everyone borrows a vibe out there. In here, you either keep up or find the door.',
+          'Quiet nights are my favorite—easier to hear which footsteps don\'t belong.',
+          'Since you stuck around past the small talk: I\'m Ranzou.Y. Yeah, the one who opened the doors.',
+          'Name\'s Ranzou.Y. Think of me as the guy paying the power bill on this little mistake.',
+          'Ranzou.Y. I don\'t host, I don\'t pitch—I just built the room and let the static sort people out.',
+          'You can call me Ranzou.Y. UNFILTERED started as a refusal; this club is just where it sleeps.',
+          'Ranzou.Y here. Don\'t mistake the silence for hospitality—I watch every table from the corner.',
+          'If something breaks tonight, don\'t bother asking for the manager. You\'re already looking at Ranzou.Y.',
+          'I gave the keys to seven strange minds and let the night do the rest—Ranzou.Y, for the record.',
+          'Most owners chase safe margins; Ranzou.Y built a basement to see who actually has a pulse.',
+          'Stay sharp at my tables. Ranzou.Y hates predictable hands almost as much as polite lies.',
+          'Drink up, take a seat, break a pattern—just remember whose roof you\'re under. Ranzou.Y.'
+        ]
+      },
+      {
+        id: 'tkse',
+        name: 'TKSE',
+        title: 'THE HOUSEKEEPER',
+        archetype: 'THE HOUSEKEEPER',
+        quote: 'WHY RISK WHAT YOU ALREADY HAVE?',
+        preferredRooms: ['counter', 'lounge'],
+        seed: 'ppac-tkse-housekeeper-v3',
+        avatarParams: `skinColor=e6be92,d9ad7e&hair=short01&hairColor=1b1817&clothing=variant02&clothingColor=232a25&${MALE_CLEAN_MOUTH}`,
+        ai: { risk: 0.25, aggression: 0.28, bluff: 0.12, stability: 0.88 },
+        lines: [
+          '今日も静かだな……急ぐ必要はない、湯気が出るまで待てばいい。',
+          'You don\'t need to chase every spark in the dark just to prove you\'re alive.',
+          '焦りは禁物だ。一度崩れたペースは、すぐには戻らない。',
+          'A clean counter and a steady breath save more trouble than big talk ever will.',
+          '守るべきものがあるなら、無茶な賭けは最初から選ばない。',
+          '遅くなったが、俺は TKSE だ。気楽に座れ。',
+          'Name\'s TKSE. 派手なことはしないが、席の整頓くらいは任せておけ。',
+          'I\'m TKSE—no need to rush your drink, the night isn\'t running away.',
+          '俺は TKSE。人の焦りを見るのは悪くないが、自分の足元は忘れるな。',
+          'Call me TKSE. Stability isn\'t boring when everyone else is burning their chips.',
+          '落ち着けよ、TKSE だ。強い手も弱い手も、扱い方ひとつで変わる。',
+          'I\'ve seen enough hotheads burn out by midnight; TKSE prefers the long road.',
+          '礼儀と距離感、それがあれば大抵の夜は穏やかに終わる——TKSE だよ。',
+          'You don\'t have to win every hand to stay in the room; TKSE knows that well enough.',
+          '名前は TKSE。何か困ったら声をかけろ、無理だけはするな。'
+        ]
+      },
+      {
+        id: 'kusg',
+        name: 'K-USG',
+        title: 'THE FLOATING POINT',
+        archetype: 'THE FLOATING POINT',
+        quote: 'IT\'S NOT THAT DEEP.',
+        preferredRooms: ['listening', 'lounge'],
+        seed: 'ppac-kusg-floating-v3',
+        avatarParams: `skinColor=f5cfa0,eac393&hair=short12&hairColor=3a332d&clothing=variant04&clothingColor=2e3d36&${MALE_CLEAN_MOUTH}`,
+        ai: { risk: 0.52, aggression: 0.45, bluff: 0.28, stability: 0.92 },
+        lines: [
+          'Hmm, it\'s really not that deep—just let the sound drift around for a bit.',
+          'No rush at all; half the time the best move is just not reacting.',
+          'The bass here feels soft today, like stepping on thick carpet.',
+          'Why get tense over something that might not even matter tomorrow?',
+          'I\'m floating somewhere between the record crackle and this cup of coffee.',
+          'Oh, sorry, I didn\'t introduce myself—I\'m K-USG.',
+          'People usually just call me K-USG. Easygoing, mostly.',
+          'I\'m K-USG; I don\'t really do heavy drama, even when the pot gets big.',
+          'K-USG here. Take it slow, there\'s no timer ticking on your soul.',
+          'If I seem calm, it\'s because K-USG doesn\'t let every wave knock him over.',
+          'You can call me K-USG—I like listening more than arguing, honestly.',
+          'Even when I push a bet, K-USG is just following the flow, nothing personal.',
+          'Funny how quiet things get once you stop fighting the current; I\'m K-USG.',
+          'I\'m K-USG. No need to overthink every look across the table.',
+          'Stay loose, okay? K-USG thinks half of stress is just holding your breath too long.'
+        ]
+      },
+      {
+        id: 'eric',
+        name: 'ERIC',
+        title: 'THE BLUE MONDAY',
+        archetype: 'THE BLUE MONDAY',
+        quote: 'SOME DAYS YOU JUST CALL.',
+        preferredRooms: ['smoking', 'lounge'],
+        seed: 'ppac-eric-bluemonday-v3',
+        avatarParams: `skinColor=e6be92,f1cfa8&hair=short05&hairColor=1c1a19&clothing=variant03&clothingColor=1b2229&${MALE_CLEAN_MOUTH}`,
+        ai: { risk: 0.42, aggression: 0.36, bluff: 0.2, stability: 0.35 },
+        lines: [
+          '...Yeah. Some days the air just feels heavier than usual.',
+          'You don\'t have to say anything loud; quiet works fine too.',
+          'I was watching the way the light hits the glass—didn\'t even touch my drink.',
+          'Sometimes you hold all the cards and still don\'t feel like pushing forward.',
+          'It\'s not anger, just... a low tide that takes its time going out.',
+          '...Sorry, I\'m Eric. Didn\'t mean to space out on you.',
+          'Name\'s Eric. Usually I just sit back and watch how people play themselves.',
+          'I\'m Eric—some days you just call and see what happens next.',
+          'You can call me Eric. I don\'t talk much unless there\'s a real reason.',
+          'Eric\'s the name. Don\'t take the quiet personally; it\'s just my default setting.',
+          'I had a read on that spot, then Eric got tired and let it pass.',
+          'Most people fill silence with noise; Eric doesn\'t mind the empty space.',
+          'I\'m Eric. If you\'re looking for fireworks, I\'m probably the wrong guy to ask.',
+          'Every once in a while I\'ll make a sharp call, even when Eric feels half-asleep.',
+          'Take care out there—Eric\'s always around when the room gets too loud.'
+        ]
+      },
+      {
+        id: 'occult',
+        name: 'OCCULT',
+        title: 'THE DREAM READER',
+        archetype: 'THE DREAM READER',
+        quote: 'I SAW SOMETHING.',
+        preferredRooms: ['lounge', 'listening'],
+        seed: 'ppac-occult-dreamreader-v4',
+        avatarParams: 'skinColor=f5cfa0,eac393&hair=long04,long06,long08&hairColor=241933&eyes=variant06,variant09&mouth=happy01,happy02&mouthColor=c97a7e&beardProbability=0',
+        ai: { risk: 0.62, aggression: 0.55, bluff: 0.48, stability: 0.45 },
+        lines: [
+          'Wait—did you see how that shadow shifted right before you spoke?',
+          'Dreams leave fingerprints on people long after they wake up.',
+          'You\'re carrying a question you haven\'t even asked out loud yet.',
+          'Tiny habits give everything away if you actually pay attention.',
+          'Don\'t tell me your plan; I already like guessing where your eyes go.',
+          'I\'m Occult—strange name, I know, fits the weird static in this place.',
+          'Call me Occult. I don\'t read crystal balls, just people\'s timing.',
+          'The cards whispered something odd just now, and I\'m Occult, by the way.',
+          'I\'m Occult; sometimes my intuition is spot-on, and sometimes I chase ghosts.',
+          'You\'ve got a tell when you\'re pretending not to care—Occult noticed first.',
+          'Name\'s Occult. If a hunch feels sharp enough, I\'ll follow it off the map.',
+          'Don\'t let Occult get inside your head too easily; I like testing hunches.',
+          'Everything in a room has a rhythm if you stop forcing it—I\'m Occult.',
+          'I\'m Occult, and I swear half the people here don\'t know what they\'re hiding.',
+          'Watch your hesitation next time; Occult remembers every pause.'
+        ]
+      },
+      {
+        id: 'ly13',
+        name: 'LY#13',
+        title: 'THE MAINSTREAM OUTLAW',
+        archetype: 'THE MAINSTREAM OUTLAW',
+        quote: 'EVERYBODY KNOWS THE CHORUS.',
+        preferredRooms: ['listening', 'smoking'],
+        seed: 'ppac-ly13-outlaw-v3',
+        avatarParams: `skinColor=e6be92,d9ad7e&hair=short10&hairColor=241e1b&clothing=variant05&clothingColor=2b1d24&${MALE_CLEAN_MOUTH}`,
+        ai: { risk: 0.64, aggression: 0.66, bluff: 0.45, stability: 0.58 },
+        lines: [
+          'That bassline has hook written all over it—even the walls know the chorus.',
+          'You can act underground all you want, pop hooks still sneak into your head.',
+          'Good crowd energy is everything; once the room locks in, it\'s electric.',
+          'I like watching who tries to look cool and who actually owns the moment.',
+          'Pressure works best when everyone already knows the beat is dropping.',
+          'By the way, I\'m LY#13—yeah, looks like a tag, sounds like a stage name.',
+          'Name\'s LY#13. Played enough low-end to know when a room is getting tight.',
+          'I\'m LY#13; I keep an eye on the table vibe as much as the cards.',
+          'Call me LY#13—outlaw on the edge, fluent in whatever everyone\'s humming.',
+          'Sometimes I care a little too much what the room thinks, and LY#13 knows it.',
+          'You don\'t need to scream to steal the spotlight; LY#13 likes a clean cue.',
+          'I\'m LY#13. When the tension peaks, that\'s usually when I turn the volume up.',
+          'Everybody knows the chorus eventually—even if LY#13 bends the key.',
+          'I\'m LY#13; stick around long enough and you\'ll catch the real rhythm of this club.',
+          'Read the room before you raise—LY#13 learned that between soundchecks.'
+        ]
+      },
+      {
+        id: 'c',
+        name: 'C',
+        title: 'THE ART CRITIC',
+        archetype: 'THE ART CRITIC',
+        quote: 'YOUR HAND IS BORING.',
+        preferredRooms: ['counter', 'smoking'],
+        seed: 'ppac-c-artcritic-v3',
+        avatarParams: `skinColor=f5cfa0,eac393&hair=short08&hairColor=f0c84b&clothing=variant01&clothingColor=3b2d18&${MALE_CLEAN_MOUTH}`,
+        ai: { risk: 0.78, aggression: 0.88, bluff: 0.62, stability: 0.4 },
+        lines: [
+          'Bold choice walking in here with that expression—unfortunately, it\'s derivative.',
+          'If you\'re going to provoke someone, at least make the argument interesting.',
+          'Half the people here talk big and fold the second real pressure shows up.',
+          'Critique isn\'t cruelty; it\'s holding a mirror up until something cracks.',
+          'I love pushing right to the edge just to see where your nerve stops.',
+          'You can call me C—yes, just the letter, saves time on bad work.',
+          'Name\'s C. Art, cards, arguments—if it\'s dull, I\'ll tear it apart.',
+          'I\'m C; don\'t get defensive just because I called your play predictable.',
+          'Call me C. Sometimes I overbet just to see if you\'re brave or merely lucky.',
+          'Yellow hair, ink on skin, sharp tongue—most people remember C pretty fast.',
+          'I\'m C, and I\'d rather lose swinging than win by nodding along.',
+          'If your hand is boring, C is going to tell you right to your face.',
+          'Pushing limits is the whole point; C doesn\'t come here for polite applause.',
+          'I\'m C. Prove you\'ve got spine instead of just chips.',
+          'Good debate sharpens the blade—that\'s how C sees every hand.'
+        ]
+      }
+    ];
+
+    const HIDDEN_CHARACTERS = [
+      {
+        id: 'stephen',
+        name: 'STEPHEN',
+        title: 'THE ACCOUNTANT',
+        archetype: 'THE ACCOUNTANT',
+        quote: 'CALCULATE BEFORE YOU COMMIT.',
+        isHidden: true,
+        seed: 'ppac-stephen-ledger-v3',
+        avatarParams: `skinColor=f5cfa0,ffdbac&hair=short02&hairColor=2b2623&clothing=variant02&clothingColor=1b232b&${MALE_CLEAN_MOUTH}`,
+        ai: { risk: 0.35, aggression: 0.42, bluff: 0.16, stability: 0.94 },
+        lines: [
+          'Every number leaves a ledger, even when people pretend it doesn\'t count.',
+          'Ich schaue nicht auf Lärm—ich schaue auf Verhältnis, Einsatz und Ertrag.',
+          'Risk without calculation isn\'t courage; it\'s just careless arithmetic.',
+          'Die Zahlen lügen selten, wenn man sie nüchtern genug betrachtet.',
+          'I rarely waste words when a quiet tally tells me everything I need.',
+          'Ich bin Stephen. Selten, dass jemand so lange hier bleibt.',
+          'Call me Stephen. You\'ve earned a few more minutes of my time.',
+          'Stephen mein Name. Ich notiere mehr, als ich laut ausspreche.',
+          'I\'m Stephen—every move you made earlier left a trace in my head.',
+          'Man muss nicht alles zeigen, um genau zu wissen, was auf dem Tisch liegt—Stephen.',
+          'I weigh downside before upside; that\'s simply how Stephen operates.',
+          'Geduld zahlt sich aus, besonders wenn andere rechnen vergessen. Stephen hier.',
+          'You don\'t reach this room by accident, though Stephen checks the math either way.',
+          'Ich bin Stephen; wer mit Feuer spielt, sollte die Kosten kennen.',
+          'Keep your balance sheet clear—Stephen doesn\'t miss small discrepancies.'
+        ]
+      },
+      {
+        id: 'br',
+        name: 'BR',
+        title: 'THE CIRCUIT BREAKER',
+        archetype: 'THE CIRCUIT BREAKER',
+        quote: 'TEST THE LIMIT UNTIL IT CLICKS.',
+        isHidden: true,
+        seed: 'ppac-br-breaker-v3',
+        avatarParams: `skinColor=eac393,f5cfa0&hair=short14&hairColor=1e2421&clothing=variant04&clothingColor=17261f&${MALE_CLEAN_MOUTH}`,
+        ai: { risk: 0.9, aggression: 0.85, bluff: 0.72, stability: 0.2 },
+        lines: [
+          'Everything trips eventually if you feed enough current into a tight loop.',
+          'Rules are just guardrails until someone asks what happens past the limit.',
+          'I like poking live circuits just to see which relay snaps first.',
+          'Clean systems are boring; stress-testing is where things get interesting.',
+          'Don\'t stand too close if you\'re scared of a sudden surge.',
+          'People call me BR—short, sharp, right before the fuse blows.',
+          'Name\'s BR. You survived the table; now we\'re off the main grid.',
+          'I\'m BR; I don\'t care much for convention when a wilder path works.',
+          'Call me BR—if the breaker trips, at least we saw what broke.',
+          'Unpredictable? Sure, BR likes finding cracks nobody bothered to seal.',
+          'I push edge cases for fun—that\'s BR in a nutshell.',
+          'Most folks fear a short circuit; BR treats it like a plot twist.',
+          'You\'re talking to BR now—nothing here runs on ordinary voltage.',
+          'Wild moves make no sense until they suddenly do; BR bets on the spark.',
+          'Keep your eyes open—BR never stops testing where the system bends.'
+        ]
+      },
+      {
+        id: 'shin',
+        name: 'SHIN',
+        title: 'THE ANTI-THESIS',
+        archetype: 'THE ANTI-THESIS',
+        quote: 'STILLNESS ANSWERS NOISE.',
+        isHidden: true,
+        seed: 'ppac-shin-antithesis-v3',
+        avatarParams: `skinColor=f5cfa0,e6be92&hair=short03&hairColor=14171a&clothing=variant06&clothingColor=1e2226&${MALE_CLEAN_MOUTH}`,
+        ai: { risk: 0.48, aggression: 0.58, bluff: 0.25, stability: 0.9 },
+        lines: [
+          'Mirror images look identical until you realize every angle is reversed.',
+          'Where one side rushes toward noise, the quiet opposite waits for the mistake.',
+          'Counter-moves work best when someone assumes they already know the script.',
+          'Stillness isn\'t passivity; sometimes it\'s the sharpest counter-weight in the room.',
+          'You don\'t have to match chaos with chaos to dismantle it.',
+          'The name is Shin—and no, I don\'t think like the people who make noise.',
+          'I\'m Shin. If you\'ve seen the other side, you already know I\'m different.',
+          'Call me Shin. Rationality has a way of cutting straight through theatrics.',
+          'Shin here. Every extreme invites an answer that pulls it back to center—or past it.',
+          'I\'m Shin; I watch for overreach and punish the exact spot where it slips.',
+          'Contrast tells the truth faster than confession—Shin knows that well.',
+          'You won\'t catch Shin chasing drama just to feel alive.',
+          'I\'m Shin. Calm doesn\'t mean soft; it means nothing is clouding the read.',
+          'When someone gets drunk on their own momentum, Shin is already waiting.',
+          'Remember the name—Shin—because the counter-move rarely comes loud.'
+        ]
+      },
+      {
+        id: 'sheng',
+        name: 'SHENG',
+        title: 'THE ORIGINAL SIN',
+        archetype: 'THE ORIGINAL SIN',
+        quote: 'ORIGINS LEAVE SHARP EDGES.',
+        isHidden: true,
+        seed: 'ppac-sheng-origin-v4',
+        avatarParams: 'skinColor=f5cfa0,eac393&hair=long01,long03,long12&hairColor=1d161b&eyes=variant04,variant08&mouth=happy01,happy03&mouthColor=c4756c&beardProbability=0',
+        ai: { risk: 0.68, aggression: 0.62, bluff: 0.42, stability: 0.65 },
+        lines: [
+          'Origins are never as clean as the stories people tell afterward.',
+          'You can\'t talk about what something became without remembering what sparked it.',
+          'Some histories carry a sharp edge—pretending otherwise doesn\'t dull it.',
+          'Even quiet beginnings leave a mark that refuses to wash out.',
+          'I don\'t need applause to know what shifted when things first began.',
+          'I\'m Sheng—now that we\'re past the polite small talk, you know who\'s speaking.',
+          'Call me Sheng. There\'s plenty of contradiction in how this whole world started.',
+          'I\'m Sheng; don\'t expect a tidy fairy tale when you look at the roots.',
+          'Name\'s Sheng. Catalysts aren\'t always comfortable to sit across from.',
+          'Sheng here. I don\'t care for simple labels—good or bad, people are messier than that.',
+          'You can\'t erase an origin just by changing the lighting—I\'m Sheng.',
+          'I\'m Sheng, and I\'ve never been interested in pretending things were innocent.',
+          'Sharp memories don\'t fade easily; Sheng remembers every fracture clearly.',
+          'If you\'re listening closely, Sheng isn\'t here to sugarcoat the past.',
+          'That\'s Sheng—complicated, unmistakable, and never just a footnote.'
+        ]
+      }
+    ];
+
+    const ALL_CHARACTERS = [...PEITOU_MEMBERS, ...HIDDEN_CHARACTERS];
+
+    const BARISTA_CHAR = {
+      id: 'barista',
+      name: 'BARTENDER',
+      seed: 'ppac-house-barista-v2',
+      avatarParams: `skinColor=f5cfa0,eac393&hair=short07&hairColor=241b15&clothing=variant01&clothingColor=1e272e&${MALE_CLEAN_MOUTH}`,
+      lines: [
+        'Welcome in. Coffee machine is hot, bar lights are low.',
+        'I just pour the drinks and wipe the counter—the real stories are at the tables.',
+        'If you are looking for the owner, he usually drifts between here and the lounge.',
+        'That amber door? Kept locked unless someone invites you.',
+        'Take your time. Nobody rushes inside PPAC.'
+      ]
+    };
+
+    /**
+     * 3. 播放清單與合成音效（Web Audio API）
+     */
+    const PLAYLISTS = [
+      {
+        name: 'MIDNIGHT DUB',
+        url: 'https://open.spotify.com/search/dub%20techno%20midnight',
+        tracks: ['01 // Sub-Zero Dub Plate', '02 // Echoes Behind Peitou', '03 // Slow Tape Delay']
+      },
+      {
+        name: 'STATIC TAPE',
+        url: 'https://open.spotify.com/search/ambient%20cassette%20tape',
+        tracks: ['01 // Cassette Hiss #04', '02 // 4AM Terminal Hum', '03 // Broken Reel Loop']
+      },
+      {
+        name: 'TOKYO ALLEY LO-FI',
+        url: 'https://open.spotify.com/search/tokyo%20night%20lofi',
+        tracks: ['01 // Rain on Tin Roof', '02 // Vinyl Crackle & Keys', '03 // Last Train Fender']
+      },
+      {
+        name: 'CONCRETE BASS',
+        url: 'https://open.spotify.com/search/deep%20bass%20underground',
+        tracks: ['01 // Basement Sine Wave', '02 // Cold Floor Pulse', '03 // Iron Shutter Groove']
+      }
+    ];
+
+    let currentPlaylistIdx = Math.floor(Math.random() * PLAYLISTS.length);
+    let currentTrackIdx = 0;
+    let isPlayingMusic = false;
+    let audioCtx = null;
+    let musicInterval = null;
+    let customExternalPlaylistUrl = '';
+    let currentRoom = 'counter';
+    let roomAssignments = { counter: [], listening: [], lounge: [], smoking: [] };
+
+    function toggleMusicPlayback(forceState = null) {
+      if (typeof forceState === 'boolean') {
+        isPlayingMusic = forceState;
+      } else {
+        isPlayingMusic = !isPlayingMusic;
+      }
+
+      const btn = document.getElementById('btn-toggle-play');
+      if (btn) btn.textContent = isPlayingMusic ? 'PAUSE' : 'PLAY';
+
+      if (musicInterval) {
+        clearInterval(musicInterval);
+        musicInterval = null;
+      }
+
+      if (isPlayingMusic) {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const notes = [110, 130.81, 146.83, 164.81, 196];
+          let step = 0;
+          const playPulse = () => {
+            if (!audioCtx || !isPlayingMusic) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = currentPlaylistIdx % 2 === 0 ? 'triangle' : 'sine';
+            const freq = notes[(step + currentTrackIdx) % notes.length];
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.65);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.7);
+            step += 1;
+          };
+          playPulse();
+          musicInterval = setInterval(playPulse, 750);
+        } catch {
+          // 忽略瀏覽器音訊受限
+        }
+      }
+    }
+
+    function shufflePlaylist() {
+      if (PLAYLISTS.length > 1) {
+        let nextIdx = Math.floor(Math.random() * PLAYLISTS.length);
+        if (nextIdx === currentPlaylistIdx) nextIdx = (currentPlaylistIdx + 1) % PLAYLISTS.length;
+        currentPlaylistIdx = nextIdx;
+      }
+      currentTrackIdx = 0;
+      renderMusicPanel();
+    }
+
+    function stepTrack(delta) {
+      const tracks = PLAYLISTS[currentPlaylistIdx].tracks;
+      currentTrackIdx = (currentTrackIdx + delta + tracks.length) % tracks.length;
+      renderMusicPanel();
+    }
+
+    function renderMusicPanel() {
+      const pl = PLAYLISTS[currentPlaylistIdx];
+      document.getElementById('playlist-name').textContent = pl.name;
+      document.getElementById('track-title').textContent = pl.tracks[currentTrackIdx];
+      document.getElementById('btn-toggle-play').textContent = isPlayingMusic ? 'PAUSE' : 'PLAY';
+      const extLink = document.getElementById('link-external-playlist');
+      const activeUrl = customExternalPlaylistUrl || pl.url;
+      extLink.href = activeUrl;
+    }
+
+    /**
+     * 4. LocalStorage 持久化狀態
+     */
+    const SAVE_KEY = 'ppac_club_save_v2';
+
+    function defaultSave() {
+      return {
+        playerName: 'PLAYER 1',
+        chips: 5000,
+        vibe: 'CAFE',
+        talkCounts: {},
+        revealedNames: {},
+        metHidden: {},
+        unlockedOffice: false
+      };
+    }
+
+    function loadSave() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return defaultSave();
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultSave(),
+          ...parsed,
+          chips: typeof parsed.chips === 'number' && parsed.chips >= 0 ? parsed.chips : 5000,
+          playerName: (typeof parsed.playerName === 'string' && parsed.playerName.trim()) ? parsed.playerName.trim() : 'PLAYER 1',
+          talkCounts: parsed.talkCounts && typeof parsed.talkCounts === 'object' ? parsed.talkCounts : {},
+          revealedNames: parsed.revealedNames && typeof parsed.revealedNames === 'object' ? parsed.revealedNames : {},
+          metHidden: parsed.metHidden && typeof parsed.metHidden === 'object' ? parsed.metHidden : {},
+          unlockedOffice: Boolean(parsed.unlockedOffice)
+        };
+      } catch {
+        return defaultSave();
+      }
+    }
+
+    let saveData = loadSave();
+
+    function persistSave() {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(saveData));
+      } catch {
+        // 忽略儲存錯誤
+      }
+    }
+
+    function syncHud() {
+      document.getElementById('hud-player-name').textContent = saveData.playerName;
+      document.getElementById('hud-chips').textContent = saveData.chips.toLocaleString();
+      document.getElementById('hud-vibe').textContent = saveData.vibe;
+      document.getElementById('entrance-chip-preview').textContent = `CHIPS: ${saveData.chips.toLocaleString()}`;
+      document.getElementById('player-stack-label').textContent = saveData.chips.toLocaleString();
+      updateClubLogRoomTag();
+    }
+
+    /**
+     * 常駐底部 LOG 系統：任何房間下方顯示、閒置時自動生成並滾動，且不超過區域高度
+     */
+    const CLUB_LOG_STATE = {
+      entries: [],
+      idleTimer: null,
+      lastUserActivity: Date.now()
+    };
+
+    const AMBIENT_LOG_LINES = {
+      counter: [
+        '[BAR] 濃縮咖啡機吐出最後一縷蒸氣，吧台燈光維持低亮度。',
+        '[COUNTER] 杯墊被輕輕推回原位，水滴在木質櫃檯留下微光。',
+        '[COUNTER] 角落有人攪動冰塊，沒有急著開口。',
+        '[VIBE] 巷弄外的夜風穿過門縫，吧台節奏依舊緩慢。'
+      ],
+      listening: [
+        '[AUDIO] 黑膠唱針落在溝槽上，底噪與低頻慢慢鋪開。',
+        '[DECK] 混音器推桿微調了 2dB，室內的殘響變得更深。',
+        '[LISTENING] 喇叭震動著地板，幾個人各自閉眼跟隨拍點。',
+        '[TAPE] 磁帶捲軸穩定轉動，沒有人去切歌。'
+      ],
+      lounge: [
+        '[LOUNGE] 沙發彈簧輕微回彈，壁燈在牆面投下暖色光暈。',
+        '[LOUNGE] 茶几上的杯子靜靜放著，空氣裡只有低聲耳語。',
+        '[LOUNGE] 有人靠在椅背放空，眼神隨著光影移動。',
+        '[CLUB] 休息區的步調比外頭慢了半拍。'
+      ],
+      smoking: [
+        '[SMOKING] 門外夜色微涼，遠處傳來零星的城市底噪。',
+        '[SMOKING] 菸灰柱旁光線昏暗，有人站在陰影裡吹風。',
+        '[OUTSIDE] 吸菸區的空氣帶著涼意，與室內完全不同。',
+        '[SMOKING] 腳步聲在濕潤地面停了一下，又恢復安靜。'
+      ],
+      office: [
+        '[OFFICE] 檔案櫃金屬扣件發出極輕的聲響，空氣顯得乾燥。',
+        '[OFFICE] 桌燈只照亮檯面一角，帳目與線索靜靜躺著。',
+        '[BACKROOM] 門鎖扣合的聲音很低，外頭的喧鬧被隔絕。',
+        '[OFFICE] 時間在這裡似乎被刻意拉長了。'
+      ],
+      poker: [
+        '[POKER] 籌碼碼列輕碰桌面，牌桌節奏在等待與試探之間游移。',
+        '[TABLE] 荷官牌靴靜置一旁，空氣中混著紙牌與籌碼的摩擦聲。',
+        '[POKER] 有人指尖輕敲桌面，視線在公共牌與對手之間來回。',
+        '[TABLE] 底池旁的燈光聚焦在中央，無人急著掀開底牌。'
+      ]
+    };
+
+    function updateClubLogRoomTag() {
+      const tagEl = document.getElementById('club-log-room-tag');
+      if (!tagEl) return;
+      const roomLabels = {
+        counter: 'THE COUNTER',
+        listening: 'LISTENING ROOM',
+        lounge: 'THE LOUNGE',
+        smoking: 'SMOKING AREA',
+        office: 'INNER OFFICE',
+        poker: 'POKER ROOM'
+      };
+      tagEl.textContent = `ROOM: ${roomLabels[currentRoom] || 'CLUBHOUSE'}`;
+    }
+
+    function renderClubLogStream() {
+      const streamEl = document.getElementById('club-log-stream');
+      if (!streamEl) return;
+      streamEl.innerHTML = CLUB_LOG_STATE.entries
+        .map(item => `<div class="leading-snug py-0.5 border-b border-[#1b5e2e]/30 last:border-b-0">${item}</div>`)
+        .join('');
+      streamEl.scrollTop = streamEl.scrollHeight;
+    }
+
+    function pushClubLog(text) {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      CLUB_LOG_STATE.entries.push(`<span class="text-[#66f0ff]/80">[${hh}:${mm}:${ss}]</span> ${text}`);
+      if (CLUB_LOG_STATE.entries.length > 50) {
+        CLUB_LOG_STATE.entries.shift();
+      }
+      renderClubLogStream();
+    }
+
+    function markUserActivity() {
+      CLUB_LOG_STATE.lastUserActivity = Date.now();
+    }
+
+    function startAmbientClubLogLoop() {
+      if (CLUB_LOG_STATE.idleTimer) clearInterval(CLUB_LOG_STATE.idleTimer);
+      if (CLUB_LOG_STATE.entries.length === 0) {
+        pushClubLog('[SYSTEM] PPAC 終端機連線完成，俱樂部空間運作中。');
+        pushClubLog('[CLUB] 角色已各自散落在不同空間，點擊門框即可移動。');
+      }
+      CLUB_LOG_STATE.idleTimer = setInterval(() => {
+        const clubView = document.getElementById('clubhouse-view');
+        if (!clubView || clubView.classList.contains('hidden')) return;
+        const pool = AMBIENT_LOG_LINES[currentRoom] || AMBIENT_LOG_LINES.counter;
+        const line = pool[Math.floor(Math.random() * pool.length)];
+        pushClubLog(line);
+      }, 3600);
+    }
+
+    /**
+     * 5. GBA 寶可夢像素風 PNG 場景生成與角色隨機分布
+     */
+    const ROOM_PNG_CACHE = {};
+
+    function createPixelCanvas(w, h) {
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      const px = (x, y, rw, rh, color) => {
+        ctx.fillStyle = color;
+        ctx.fillRect(Math.round(x), Math.round(y), Math.round(rw), Math.round(rh));
+      };
+      const drawBorderBox = (x, y, rw, rh, fill, outerDark, innerHi) => {
+        px(x, y, rw, rh, outerDark);
+        px(x + 1, y + 1, Math.max(0, rw - 2), Math.max(0, rh - 2), fill);
+        if (rw > 3 && rh > 3) {
+          px(x + 1, y + 1, rw - 2, 1, innerHi);
+          px(x + 1, y + 1, 1, rh - 2, innerHi);
+        }
+      };
+      return { canvas, ctx, px, drawBorderBox };
+    }
+
+    function generateLoungeEntryPng() {
+      if (ROOM_PNG_CACHE.__loungeEntry) return ROOM_PNG_CACHE.__loungeEntry;
+      const w = 120;
+      const h = 44;
+      const { canvas, px, drawBorderBox } = createPixelCanvas(w, h);
+
+      px(0, 0, w, h, '#1b2a20');
+      drawBorderBox(4, 4, w - 8, h - 8, '#283d2f', '#101813', '#527a5e');
+      drawBorderBox(14, 14, 34, 16, '#4d7858', '#152218', '#7eb08a');
+      drawBorderBox(66, 20, 22, 12, '#6e492b', '#26180d', '#9c6b42');
+      px(98, 12, 8, 18, '#f8d858');
+      px(100, 14, 4, 14, '#fff099');
+
+      const url = canvas.toDataURL('image/png');
+      ROOM_PNG_CACHE.__loungeEntry = url;
+      return url;
+    }
+
+    function generateDjDeckPng() {
+      if (ROOM_PNG_CACHE.__djDeck) return ROOM_PNG_CACHE.__djDeck;
+      const w = 84;
+      const h = 28;
+      const { canvas, px, drawBorderBox } = createPixelCanvas(w, h);
+
+      drawBorderBox(2, 3, w - 4, h - 5, '#1d272c', '#0b1013', '#4e6875');
+      drawBorderBox(8, 7, 22, 16, '#14181c', '#080a0c', '#36444d');
+      px(13, 10, 12, 10, '#23282e');
+      px(17, 13, 4, 4, '#f8d858');
+      drawBorderBox(54, 7, 22, 16, '#14181c', '#080a0c', '#36444d');
+      px(59, 10, 12, 10, '#23282e');
+      px(63, 13, 4, 4, '#68d888');
+      drawBorderBox(33, 8, 18, 15, '#263238', '#0c1114', '#688494');
+      px(36, 11, 2, 2, '#ff6868');
+      px(41, 11, 2, 2, '#68d888');
+      px(46, 11, 2, 2, '#f8d858');
+      px(36, 16, 12, 2, '#9ab0bd');
+
+      const url = canvas.toDataURL('image/png');
+      ROOM_PNG_CACHE.__djDeck = url;
+      return url;
+    }
+
+    function generatePokerBackdropPng() {
+      if (ROOM_PNG_CACHE.__pokerBg) return ROOM_PNG_CACHE.__pokerBg;
+      const w = 240;
+      const h = 110;
+      const { canvas, px, drawBorderBox } = createPixelCanvas(w, h);
+
+      // GBA 地下撲克室牆面、壁燈與交錯木質/石磚地板
+      px(0, 0, w, h, '#101a14');
+      px(0, 0, w, 58, '#19271f');
+      px(0, 0, w, 3, '#0d1410');
+      px(0, 54, w, 5, '#2a3d30');
+      px(0, 58, w, 1, '#0b110d');
+
+      // 牆面雙壁燈與掛飾框
+      drawBorderBox(28, 16, 18, 14, '#24382c', '#0e1611', '#486a54');
+      px(112, 14, 16, 6, '#f8d858');
+      px(115, 16, 10, 2, '#fff2a6');
+      drawBorderBox(194, 16, 18, 14, '#24382c', '#0e1611', '#486a54');
+
+      // 地板像素格
+      const tileW = 10;
+      const tileH = 7;
+      for (let ty = 59; ty < h; ty += tileH) {
+        const rowIdx = Math.floor((ty - 59) / tileH);
+        for (let tx = 0; tx < w; tx += tileW) {
+          const colIdx = Math.floor(tx / tileW);
+          const even = (rowIdx + colIdx) % 2 === 0;
+          px(tx, ty, tileW, tileH, even ? '#233428' : '#1d2c22');
+          px(tx, ty, tileW, 1, '#2f4536');
+          px(tx, ty, 1, tileH, '#162119');
+        }
+      }
+
+      // 側邊籌碼櫃與酒架像素細節
+      drawBorderBox(10, 66, 18, 28, '#4a311d', '#191009', '#7d5536');
+      px(14, 72, 10, 2, '#f8d858');
+      px(14, 80, 10, 2, '#68d888');
+      drawBorderBox(212, 66, 18, 28, '#4a311d', '#191009', '#7d5536');
+      px(216, 72, 10, 2, '#66f0ff');
+      px(216, 80, 10, 2, '#f8d858');
+
+      // GBA 寶可夢風格橢圓/圓角牌桌台面與底池標記
+      drawBorderBox(38, 24, 164, 68, '#1d462f', '#0b1a12', '#47885f');
+      drawBorderBox(46, 30, 148, 56, '#25573a', '#11271a', '#63a97c');
+      drawBorderBox(98, 48, 44, 18, '#183b27', '#0d2116', '#88c89e');
+      px(117, 55, 6, 4, '#f8d858');
+
+      const url = canvas.toDataURL('image/png');
+      ROOM_PNG_CACHE.__pokerBg = url;
+      return url;
+    }
+
+    function generateCommunityCardsBackdropPng() {
+      if (ROOM_PNG_CACHE.__communityBg) return ROOM_PNG_CACHE.__communityBg;
+      const w = 160;
+      const h = 44;
+      const { canvas, px, drawBorderBox } = createPixelCanvas(w, h);
+
+      // GBA 寶可夢像素風深綠絨布牌桌中央公共牌區
+      px(0, 0, w, h, '#142f20');
+      for (let ty = 0; ty < h; ty += 4) {
+        const row = Math.floor(ty / 4);
+        for (let tx = 0; tx < w; tx += 8) {
+          const col = Math.floor(tx / 8);
+          px(tx, ty, 8, 4, (row + col) % 2 === 0 ? '#193a28' : '#163424');
+        }
+      }
+      drawBorderBox(2, 2, w - 4, h - 4, '#1d452f', '#0b1b12', '#47885f');
+      drawBorderBox(8, 6, w - 16, h - 12, '#225037', '#10261a', '#5ea378');
+      // 角落金色鉚釘像素細節
+      px(11, 9, 2, 2, '#f8d858');
+      px(w - 13, 9, 2, 2, '#f8d858');
+      px(11, h - 11, 2, 2, '#f8d858');
+      px(w - 13, h - 11, 2, 2, '#f8d858');
+
+      const url = canvas.toDataURL('image/png');
+      ROOM_PNG_CACHE.__communityBg = url;
+      return url;
+    }
+
+    function generateGbaRoomPng(roomId) {
+      if (ROOM_PNG_CACHE[roomId]) return ROOM_PNG_CACHE[roomId];
+
+      const w = 240;
+      const h = 110;
+      const { canvas, px, drawBorderBox } = createPixelCanvas(w, h);
+
+      px(0, 0, w, h, '#101a14');
+      px(0, 0, w, 66, '#1c2b22');
+      px(0, 0, w, 3, '#101813');
+      px(0, 62, w, 5, '#2b3f31');
+      px(0, 66, w, 1, '#0c130e');
+
+      const tileW = 10;
+      const tileH = 7;
+      for (let ty = 67; ty < h; ty += tileH) {
+        const rowIdx = Math.floor((ty - 67) / tileH);
+        for (let tx = 0; tx < w; tx += tileW) {
+          const colIdx = Math.floor(tx / tileW);
+          const even = (rowIdx + colIdx) % 2 === 0;
+          px(tx, ty, tileW, tileH, even ? '#26382b' : '#213126');
+          px(tx, ty, tileW, 1, '#324838');
+          px(tx, ty, 1, tileH, '#19261d');
+        }
+      }
+
+      const drawDoorFrame = (gx, gy, gw, gh, doorFill, trimMain, trimHi, trimLo, locked = false) => {
+        const x = Math.round((gx / 960) * w);
+        const y = Math.round((gy / 440) * h);
+        const rw = Math.round((gw / 960) * w);
+        const rh = Math.round((gh / 440) * h);
+        drawBorderBox(x, y, rw, rh, doorFill, trimLo, trimMain);
+        if (rw > 8 && rh > 12) {
+          drawBorderBox(x + 3, y + 3, rw - 6, Math.max(4, Math.floor(rh * 0.45)), '#121c16', '#0b110d', trimHi);
+          px(x + rw - 5, y + Math.floor(rh * 0.56), 2, 3, locked ? '#ff8800' : '#f8d858');
+        }
+      };
+
+      if (roomId === 'counter') {
+        drawBorderBox(56, 16, 22, 16, '#273c2e', '#101813', '#496b53');
+        px(60, 20, 14, 8, '#385742');
+        drawDoorFrame(40, 90, 125, 185, '#2b4333', '#58b870', '#8ee09e', '#17261c');
+        drawDoorFrame(635, 92, 105, 105, '#3b2616', '#d87a28', '#ffaa44', '#1e1209', true);
+        drawDoorFrame(790, 90, 128, 185, '#3b2f18', '#e0a838', '#ffe078', '#21190b');
+
+        drawBorderBox(96, 36, 18, 16, '#34493c', '#101813', '#688c74');
+        px(100, 40, 6, 4, '#66f0ff');
+        px(109, 41, 3, 7, '#d89b48');
+        drawBorderBox(64, 52, 112, 22, '#5c3d24', '#1c120a', '#8c623d');
+        px(66, 54, 108, 2, '#a8784e');
+        for (let cx = 72; cx < 168; cx += 16) {
+          drawBorderBox(cx, 59, 12, 11, '#462d19', '#24160c', '#734e30');
+        }
+      } else if (roomId === 'listening') {
+        drawDoorFrame(36, 92, 120, 193, '#2b4333', '#58b870', '#8ee09e', '#17261c');
+        drawDoorFrame(804, 92, 120, 193, '#223840', '#58b8c8', '#90e4f2', '#121e24');
+        drawBorderBox(56, 28, 18, 34, '#232c27', '#0e1410', '#4d6155');
+        px(60, 34, 10, 10, '#141a16');
+        px(62, 36, 6, 6, '#3d4f44');
+        px(60, 48, 10, 10, '#141a16');
+        px(62, 50, 6, 6, '#3d4f44');
+
+        drawBorderBox(166, 28, 18, 34, '#232c27', '#0e1410', '#4d6155');
+        px(170, 34, 10, 10, '#141a16');
+        px(172, 36, 6, 6, '#3d4f44');
+        px(170, 48, 10, 10, '#141a16');
+        px(172, 50, 6, 6, '#3d4f44');
+
+        drawBorderBox(86, 50, 68, 22, '#283c36', '#101815', '#58b8c8');
+        px(102, 46, 12, 4, '#58b870');
+        px(126, 46, 12, 4, '#e0a838');
+      } else if (roomId === 'lounge') {
+        drawDoorFrame(40, 95, 120, 185, '#2b4333', '#58b870', '#8ee09e', '#17261c');
+        drawDoorFrame(800, 95, 120, 185, '#3b2f18', '#e0a838', '#ffe078', '#21190b');
+        px(88, 22, 8, 5, '#f8d858');
+        px(144, 22, 8, 5, '#f8d858');
+        drawBorderBox(66, 54, 108, 18, '#3b5c43', '#142218', '#6ca37a');
+        px(68, 50, 104, 5, '#4d7858');
+        drawBorderBox(106, 76, 28, 10, '#6e492b', '#26180d', '#9c6b42');
+      } else if (roomId === 'smoking') {
+        drawDoorFrame(40, 90, 120, 185, '#223840', '#58b8c8', '#90e4f2', '#121e24');
+        drawBorderBox(96, 18, 48, 24, '#14242c', '#0b1317', '#3d6878');
+        px(119, 18, 2, 24, '#3d6878');
+        px(96, 29, 48, 2, '#3d6878');
+        px(176, 24, 3, 46, '#394a40');
+        drawBorderBox(171, 20, 13, 5, '#e0a838', '#2b1e08', '#ffe078');
+        drawBorderBox(58, 60, 8, 14, '#38464d', '#141a1d', '#6e8894');
+      } else if (roomId === 'office') {
+        drawDoorFrame(40, 95, 120, 185, '#3b2616', '#d87a28', '#ffaa44', '#1e1209');
+        drawBorderBox(72, 34, 26, 32, '#4a321e', '#1c120a', '#7a5436');
+        px(76, 40, 18, 2, '#1c120a');
+        px(76, 52, 18, 2, '#1c120a');
+        drawBorderBox(142, 34, 26, 32, '#4a321e', '#1c120a', '#7a5436');
+        px(146, 40, 18, 2, '#1c120a');
+        px(146, 52, 18, 2, '#1c120a');
+        drawBorderBox(106, 48, 28, 20, '#3d2817', '#170e07', '#d87a28');
+      }
+
+      const dataUrl = canvas.toDataURL('image/png');
+      ROOM_PNG_CACHE[roomId] = dataUrl;
+      return dataUrl;
+    }
+
+    const ROOM_CONFIG = {
+      counter: {
+        title: 'THE COUNTER // 咖啡吧台',
+        caption: '點擊門框前往其他區域；點擊頭像交談',
+        hotspots: [
+          { target: 'listening', label: 'LISTENING ROOM', x: 40, y: 90, w: 125, h: 185 },
+          { target: 'office', label: 'INNER OFFICE', x: 635, y: 92, w: 105, h: 105, amber: true },
+          { target: 'poker', label: 'POKER ROOM', x: 790, y: 90, w: 128, h: 185, amber: true },
+          { target: 'lounge', label: 'THE LOUNGE', x: 240, y: 330, w: 480, h: 72, loungeEntryArt: true }
+        ],
+        avatarSlots: [
+          { left: '34%', top: '64%' },
+          { left: '54%', top: '65%' },
+          { left: '72%', top: '64%' }
+        ]
+      },
+      listening: {
+        title: 'LISTENING ROOM // 音樂聆聽室',
+        caption: 'DJ 台旁有人駐留；點擊門框可回吧台或前往吸菸區',
+        hotspots: [
+          { target: 'counter', label: 'THE COUNTER', x: 36, y: 92, w: 120, h: 193 },
+          { target: 'smoking', label: 'SMOKING AREA', x: 804, y: 92, w: 120, h: 193 }
+        ],
+        avatarSlots: [
+          { left: '48%', top: '34%' },
+          { left: '35%', top: '68%' },
+          { left: '63%', top: '68%' }
+        ]
+      },
+      lounge: {
+        title: 'THE LOUNGE // 休息區',
+        caption: '點擊門框前往吧台、吸菸區或牌桌',
+        hotspots: [
+          { target: 'counter', label: 'THE COUNTER', x: 40, y: 95, w: 120, h: 185 },
+          { target: 'poker', label: 'POKER ROOM', x: 800, y: 95, w: 120, h: 185, amber: true }
+        ],
+        avatarSlots: [
+          { left: '32%', top: '65%' },
+          { left: '50%', top: '62%' },
+          { left: '68%', top: '65%' }
+        ]
+      },
+      smoking: {
+        title: 'SMOKING AREA // 門外吸菸區',
+        caption: '點擊左側門扉返回音樂聆聽室',
+        hotspots: [
+          { target: 'listening', label: 'LISTENING ROOM', x: 40, y: 90, w: 120, h: 185 }
+        ],
+        avatarSlots: [
+          { left: '42%', top: '65%' },
+          { left: '62%', top: '65%' }
+        ]
+      },
+      office: {
+        title: 'INNER OFFICE // 內室',
+        caption: '已解鎖區域；隱藏角色頭像框以橙色標示，點擊即可交談',
+        hotspots: [
+          { target: 'counter', label: 'THE COUNTER', x: 40, y: 95, w: 120, h: 185, amber: true }
+        ],
+        avatarSlots: [
+          { left: '28%', top: '64%' },
+          { left: '46%', top: '64%' },
+          { left: '64%', top: '64%' },
+          { left: '82%', top: '64%' }
+        ]
+      }
+    };
+
+    function shuffleRoomPlacements() {
+      const rooms = ['counter', 'listening', 'lounge', 'smoking'];
+      const placed = { counter: [], listening: [], lounge: [], smoking: [] };
+      const pool = [...PEITOU_MEMBERS].sort(() => Math.random() - 0.5);
+
+      for (const r of rooms) {
+        const preferred = pool.filter(c => c.preferredRooms.includes(r));
+        const pick = (preferred.length > 0 && Math.random() < 0.65)
+          ? preferred[Math.floor(Math.random() * preferred.length)]
+          : pool[0];
+        const idx = pool.findIndex(c => c.id === pick.id);
+        if (idx !== -1) placed[r].push(pool.splice(idx, 1)[0]);
+      }
+
+      while (pool.length > 0) {
+        const ch = pool.shift();
+        const available = rooms.filter(r => placed[r].length < 3);
+        if (available.length === 0) break;
+        const favAvail = available.filter(r => ch.preferredRooms.includes(r));
+        const targetRoom = (favAvail.length > 0 && Math.random() < 0.6)
+          ? favAvail[Math.floor(Math.random() * favAvail.length)]
+          : available[Math.floor(Math.random() * available.length)];
+        placed[targetRoom].push(ch);
+      }
+
+      roomAssignments = placed;
+    }
+
+    function renderScene(roomId) {
+      currentRoom = roomId;
+      updateClubLogRoomTag();
+      const sceneContainer = document.getElementById('scene-container');
+      const pokerContainer = document.getElementById('poker-container');
+      const musicPanel = document.getElementById('listening-player-panel');
+
+      if (roomId === 'poker') {
+        sceneContainer.classList.add('hidden');
+        musicPanel.classList.add('hidden');
+        pokerContainer.classList.remove('hidden');
+        initPokerTable();
+        return;
+      }
+
+      pokerContainer.classList.add('hidden');
+      sceneContainer.classList.remove('hidden');
+      if (roomId === 'listening') {
+        musicPanel.classList.remove('hidden');
+        renderMusicPanel();
+      } else {
+        musicPanel.classList.add('hidden');
+      }
+
+      const cfg = ROOM_CONFIG[roomId];
+      const roomPngUrl = generateGbaRoomPng(roomId);
+      const hotspotsHtml = cfg.hotspots.map(h => {
+        const leftPct = ((h.x / 960) * 100).toFixed(4);
+        const topPct = ((h.y / 440) * 100).toFixed(4);
+        const widthPct = ((h.w / 960) * 100).toFixed(4);
+        const heightPct = ((h.h / 440) * 100).toFixed(4);
+        const entryArtHtml = h.loungeEntryArt
+          ? `<img src="${generateLoungeEntryPng()}" alt="" aria-hidden="true" class="pixel-scene-img w-full h-full object-fill rounded-[4px] pointer-events-none" />`
+          : '';
+        return `
+          <button
+            type="button"
+            class="scene-hotspot ${h.amber ? 'amber-zone' : ''}"
+            style="left:${leftPct}%;top:${topPct}%;width:${widthPct}%;height:${heightPct}%;"
+            data-target="${h.target}"
+            aria-label="前往 ${h.label}"
+            title="${h.label}"
+          >${entryArtHtml}</button>
+        `;
+      }).join('');
+
+      let charsInRoom = [];
+      if (roomId === 'office') {
+        charsInRoom = HIDDEN_CHARACTERS.filter(h => Boolean(saveData.metHidden[h.id]));
+      } else {
+        charsInRoom = roomAssignments[roomId] || [];
+      }
+
+      const djEquipmentHtml = (roomId === 'listening' && charsInRoom.length > 0) ? `
+        <img
+          src="${generateDjDeckPng()}"
+          alt=""
+          aria-hidden="true"
+          class="scene-pixel-prop w-[124px] h-[42px] sm:w-[152px] sm:h-[50px] rounded border border-[#58b8c8]/70 bg-[#0b1013]"
+          style="left:48%;top:49%;transform:translate(-50%, -50%);"
+        />
+      ` : '';
+
+      const avatarsHtml = charsInRoom.map((charObj, i) => {
+        const slot = cfg.avatarSlots[i % cfg.avatarSlots.length];
+        const isOrange = roomId === 'office' || Boolean(charObj.isHidden);
+        return `
+          <button
+            type="button"
+            class="avatar-token ${isOrange ? 'office-token' : ''}"
+            style="left:${slot.left};top:${slot.top};transform:translate(-50%, -50%);"
+            data-char-id="${charObj.id}"
+            aria-label="與角色交談"
+          >
+            <img
+              src="${buildAvatarUrl(charObj)}"
+              onerror="this.onerror=null;this.src='${makeSvgFallback(charObj.name, isOrange ? '#ff8800' : '#33ff66')}'"
+              alt=""
+              class="w-full h-full object-cover rounded-[5px] pixel-img pointer-events-none"
+            />
+          </button>
+        `;
+      }).join('');
+
+      const baristaHtml = roomId === 'counter' ? `
+        <button
+          type="button"
+          class="avatar-token"
+          style="left:50%;top:37%;transform:translate(-50%, -50%);border-color:#66f0ff;"
+          data-char-id="barista"
+          aria-label="與吧台服務生交談"
+        >
+          <img
+            src="${buildAvatarUrl(BARISTA_CHAR)}"
+            onerror="this.onerror=null;this.src='${makeSvgFallback('BT', '#66f0ff')}'"
+            alt=""
+            class="w-full h-full object-cover rounded-[5px] pixel-img pointer-events-none"
+          />
+        </button>
+      ` : '';
+
+      sceneContainer.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2 border-b border-[#1b5e2e] bg-[#070d08]">
+          <span class="font-bold text-sm sm:text-base glow">${cfg.title}</span>
+          <span class="text-xs text-[#c8f7d2]/70">${cfg.caption}</span>
+        </div>
+        <div class="relative unified-room-box select-none overflow-hidden bg-[#050906]">
+          <img src="${roomPngUrl}" alt="" aria-hidden="true" class="pixel-scene-img w-full h-full object-fill block pointer-events-none" />
+          ${hotspotsHtml}
+          ${djEquipmentHtml}
+          ${baristaHtml}
+          ${avatarsHtml}
+        </div>
+      `;
+
+      sceneContainer.querySelectorAll('.scene-hotspot').forEach(btn => {
+        btn.addEventListener('click', () => enterScene(btn.dataset.target));
+      });
+
+      sceneContainer.querySelectorAll('.avatar-token').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.dataset.charId;
+          if (cid === 'barista') {
+            openDialogueModal(BARISTA_CHAR, { noIntro: true, customTitle: 'BARTENDER', customSub: 'THE COUNTER' });
+            return;
+          }
+          const found = ALL_CHARACTERS.find(c => c.id === cid);
+          if (found) openDialogueModal(found);
+        });
+      });
+    }
+
+    function enterScene(targetRoom) {
+      if (targetRoom === 'office' && !saveData.unlockedOffice) {
+        pushClubLog('[ACCESS] 嘗試開啟 INNER OFFICE，但權限不足。');
+        openDialogueModal({
+          id: 'office-locked',
+          name: 'LOCKED',
+          isDefaultPlayer: true,
+          lines: ['不好意思，你還沒有資格進入']
+        }, { noIntro: true, customTitle: 'INNER OFFICE', customSub: 'LOCKED DOOR' });
+        return;
+      }
+
+      if (targetRoom !== 'poker') {
+        shuffleRoomPlacements();
+      }
+      pushClubLog(`[MOVE] 切換至區域：${targetRoom.toUpperCase()}`);
+      renderScene(targetRoom);
+    }
+
+    /**
+     * 6. 對話系統（非牌桌：超過 5 句即第 6 句起揭曉名字；牌桌：不含自我介紹；亦可顯示牌桌 LOG）
+     */
+    const dlgModal = document.getElementById('dialogue-modal');
+    let activeDlg = null;
+
+    function openDialogueModal(charObj, opts = {}) {
+      const noIntro = Boolean(opts.noIntro);
+      const isPokerTalk = Boolean(opts.pokerTalk);
+      const isLogModal = Boolean(opts.isLogModal);
+      const isOrange = Boolean(charObj.isHidden);
+
+      const avatarImg = document.getElementById('dlg-avatar');
+      avatarImg.onerror = () => {
+        avatarImg.onerror = null;
+        avatarImg.src = makeSvgFallback(charObj.name, isOrange ? '#ff8800' : (isLogModal ? '#66f0ff' : '#33ff66'));
+      };
+      avatarImg.src = buildAvatarUrl(charObj);
+      avatarImg.style.borderColor = isOrange ? '#ff8800' : (isLogModal ? '#66f0ff' : '#33ff66');
+
+      let pool = charObj.lines;
+      if (isPokerTalk) {
+        const filtered = charObj.lines.filter(line => !/call me|name's|i'm |ich bin|stephen mein name|the name is/i.test(line));
+        pool = filtered.length > 0 ? filtered : charObj.lines.slice(0, 5);
+      }
+
+      activeDlg = {
+        charObj,
+        noIntro,
+        isPokerTalk,
+        isLogModal,
+        customTitle: opts.customTitle,
+        customSub: opts.customSub,
+        pool,
+        lineIdx: 0
+      };
+
+      renderDialogueStep();
+      dlgModal.classList.remove('hidden');
+    }
+
+    function openPokerLogInDialogue() {
+      const logLines = pokerState.logs.length > 0 ? [...pokerState.logs] : ['目前尚無牌桌紀錄。'];
+      openDialogueModal({
+        id: 'poker-table-log',
+        name: 'TABLE LOG',
+        isDefaultPlayer: true,
+        lines: logLines
+      }, {
+        noIntro: true,
+        isLogModal: true,
+        customTitle: 'POKER ROOM // TABLE LOG',
+        customSub: `HAND #${pokerState.handNum} ・ 共 ${logLines.length} 筆紀錄`
+      });
+    }
+
+    function renderDialogueStep() {
+      if (!activeDlg) return;
+      const { charObj, noIntro, isPokerTalk, isLogModal, pool, lineIdx } = activeDlg;
+      const line = pool[lineIdx % pool.length];
+      document.getElementById('dlg-text').textContent = line;
+
+      if (!noIntro && !isPokerTalk && !isLogModal) {
+        const prevCount = saveData.talkCounts[charObj.id] || 0;
+        const nextCount = prevCount + 1;
+        saveData.talkCounts[charObj.id] = nextCount;
+
+        if (nextCount >= 6) {
+          saveData.revealedNames[charObj.id] = true;
+        }
+        if (charObj.id === 'ranzou' && nextCount > 20) {
+          saveData.unlockedOffice = true;
+        }
+        persistSave();
+      }
+
+      const revealed = Boolean(saveData.revealedNames[charObj.id]);
+      const speakerEl = document.getElementById('dlg-speaker');
+      const subEl = document.getElementById('dlg-sub');
+
+      if (noIntro || isLogModal) {
+        speakerEl.textContent = activeDlg.customTitle || '---';
+        subEl.textContent = activeDlg.customSub || '';
+      } else if (isPokerTalk || revealed) {
+        speakerEl.textContent = charObj.name;
+        subEl.textContent = isPokerTalk ? 'AT THE TABLE' : `TALKED: ${saveData.talkCounts[charObj.id] || 1} LINES`;
+      } else {
+        speakerEl.textContent = '???';
+        subEl.textContent = `TALKED: ${saveData.talkCounts[charObj.id] || 1} / 6 LINES`;
+      }
+
+      document.getElementById('dlg-counter').textContent = isLogModal
+        ? `LOG ${lineIdx + 1} / ${pool.length}`
+        : `LINE ${lineIdx + 1} / ${pool.length}`;
+    }
+
+    function nextDialogueLine() {
+      if (!activeDlg) return;
+      activeDlg.lineIdx += 1;
+      renderDialogueStep();
+    }
+
+    function closeDialogueModal() {
+      dlgModal.classList.add('hidden');
+      activeDlg = null;
+    }
+
+    /**
+     * 7. 德州撲克核心引擎（1 位玩家 + 3 位 NPC、盲注 25/50、邊池、手牌結束自動續局）
+     */
+    const SUITS = ['♠', '♥', '♦', '♣'];
+    const RANKS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+
+    function rankLabel(r) {
+      if (r === 14) return 'A';
+      if (r === 13) return 'K';
+      if (r === 12) return 'Q';
+      if (r === 11) return 'J';
+      return String(r);
+    }
+
+    function createDeck() {
+      const deck = [];
+      for (const s of SUITS) {
+        for (const r of RANKS) {
+          deck.push({ rank: r, suit: s, isRed: s === '♥' || s === '♦' });
+        }
+      }
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      return deck;
+    }
+
+    function evaluateFive(cards) {
+      const ranksDesc = cards.map(c => c.rank).sort((a, b) => b - a);
+      const counts = new Map();
+      for (const c of cards) counts.set(c.rank, (counts.get(c.rank) || 0) + 1);
+
+      const groups = Array.from(counts.entries()).sort((a, b) => {
+        if (b[1] !== a[1]) return b[1] - a[1];
+        return b[0] - a[0];
+      });
+
+      const isFlush = cards.every(c => c.suit === cards[0].suit);
+      let isStraight = false;
+      let straightHigh = 0;
+
+      const uniqueDesc = Array.from(new Set(ranksDesc));
+      if (uniqueDesc.length === 5) {
+        if (uniqueDesc[0] - uniqueDesc[4] === 4) {
+          isStraight = true;
+          straightHigh = uniqueDesc[0];
+        } else if (uniqueDesc[0] === 14 && uniqueDesc[1] === 5 && uniqueDesc[2] === 4 && uniqueDesc[3] === 3 && uniqueDesc[4] === 2) {
+          isStraight = true;
+          straightHigh = 5;
+        }
+      }
+
+      if (isFlush && isStraight && straightHigh === 14) {
+        return { category: 9, name: 'ROYAL FLUSH', tiebreakers: [14] };
+      }
+      if (isFlush && isStraight) {
+        return { category: 8, name: 'STRAIGHT FLUSH', tiebreakers: [straightHigh] };
+      }
+      if (groups[0][1] === 4) {
+        const fourRank = groups[0][0];
+        const kicker = groups[1][0];
+        return { category: 7, name: 'FOUR OF A KIND', tiebreakers: [fourRank, kicker] };
+      }
+      if (groups[0][1] === 3 && groups[1][1] === 2) {
+        return { category: 6, name: 'FULL HOUSE', tiebreakers: [groups[0][0], groups[1][0]] };
+      }
+      if (isFlush) {
+        return { category: 5, name: 'FLUSH', tiebreakers: ranksDesc };
+      }
+      if (isStraight) {
+        return { category: 4, name: 'STRAIGHT', tiebreakers: [straightHigh] };
+      }
+      if (groups[0][1] === 3) {
+        const trips = groups[0][0];
+        const kickers = groups.slice(1).map(g => g[0]).sort((a, b) => b - a);
+        return { category: 3, name: 'THREE OF A KIND', tiebreakers: [trips, ...kickers] };
+      }
+      if (groups[0][1] === 2 && groups[1][1] === 2) {
+        const highPair = Math.max(groups[0][0], groups[1][0]);
+        const lowPair = Math.min(groups[0][0], groups[1][0]);
+        const kicker = groups[2][0];
+        return { category: 2, name: 'TWO PAIR', tiebreakers: [highPair, lowPair, kicker] };
+      }
+      if (groups[0][1] === 2) {
+        const pairRank = groups[0][0];
+        const kickers = groups.slice(1).map(g => g[0]).sort((a, b) => b - a);
+        return { category: 1, name: 'ONE PAIR', tiebreakers: [pairRank, ...kickers] };
+      }
+      return { category: 0, name: 'HIGH CARD', tiebreakers: ranksDesc };
+    }
+
+    function compareHandScore(a, b) {
+      if (a.category !== b.category) return a.category - b.category;
+      const len = Math.max(a.tiebreakers.length, b.tiebreakers.length);
+      for (let i = 0; i < len; i++) {
+        const av = a.tiebreakers[i] || 0;
+        const bv = b.tiebreakers[i] || 0;
+        if (av !== bv) return av - bv;
+      }
+      return 0;
+    }
+
+    function evaluateBestHand(holeCards, communityCards) {
+      const all = [...holeCards, ...communityCards];
+      if (all.length < 5) return null;
+      let best = null;
+      const n = all.length;
+      for (let i = 0; i < n - 4; i++) {
+        for (let j = i + 1; j < n - 3; j++) {
+          for (let k = j + 1; k < n - 2; k++) {
+            for (let l = k + 1; l < n - 1; l++) {
+              for (let m = l + 1; m < n; m++) {
+                const score = evaluateFive([all[i], all[j], all[k], all[l], all[m]]);
+                if (!best || compareHandScore(score, best) > 0) {
+                  best = score;
+                }
+              }
+            }
+          }
+        }
+      }
+      return best;
+    }
+
+    function estimatePreflopStrength(cards) {
+      if (!cards || cards.length < 2) return 0.35;
+      const [a, b] = cards;
+      const hi = Math.max(a.rank, b.rank);
+      const lo = Math.min(a.rank, b.rank);
+      const suited = a.suit === b.suit;
+      const gap = hi - lo;
+      let s = (hi + lo) / 28;
+      if (hi === lo) s += 0.28 + (hi / 28);
+      if (suited) s += 0.08;
+      if (gap === 1) s += 0.06;
+      else if (gap === 2) s += 0.03;
+      return Math.max(0.1, Math.min(0.98, s));
+    }
+
+    const pokerState = {
+      opponents: [],
+      seats: [],
+      deck: [],
+      community: [],
+      pot: 0,
+      handNum: 0,
+      dealerIdx: 0,
+      stage: 'IDLE',
+      currentBet: 0,
+      minRaiseIncrement: 50,
+      turnIdx: -1,
+      npcTimer: null,
+      nextHandTimer: null,
+      logs: [],
+      banner: ''
+    };
+
+    function pushPokerLog(msg) {
+      pokerState.logs.unshift(msg);
+      if (pokerState.logs.length > 40) pokerState.logs.length = 40;
+      pushClubLog(`[POKER] ${msg}`);
+    }
+
+    function pickThreeOpponents() {
+      const shuffled = [...PEITOU_MEMBERS].sort(() => Math.random() - 0.5);
+      const picks = shuffled.slice(0, 3);
+
+      if (Math.random() < 0.06 && (saveData.chips >= 4000 || saveData.unlockedOffice)) {
+        const hidden = HIDDEN_CHARACTERS[Math.floor(Math.random() * HIDDEN_CHARACTERS.length)];
+        picks[2] = hidden;
+        saveData.metHidden[hidden.id] = true;
+        saveData.unlockedOffice = true;
+        persistSave();
+      }
+      return picks;
+    }
+
+    function replaceBustNpc(seatIndex) {
+      const seat = pokerState.seats[seatIndex];
+      if (!seat || seat.isHuman) return;
+      const usedIds = new Set(pokerState.seats.filter(s => !s.isHuman).map(s => s.id));
+      const candidates = PEITOU_MEMBERS.filter(m => !usedIds.has(m.id));
+      if (candidates.length === 0) {
+        seat.stack = 2000;
+        return;
+      }
+      const nextNpc = candidates[Math.floor(Math.random() * candidates.length)];
+      Object.assign(seat, {
+        id: nextNpc.id,
+        name: nextNpc.name,
+        title: nextNpc.title,
+        archetype: nextNpc.archetype,
+        quote: nextNpc.quote,
+        isHidden: Boolean(nextNpc.isHidden),
+        ai: nextNpc.ai,
+        avatarObj: nextNpc,
+        stack: 2000,
+        hand: [],
+        folded: false,
+        allIn: false,
+        streetBet: 0,
+        totalContribution: 0,
+        actedThisStreet: false
+      });
+      pushPokerLog(`${nextNpc.name} 坐上了牌桌。`);
+    }
+
+    function initPokerTable() {
+      clearTimeout(pokerState.npcTimer);
+      clearTimeout(pokerState.nextHandTimer);
+      pokerState.opponents = pickThreeOpponents();
+      pokerState.dealerIdx = Math.floor(Math.random() * 4);
+      pokerState.handNum = 0;
+
+      const playerSeat = {
+        id: 'player',
+        name: saveData.playerName,
+        isHuman: true,
+        isHidden: false,
+        avatarObj: { name: saveData.playerName, isDefaultPlayer: true },
+        stack: saveData.chips,
+        hand: [],
+        folded: false,
+        allIn: false,
+        streetBet: 0,
+        totalContribution: 0,
+        actedThisStreet: false
+      };
+
+      const npcSeats = pokerState.opponents.map(npc => ({
+        id: npc.id,
+        name: npc.name,
+        title: npc.title,
+        archetype: npc.archetype,
+        quote: npc.quote,
+        isHidden: Boolean(npc.isHidden),
+        ai: npc.ai,
+        avatarObj: npc,
+        stack: 2000,
+        hand: [],
+        folded: false,
+        allIn: false,
+        streetBet: 0,
+        totalContribution: 0,
+        actedThisStreet: false
+      }));
+
+      pokerState.seats = [playerSeat, ...npcSeats];
+      pokerState.logs = [];
+      startNextHand();
+    }
+
+    function nextSeatFrom(startIdx, predicate) {
+      const n = pokerState.seats.length;
+      for (let step = 1; step <= n; step++) {
+        const idx = (startIdx + step) % n;
+        if (predicate(pokerState.seats[idx], idx)) return idx;
+      }
+      return -1;
+    }
+
+    function postBlind(seatIdx, amount) {
+      const seat = pokerState.seats[seatIdx];
+      const pay = Math.min(seat.stack, amount);
+      seat.stack -= pay;
+      seat.streetBet += pay;
+      seat.totalContribution += pay;
+      if (seat.stack === 0) seat.allIn = true;
+      pokerState.pot += pay;
+      if (seat.streetBet > pokerState.currentBet) {
+        pokerState.currentBet = seat.streetBet;
+      }
+      if (seat.isHuman) {
+        saveData.chips = seat.stack;
+        persistSave();
+      }
+      return pay;
+    }
+
+    function startNextHand() {
+      clearTimeout(pokerState.npcTimer);
+      clearTimeout(pokerState.nextHandTimer);
+
+      const humanSeat = pokerState.seats[0];
+      if (!humanSeat || humanSeat.stack <= 0) {
+        saveData.chips = 0;
+        persistSave();
+        pokerState.stage = 'BUSTED';
+        pokerState.banner = '你的籌碼已歸零，牌局停止。可點擊 REBUY 5,000 重新加入。';
+        syncHud();
+        renderPokerTable();
+        return;
+      }
+
+      for (let i = 1; i < pokerState.seats.length; i++) {
+        if (pokerState.seats[i].stack <= 0) {
+          replaceBustNpc(i);
+        }
+      }
+
+      pokerState.handNum += 1;
+      if (pokerState.handNum > 1) {
+        pokerState.dealerIdx = (pokerState.dealerIdx + 1) % pokerState.seats.length;
+      }
+
+      pokerState.deck = createDeck();
+      pokerState.community = [];
+      pokerState.pot = 0;
+      pokerState.currentBet = 0;
+      pokerState.minRaiseIncrement = 50;
+      pokerState.banner = '';
+
+      for (const s of pokerState.seats) {
+        s.hand = [pokerState.deck.pop(), pokerState.deck.pop()];
+        s.folded = false;
+        s.allIn = false;
+        s.streetBet = 0;
+        s.totalContribution = 0;
+        s.actedThisStreet = false;
+      }
+
+      const sbIdx = nextSeatFrom(pokerState.dealerIdx, s => s.stack > 0);
+      const bbIdx = nextSeatFrom(sbIdx, s => s.stack > 0);
+      const sbPaid = postBlind(sbIdx, 25);
+      const bbPaid = postBlind(bbIdx, 50);
+      pokerState.minRaiseIncrement = Math.max(50, bbPaid - sbPaid);
+      pokerState.stage = 'PRE-FLOP';
+
+      pushPokerLog(`--- HAND #${pokerState.handNum} | D: ${pokerState.seats[pokerState.dealerIdx].name} | SB(${sbPaid}) / BB(${bbPaid}) ---`);
+
+      const firstActor = nextSeatFrom(bbIdx, s => !s.folded && !s.allIn);
+      pokerState.turnIdx = firstActor;
+      syncHud();
+      renderPokerTable();
+      scheduleTurnIfNpc();
+    }
+
+    function computeSidePots() {
+      const contributors = pokerState.seats.filter(s => s.totalContribution > 0);
+      if (contributors.length === 0) return [];
+      const levels = Array.from(new Set(contributors.map(s => s.totalContribution))).sort((a, b) => a - b);
+      const pots = [];
+      let prev = 0;
+      for (const lvl of levels) {
+        const delta = lvl - prev;
+        if (delta <= 0) continue;
+        let potAmt = 0;
+        const eligible = [];
+        for (const s of contributors) {
+          const share = Math.min(delta, Math.max(0, s.totalContribution - prev));
+          potAmt += share;
+          if (!s.folded && s.totalContribution >= lvl) {
+            eligible.push(s);
+          }
+        }
+        if (potAmt > 0) {
+          pots.push({ amount: potAmt, eligible });
+        }
+        prev = lvl;
+      }
+      return pots;
+    }
+
+    function settleShowdown(onlyOneLeftSeat = null) {
+      pokerState.stage = 'SHOWDOWN';
+      const winnersSummary = [];
+
+      if (onlyOneLeftSeat) {
+        const total = pokerState.pot;
+        onlyOneLeftSeat.stack += total;
+        if (onlyOneLeftSeat.isHuman) {
+          saveData.chips = onlyOneLeftSeat.stack;
+          persistSave();
+        }
+        winnersSummary.push(`${onlyOneLeftSeat.name} 贏得底池 ${total}`);
+        pushPokerLog(`${onlyOneLeftSeat.name} 贏得 ${total} CHIPS。`);
+      } else {
+        const pots = computeSidePots();
+        pots.forEach((potObj, idx) => {
+          const pool = potObj.eligible.length > 0 ? potObj.eligible : pokerState.seats.filter(s => !s.folded);
+          let bestScore = null;
+          let winners = [];
+          for (const s of pool) {
+            const sc = evaluateBestHand(s.hand, pokerState.community);
+            if (!bestScore || compareHandScore(sc, bestScore) > 0) {
+              bestScore = sc;
+              winners = [s];
+            } else if (compareHandScore(sc, bestScore) === 0) {
+              winners.push(s);
+            }
+          }
+          const share = Math.floor(potObj.amount / winners.length);
+          let rem = potObj.amount - share * winners.length;
+          for (const w of winners) {
+            const extra = rem > 0 ? 1 : 0;
+            if (rem > 0) rem -= 1;
+            const gained = share + extra;
+            w.stack += gained;
+            if (w.isHuman) {
+              saveData.chips = w.stack;
+              persistSave();
+            }
+          }
+          const label = idx === 0 ? 'MAIN POT' : `SIDE POT ${idx}`;
+          const handDesc = bestScore ? bestScore.name : '';
+          winnersSummary.push(`${label}: ${winners.map(w => w.name).join(' & ')} (+${potObj.amount}, ${handDesc})`);
+          pushPokerLog(`${label}（${potObj.amount}）由 ${winners.map(w => w.name).join(', ')} 獲得（${handDesc}）。`);
+        });
+      }
+
+      pokerState.pot = 0;
+      pokerState.turnIdx = -1;
+      pokerState.banner = winnersSummary.join(' | ');
+      syncHud();
+      renderPokerTable();
+
+      const humanSeat = pokerState.seats[0];
+      if (humanSeat && humanSeat.stack <= 0) {
+        pokerState.stage = 'BUSTED';
+        pokerState.banner = '你的籌碼已歸零，牌局停止。可點擊 REBUY 5,000 重新加入。';
+        renderPokerTable();
+        return;
+      }
+
+      pokerState.nextHandTimer = setTimeout(() => {
+        if (currentRoom === 'poker') startNextHand();
+      }, 2400);
+    }
+
+    function advanceStreetOrShowdown() {
+      const alive = pokerState.seats.filter(s => !s.folded);
+      if (alive.length === 1) {
+        settleShowdown(alive[0]);
+        return;
+      }
+
+      for (const s of pokerState.seats) {
+        s.streetBet = 0;
+        s.actedThisStreet = false;
+      }
+      pokerState.currentBet = 0;
+      pokerState.minRaiseIncrement = 50;
+
+      if (pokerState.stage === 'PRE-FLOP') {
+        pokerState.stage = 'FLOP';
+        pokerState.community.push(pokerState.deck.pop(), pokerState.deck.pop(), pokerState.deck.pop());
+      } else if (pokerState.stage === 'FLOP') {
+        pokerState.stage = 'TURN';
+        pokerState.community.push(pokerState.deck.pop());
+      } else if (pokerState.stage === 'TURN') {
+        pokerState.stage = 'RIVER';
+        pokerState.community.push(pokerState.deck.pop());
+      } else {
+        settleShowdown(null);
+        return;
+      }
+
+      const canActCount = pokerState.seats.filter(s => !s.folded && !s.allIn).length;
+      if (canActCount <= 1) {
+        renderPokerTable();
+        pokerState.nextHandTimer = setTimeout(() => {
+          if (currentRoom === 'poker') advanceStreetOrShowdown();
+        }, 900);
+        return;
+      }
+
+      const firstActor = nextSeatFrom(pokerState.dealerIdx, s => !s.folded && !s.allIn);
+      pokerState.turnIdx = firstActor;
+      renderPokerTable();
+      scheduleTurnIfNpc();
+    }
+
+    function isBettingRoundComplete() {
+      const actors = pokerState.seats.filter(s => !s.folded && !s.allIn);
+      if (actors.length <= 1) return true;
+      return actors.every(s => s.actedThisStreet && s.streetBet === pokerState.currentBet);
+    }
+
+    function applyPlayerAction(seatIdx, action, desiredRaiseTo = null) {
+      const seat = pokerState.seats[seatIdx];
+      if (!seat || seat.folded || seat.allIn) return;
+
+      const toCall = Math.max(0, pokerState.currentBet - seat.streetBet);
+
+      if (action === 'fold') {
+        seat.folded = true;
+        seat.actedThisStreet = true;
+        pushPokerLog(`${seat.name} FOLD`);
+      } else if (action === 'check') {
+        seat.actedThisStreet = true;
+        pushPokerLog(`${seat.name} CHECK`);
+      } else if (action === 'call') {
+        const pay = Math.min(seat.stack, toCall);
+        seat.stack -= pay;
+        seat.streetBet += pay;
+        seat.totalContribution += pay;
+        if (seat.stack === 0) seat.allIn = true;
+        seat.actedThisStreet = true;
+        pokerState.pot += pay;
+        if (seat.isHuman) {
+          saveData.chips = seat.stack;
+          persistSave();
+        }
+        pushPokerLog(`${seat.name} CALL ${pay}${seat.allIn ? ' (ALL-IN)' : ''}`);
+      } else if (action === 'raise' || action === 'allin') {
+        let targetTotal = desiredRaiseTo;
+        if (action === 'allin') {
+          targetTotal = seat.streetBet + seat.stack;
+        } else {
+          const minTarget = pokerState.currentBet > 0
+            ? pokerState.currentBet + pokerState.minRaiseIncrement
+            : 50;
+          targetTotal = Math.max(minTarget, Number(desiredRaiseTo) || minTarget);
+        }
+
+        const maxPossible = seat.streetBet + seat.stack;
+        if (targetTotal >= maxPossible) {
+          targetTotal = maxPossible;
+        }
+
+        const added = Math.max(0, targetTotal - seat.streetBet);
+        seat.stack -= added;
+        seat.streetBet += added;
+        seat.totalContribution += added;
+        if (seat.stack === 0) seat.allIn = true;
+        pokerState.pot += added;
+
+        if (seat.streetBet > pokerState.currentBet) {
+          const inc = seat.streetBet - pokerState.currentBet;
+          if (inc >= pokerState.minRaiseIncrement) {
+            pokerState.minRaiseIncrement = inc;
+          }
+          pokerState.currentBet = seat.streetBet;
+          for (const other of pokerState.seats) {
+            if (other !== seat && !other.folded && !other.allIn) {
+              other.actedThisStreet = false;
+            }
+          }
+        }
+        seat.actedThisStreet = true;
+        if (seat.isHuman) {
+          saveData.chips = seat.stack;
+          persistSave();
+        }
+        pushPokerLog(`${seat.name} ${action === 'allin' || seat.allIn ? 'ALL-IN' : 'RAISE TO'} ${seat.streetBet}`);
+      }
+
+      syncHud();
+
+      const alive = pokerState.seats.filter(s => !s.folded);
+      if (alive.length === 1) {
+        settleShowdown(alive[0]);
+        return;
+      }
+
+      if (isBettingRoundComplete()) {
+        advanceStreetOrShowdown();
+        return;
+      }
+
+      const nextIdx = nextSeatFrom(seatIdx, s => !s.folded && !s.allIn && (!s.actedThisStreet || s.streetBet < pokerState.currentBet));
+      pokerState.turnIdx = nextIdx;
+      renderPokerTable();
+      scheduleTurnIfNpc();
+    }
+
+    function decideNpcAction(seat) {
+      const toCall = Math.max(0, pokerState.currentBet - seat.streetBet);
+      const ai = seat.ai || { risk: 0.5, aggression: 0.5, bluff: 0.25, stability: 0.6 };
+
+      let strength = estimatePreflopStrength(seat.hand);
+      if (pokerState.community.length >= 3) {
+        const evalHand = evaluateBestHand(seat.hand, pokerState.community);
+        if (evalHand) {
+          strength = Math.min(0.99, 0.22 + evalHand.category * 0.14 + ((evalHand.tiebreakers[0] || 2) / 20));
+        }
+      }
+
+      const noise = (Math.random() - 0.5) * (1.1 - ai.stability) * 0.35;
+      const effective = Math.max(0.05, Math.min(0.99, strength + noise));
+      const potOdds = toCall > 0 ? toCall / Math.max(1, pokerState.pot + toCall) : 0;
+
+      if (toCall === 0) {
+        if (effective > 0.68 && Math.random() < ai.aggression && seat.stack > 50) {
+          const raiseTo = Math.min(seat.stack, Math.max(50, Math.round((pokerState.pot * 0.5 + 50) / 25) * 25));
+          return { type: 'raise', amount: raiseTo };
+        }
+        return { type: 'check' };
+      }
+
+      if (effective + ai.bluff * 0.25 < potOdds + (1 - ai.risk) * 0.18 && toCall > 50) {
+        return { type: 'fold' };
+      }
+
+      if (effective > 0.78 && Math.random() < ai.aggression * 0.7 && seat.stack > toCall + 50) {
+        const raiseTo = seat.streetBet + Math.min(seat.stack, toCall + 100);
+        return { type: 'raise', amount: raiseTo };
+      }
+
+      if (toCall >= seat.stack && effective > 0.72 && Math.random() < ai.risk) {
+        return { type: 'allin' };
+      }
+
+      return { type: 'call' };
+    }
+
+    function scheduleTurnIfNpc() {
+      clearTimeout(pokerState.npcTimer);
+      if (currentRoom !== 'poker') return;
+      const seat = pokerState.seats[pokerState.turnIdx];
+      if (!seat || seat.isHuman || seat.folded || seat.allIn) return;
+
+      pokerState.npcTimer = setTimeout(() => {
+        if (currentRoom !== 'poker') return;
+        const decision = decideNpcAction(seat);
+        applyPlayerAction(pokerState.turnIdx, decision.type, decision.amount);
+      }, 650);
+    }
+
+    function renderCardHtml(card, hidden = false) {
+      if (hidden || !card) {
+        return `<div class="w-10 h-14 rounded border border-[#1b5e2e] bg-[#09150c] flex items-center justify-center text-[11px] text-[#33ff66] font-bold select-none">##</div>`;
+      }
+      const colorClass = card.isRed ? 'text-[#ff7b7b] border-[#ff7b7b]/60' : 'text-[#33ff66] border-[#33ff66]/70';
+      return `
+        <div class="w-10 h-14 rounded border ${colorClass} bg-[#060c08] p-1 flex flex-col justify-between select-none">
+          <div class="text-[11px] font-bold leading-none">${rankLabel(card.rank)}</div>
+          <div class="text-xs font-bold text-center leading-none">${card.suit}</div>
+          <div class="text-[9px] text-right leading-none opacity-80">${rankLabel(card.rank)}</div>
+        </div>
+      `;
+    }
+
+    function renderPokerTable() {
+      document.getElementById('poker-pot').textContent = pokerState.pot.toLocaleString();
+      document.getElementById('poker-stage').textContent = pokerState.stage;
+      document.getElementById('poker-hand-num').textContent = String(pokerState.handNum);
+
+      const sidePots = computeSidePots();
+      document.getElementById('poker-side-pots').textContent = sidePots.length > 1
+        ? sidePots.slice(1).map((sp, i) => `SP${i + 1}:${sp.amount}`).join(' ')
+        : 'NONE';
+
+      const npcSeatsEl = document.getElementById('poker-npc-seats');
+      npcSeatsEl.innerHTML = pokerState.seats.slice(1).map((s, idx) => {
+        const seatIdx = idx + 1;
+        const isTurn = pokerState.turnIdx === seatIdx && !s.folded && !s.allIn;
+        const isDealer = pokerState.dealerIdx === seatIdx;
+        const frameClass = s.isHidden ? 'border-[#ff8800]' : (isTurn ? 'border-[#ffb000]' : 'border-[#1b5e2e]');
+        const showCards = pokerState.stage === 'SHOWDOWN' && !s.folded;
+
+        return `
+          <div class="rounded border ${frameClass} bg-[#070d08] px-2.5 py-2 flex flex-col justify-between gap-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <button
+                  type="button"
+                  data-poker-talk="${s.id}"
+                  class="w-10 h-10 rounded border-2 ${s.isHidden ? 'border-[#ff8800]' : 'border-[#33ff66]'} bg-[#050805] shrink-0 overflow-hidden cursor-pointer hover:scale-105 transition"
+                  title="點擊交談"
+                >
+                  <img
+                    src="${buildAvatarUrl(s.avatarObj)}"
+                    onerror="this.onerror=null;this.src='${makeSvgFallback(s.name, s.isHidden ? '#ff8800' : '#33ff66')}'"
+                    alt="${s.name}"
+                    class="w-full h-full object-cover pixel-img pointer-events-none"
+                  />
+                </button>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1 flex-wrap">
+                    <span class="font-bold text-xs ${s.isHidden ? 'text-[#ff8800]' : 'glow'} truncate">${s.name}</span>
+                    ${isDealer ? `<span class="text-[10px] px-1 rounded bg-[#ffb000] text-[#050805] font-bold">D</span>` : ''}
+                  </div>
+                  <div class="text-[10px] text-[#66f0ff] truncate">${s.title || ''}</div>
+                </div>
+              </div>
+              <div class="text-right text-xs shrink-0">
+                <div class="text-[#ffb000] font-bold">${s.stack.toLocaleString()}</div>
+                <div class="text-[10px] text-[#c8f7d2]/65">BET ${s.streetBet}</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1">
+                ${s.hand.map(c => renderCardHtml(c, !showCards)).join('')}
+              </div>
+              <span class="text-[10px] font-bold ${s.folded ? 'text-[#c8f7d2]/40' : (s.allIn ? 'text-[#ff8800]' : (isTurn ? 'text-[#ffb000]' : 'text-[#33ff66]'))}">
+                ${s.folded ? 'FOLDED' : (s.allIn ? 'ALL-IN' : (isTurn ? 'THINKING...' : 'ACTIVE'))}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      npcSeatsEl.querySelectorAll('[data-poker-talk]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.dataset.pokerTalk;
+          const charObj = ALL_CHARACTERS.find(c => c.id === cid);
+          if (charObj) openDialogueModal(charObj, { pokerTalk: true });
+        });
+      });
+
+      document.getElementById('community-cards').innerHTML = pokerState.community.length > 0
+        ? pokerState.community.map(c => renderCardHtml(c, false)).join('')
+        : '<span class="text-xs text-[#1b5e2e]">WAITING FOR FLOP</span>';
+
+      document.getElementById('poker-banner').textContent = pokerState.banner;
+
+      const human = pokerState.seats[0];
+      const playerAvatar = document.getElementById('poker-player-avatar');
+      playerAvatar.src = makeDefaultPlayerAvatar();
+
+      document.getElementById('player-cards').innerHTML = human && human.hand.length > 0
+        ? human.hand.map(c => renderCardHtml(c, false)).join('')
+        : '';
+
+      document.getElementById('player-stack-label').textContent = (human ? human.stack : saveData.chips).toLocaleString();
+      document.getElementById('player-bet-label').textContent = String(human ? human.streetBet : 0);
+
+      const rankEl = document.getElementById('player-hand-rank');
+      if (human && human.hand.length === 2 && pokerState.community.length >= 3) {
+        const best = evaluateBestHand(human.hand, pokerState.community);
+        rankEl.textContent = best ? `BEST: ${best.name}` : '';
+      } else {
+        rankEl.textContent = '';
+      }
+
+      const isHumanTurn = pokerState.turnIdx === 0 && human && !human.folded && !human.allIn && pokerState.stage !== 'SHOWDOWN' && pokerState.stage !== 'BUSTED';
+      const toCall = human ? Math.max(0, pokerState.currentBet - human.streetBet) : 0;
+
+      document.getElementById('btn-act-fold').disabled = !isHumanTurn;
+      document.getElementById('btn-act-check').disabled = !isHumanTurn || toCall > 0;
+      document.getElementById('btn-act-call').disabled = !isHumanTurn || toCall === 0;
+      document.getElementById('btn-act-call').textContent = toCall > 0 ? `CALL ${Math.min(human.stack, toCall)}` : 'CALL';
+      document.getElementById('btn-act-raise').disabled = !isHumanTurn || (human && human.stack <= toCall);
+      document.getElementById('btn-act-allin').disabled = !isHumanTurn || (human && human.stack <= 0);
+
+      const rebuyBtn = document.getElementById('btn-rebuy');
+      if (pokerState.stage === 'BUSTED' || (human && human.stack <= 0)) {
+        rebuyBtn.classList.remove('hidden');
+      } else {
+        rebuyBtn.classList.add('hidden');
+      }
+
+      const minRaiseTarget = Math.max(50, pokerState.currentBet + pokerState.minRaiseIncrement);
+      const raiseInput = document.getElementById('raise-amount-input');
+      const maxRaiseTarget = human ? (human.streetBet + human.stack) : minRaiseTarget;
+      raiseInput.min = String(minRaiseTarget);
+      raiseInput.max = String(Math.max(minRaiseTarget, maxRaiseTarget));
+      if (Number(raiseInput.value) < minRaiseTarget) {
+        raiseInput.value = String(minRaiseTarget);
+      } else if (Number(raiseInput.value) > maxRaiseTarget) {
+        raiseInput.value = String(maxRaiseTarget);
+      }
+
+      document.querySelectorAll('[data-raise-preset]').forEach(presetBtn => {
+        presetBtn.disabled = !isHumanTurn || !human || human.stack <= toCall;
+      });
+
+      document.getElementById('poker-log').innerHTML = pokerState.logs.map(l => `<div>${l}</div>`).join('');
+    }
+
+    /**
+     * 8. 事件綁定與初始化
+     */
+    function initGbaBackdrops() {
+      const pokerBg = document.getElementById('poker-gba-bg');
+      if (pokerBg) pokerBg.src = generatePokerBackdropPng();
+      const communityBg = document.getElementById('community-cards-gba-bg');
+      if (communityBg) communityBg.src = generateCommunityCardsBackdropPng();
+    }
+
+    function enterClubhouse() {
+      document.getElementById('entrance-view').classList.add('hidden');
+      document.getElementById('clubhouse-view').classList.remove('hidden');
+      document.getElementById('clubhouse-view').classList.add('flex');
+      syncHud();
+      shuffleRoomPlacements();
+      renderScene('counter');
+      startAmbientClubLogLoop();
+      pushClubLog(`[ENTER] ${saveData.playerName} 走進了 PPAC 俱樂部。`);
+    }
+
+    document.getElementById('btn-enter-club').addEventListener('click', enterClubhouse);
+
+    document.getElementById('btn-edit-player-name').addEventListener('click', () => {
+      const editor = document.getElementById('player-name-editor');
+      const input = document.getElementById('input-player-name');
+      input.value = saveData.playerName;
+      editor.classList.toggle('hidden');
+      if (!editor.classList.contains('hidden')) input.focus();
+    });
+
+    document.getElementById('btn-save-player-name').addEventListener('click', () => {
+      const val = document.getElementById('input-player-name').value.trim();
+      saveData.playerName = val || 'PLAYER 1';
+      if (pokerState.seats[0]) {
+        pokerState.seats[0].name = saveData.playerName;
+        pokerState.seats[0].avatarObj.name = saveData.playerName;
+      }
+      persistSave();
+      syncHud();
+      document.getElementById('player-name-editor').classList.add('hidden');
+      if (currentRoom === 'poker') renderPokerTable();
+    });
+
+    document.getElementById('btn-cancel-player-name').addEventListener('click', () => {
+      document.getElementById('player-name-editor').classList.add('hidden');
+    });
+
+    document.getElementById('btn-toggle-vibe').addEventListener('click', () => {
+      saveData.vibe = saveData.vibe === 'CAFE' ? 'BAR' : 'CAFE';
+      persistSave();
+      syncHud();
+    });
+
+    document.getElementById('btn-reset-save').addEventListener('click', () => {
+      clearTimeout(pokerState.npcTimer);
+      clearTimeout(pokerState.nextHandTimer);
+      saveData = defaultSave();
+      persistSave();
+      syncHud();
+      shuffleRoomPlacements();
+      renderScene('counter');
+    });
+
+    document.getElementById('btn-shuffle-playlist').addEventListener('click', shufflePlaylist);
+    document.getElementById('btn-prev-track').addEventListener('click', () => stepTrack(-1));
+    document.getElementById('btn-next-track').addEventListener('click', () => stepTrack(1));
+    document.getElementById('btn-toggle-play').addEventListener('click', () => toggleMusicPlayback());
+    document.getElementById('btn-save-external-url').addEventListener('click', () => {
+      const val = document.getElementById('input-external-playlist-url').value.trim();
+      if (!val) {
+        customExternalPlaylistUrl = '';
+      } else if (/^https?:\/\//i.test(val)) {
+        customExternalPlaylistUrl = val;
+      } else {
+        customExternalPlaylistUrl = `https://${val}`;
+      }
+      renderMusicPanel();
+    });
+
+    document.getElementById('btn-open-poker-log').addEventListener('click', openPokerLogInDialogue);
+
+    document.getElementById('btn-leave-poker').addEventListener('click', () => {
+      clearTimeout(pokerState.npcTimer);
+      clearTimeout(pokerState.nextHandTimer);
+      enterScene('counter');
+    });
+
+    document.getElementById('btn-act-fold').addEventListener('click', () => applyPlayerAction(0, 'fold'));
+    document.getElementById('btn-act-check').addEventListener('click', () => applyPlayerAction(0, 'check'));
+    document.getElementById('btn-act-call').addEventListener('click', () => applyPlayerAction(0, 'call'));
+    document.querySelectorAll('[data-raise-preset]').forEach(presetBtn => {
+      presetBtn.addEventListener('click', () => {
+        const human = pokerState.seats[0];
+        if (!human) return;
+        const minTarget = Math.max(50, pokerState.currentBet + pokerState.minRaiseIncrement);
+        const maxTarget = human.streetBet + human.stack;
+        const mode = presetBtn.dataset.raisePreset;
+        let nextTarget = minTarget;
+        if (mode === 'half') {
+          nextTarget = human.streetBet + Math.round((pokerState.pot * 0.5) / 25) * 25;
+        } else if (mode === 'pot') {
+          nextTarget = human.streetBet + Math.round(pokerState.pot / 25) * 25;
+        }
+        nextTarget = Math.max(minTarget, Math.min(maxTarget, nextTarget));
+        document.getElementById('raise-amount-input').value = String(nextTarget);
+      });
+    });
+    document.getElementById('btn-act-raise').addEventListener('click', () => {
+      const amt = Number(document.getElementById('raise-amount-input').value);
+      applyPlayerAction(0, 'raise', amt);
+    });
+    document.getElementById('btn-act-allin').addEventListener('click', () => applyPlayerAction(0, 'allin'));
+    document.getElementById('btn-rebuy').addEventListener('click', () => {
+      saveData.chips = 5000;
+      persistSave();
+      syncHud();
+      initPokerTable();
+    });
+
+    document.getElementById('btn-next-line').addEventListener('click', nextDialogueLine);
+    document.getElementById('btn-done-dlg').addEventListener('click', closeDialogueModal);
+    document.getElementById('btn-close-dlg').addEventListener('click', closeDialogueModal);
+
+    document.addEventListener('keydown', e => {
+      markUserActivity();
+      if (e.key === 'Escape') closeDialogueModal();
+    });
+
+    document.addEventListener('pointerdown', markUserActivity, { passive: true });
+
+    initGbaBackdrops();
+    syncHud();
+    shuffleRoomPlacements();
+  </script>
+</body>
+</html>
