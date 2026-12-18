@@ -509,8 +509,27 @@
 
     function buildAvatarUrl(charObj) {
       if (!charObj || charObj.isDefaultPlayer) return makeDefaultPlayerAvatar();
-      const base = `https://api.dicebear.com/9.x/pixel-art/svg?seed=${encodeURIComponent(charObj.seed)}`;
-      return charObj.avatarParams ? `${base}&${charObj.avatarParams}` : base;
+
+      // DiceBear 11.x renamed several Pixel Art option keys from the legacy 9.x format.
+      // Convert the existing roster parameters without changing their seeds or chosen variants.
+      const params = new URLSearchParams(charObj.avatarParams || '');
+      const aliases = {
+        hair: 'hairVariant',
+        clothing: 'clothesVariant',
+        clothingColor: 'clothesColor',
+        eyes: 'eyesVariant',
+        mouth: 'mouthVariant'
+      };
+      Object.entries(aliases).forEach(([legacyKey, currentKey]) => {
+        if (params.has(legacyKey)) {
+          params.set(currentKey, params.get(legacyKey));
+          params.delete(legacyKey);
+        }
+      });
+
+      const base = `https://api.dicebear.com/11.x/pixel-art/svg?seed=${encodeURIComponent(charObj.seed)}`;
+      const query = params.toString();
+      return query ? `${base}&${query}` : base;
     }
 
     /**
