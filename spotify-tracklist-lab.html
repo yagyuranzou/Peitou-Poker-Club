@@ -19,10 +19,10 @@
 const $=id=>document.getElementById(id);
 const STORE='ppac_spotify_pkce_lab_v1';
 const DEFAULT_PLAYLIST='27SkbEZ5qFvl2F8PQ18r4s';
-function base64url(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'')}
+function base64url(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function randomString(n=64){const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,x=>('0'+x.toString(16)).slice(-2)).join('')}
 async function challenge(verifier){return base64url(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)))}
-function playlistId(input){const m=input.trim().match(/(?:playlist\\/)?([A-Za-z0-9]{22})(?:[?&#]|$)/);return m?m[1]:input.trim()}
+function playlistId(input){const m=input.trim().match(/(?:playlist\/)?([A-Za-z0-9]{22})(?:[?&#]|$)/);return m?m[1]:input.trim()}
 function readStore(){try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch{return {}}}
 function writeStore(x){localStorage.setItem(STORE,JSON.stringify(x))}
 function status(s){$('status').textContent=s}
