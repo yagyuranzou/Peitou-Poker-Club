@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPAC Spotify Tracklist Lab</title>
+<style>
+:root{color-scheme:dark}body{margin:0;padding:24px;background:#050805;color:#33ff66;font:14px/1.55 'JetBrains Mono',monospace}main{max-width:900px;margin:auto}h1{font-size:20px}p{color:#c8f7d2}label{display:block;margin:12px 0 5px;color:#66f0ff}input{width:100%;box-sizing:border-box;background:#071009;color:#33ff66;border:1px solid #1b5e2e;padding:10px;font:inherit}button{margin:10px 8px 10px 0;padding:9px 13px;background:#081208;border:1px solid #33ff66;color:#33ff66;font:inherit;cursor:pointer}button:disabled{opacity:.4}#status{color:#ffb000;white-space:pre-wrap;margin:14px 0}.track{padding:8px;border-bottom:1px solid #1b5e2e;display:flex;gap:12px}.num{color:#66f0ff;min-width:38px}.name{flex:1;overflow-wrap:anywhere}.open{color:#ffb000}small{color:#8aa58d}
+</style></head>
+<body><main>
+<h1>PPAC // SPOTIFY TRACKLIST LAB</h1>
+<p>此隔離測試頁只讀 Spotify 曲目名稱與原始排序；不播放、不讀封面或藝人，也不更動 PPAC 正式版。</p>
+<label for="client">Spotify Developer App Client ID</label><input id="client" autocomplete="off" placeholder="貼上 Client ID（不是 Client Secret）">
+<label for="playlist">Spotify Playlist URL 或 ID</label><input id="playlist" value="https://open.spotify.com/playlist/27SkbEZ5qFvl2F8PQ18r4s">
+<button id="connect">連接 Spotify / 讀取曲目</button><button id="disconnect">清除本頁授權資料</button>
+<div id="status">等待設定 Client ID。</div><div id="tracks"></div>
+<p><small>授權使用 Spotify Authorization Code + PKCE。此頁不需要 Client Secret。Redirect URI 必須在 Spotify Developer Dashboard 精確登記為此頁目前網址。Access/refresh token 只儲存在此瀏覽器的 localStorage。</small></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const STORE='ppac_spotify_pkce_lab_v1';
+const DEFAULT_PLAYLIST='27SkbEZ5qFvl2F8PQ18r4s';
+function base64url(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'')}
+function randomString(n=64){const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,x=>('0'+x.toString(16)).slice(-2)).join('')}
+async function challenge(verifier){return base64url(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)))}
+function playlistId(input){const m=input.trim().match(/(?:playlist\\/)?([A-Za-z0-9]{22})(?:[?&#]|$)/);return m?m[1]:input.trim()}
+function readStore(){try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch{return {}}}
+function writeStore(x){localStorage.setItem(STORE,JSON.stringify(x))}
+function status(s){$('status').textContent=s}
+async function beginAuth(){const client=$('client').value.trim();if(!client){status('請先輸入 Client ID。');return}
+const verifier=randomString(64),state=randomString(16),redirect=location.href.split('?')[0].split('#')[0];
+writeStore({client,verifier,state,redirect,playlist:$('playlist').value.trim()||DEFAULT_PLAYLIST});
+const codeChallenge=await challenge(verifier);
+const params=new URLSearchParams({client_id:client,response_type:'code',redirect_uri:redirect,state,scope:'playlist-read-private',code_challenge_method:'S256',code_challenge:codeChallenge});
+location.href='https://accounts.spotify.com/authorize?'+params.toString()}
+async function exchangeCode(code){const saved=readStore();const params=new URLSearchParams({grant_type:'authorization_code',code,redirect_uri:saved.redirect,client_id:saved.client,code_verifier:saved.verifier});
+const res=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:params});
+const data=await res.json();if(!res.ok)throw Error(data.error_description||data.error||'Token exchange failed');saved.accessToken=data.access_token;saved.refreshToken=data.refresh_token;saved.expiresAt=Date.now()+data.expires_in*1000;delete saved.verifier;delete saved.state;writeStore(saved)}
+async function refreshToken(){const s=readStore();if(!s.refreshToken)throw Error('需要重新授權 Spotify。');const p=new URLSearchParams({grant_type:'refresh_token',refresh_token:s.refreshToken,client_id:s.client});const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p});const d=await r.json();if(!r.ok)throw Error(d.error_description||d.error);s.accessToken=d.access_token;s.expiresAt=Date.now()+d.expires_in*1000;if(d.refresh_token)s.refreshToken=d.refresh_token;writeStore(s)}
+async function api(url){let s=readStore();if(!s.accessToken||Date.now()>s.expiresAt-60000){await refreshToken();s=readStore()}let r=await fetch(url,{headers:{Authorization:'Bearer '+s.accessToken}});if(r.status===401){await refreshToken();s=readStore();r=await fetch(url,{headers:{Authorization:'Bearer '+s.accessToken}})}const d=await r.json();if(!r.ok)throw Error(d.error?.message||'Spotify API error '+r.status);return d}
+async function loadTracks(){const s=readStore(),id=playlistId(s.playlist||$('playlist').value||DEFAULT_PLAYLIST);if(!id){status('請貼上 Playlist URL 或 ID。');return}
+status('正在讀取 playlist items…');$('tracks').innerHTML='';let offset=0,total=Infinity,items=[];
+while(offset<total){const d=await api('https://api.spotify.com/v1/playlists/'+encodeURIComponent(id)+'/items?limit=100&offset='+offset);total=d.total??items.length+d.items.length;items=items.concat(d.items||[]);offset+=d.items?.length||0;if(!d.items?.length)break}
+const tracks=items.map(x=>x.item||x.track).filter(t=>t&&t.name);$('tracks').innerHTML=tracks.map((t,i)=>'<div class="track"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span class="name"></span><a class="open" target="_blank" rel="noopener" href="https://open.spotify.com/track/'+encodeURIComponent(t.id||'')+'">Spotify ↗</a></div>').join('');
+Array.from($('tracks').querySelectorAll('.name')).forEach((el,i)=>el.textContent=tracks[i].name);
+status('讀取完成：'+tracks.length+' 首曲目。已保留 Spotify 回傳順序。')}
+async function handleReturn(){const u=new URL(location.href),code=u.searchParams.get('code'),state=u.searchParams.get('state'),err=u.searchParams.get('error');if(err){status('Spotify 授權未完成：'+err);history.replaceState({},'',location.pathname);return}
+if(!code)return;const s=readStore();if(!s.state||state!==s.state){status('State 驗證失敗；請重新連接。');history.replaceState({},'',location.pathname);return}
+try{status('授權成功，交換 token…');await exchangeCode(code);history.replaceState({},'',location.pathname);$('client').value=readStore().client||'';$('playlist').value=readStore().playlist||DEFAULT_PLAYLIST;await loadTracks()}catch(e){status('錯誤：'+e.message)}}
+$('connect').addEventListener('click',beginAuth);
+$('disconnect').addEventListener('click',()=>{localStorage.removeItem(STORE);$('tracks').innerHTML='';status('本頁授權資料已清除。')});
+const saved=readStore();if(saved.client)$('client').value=saved.client;if(saved.playlist)$('playlist').value=saved.playlist;
+handleReturn();
+</script></body></html>
