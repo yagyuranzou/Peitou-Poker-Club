@@ -13,7 +13,7 @@
 <label for="playlist">Spotify Playlist URL 或 ID</label><input id="playlist" value="https://open.spotify.com/playlist/27SkbEZ5qFvl2F8PQ18r4s">
 <button id="connect">連接 Spotify / 讀取曲目</button><button id="disconnect">清除本頁授權資料</button>
 <div id="status">等待設定 Client ID。</div><div id="tracks"></div>
-<p><small>授權使用 Spotify Authorization Code + PKCE。此頁不需要 Client Secret。Redirect URI 必須在 Spotify Developer Dashboard 精確登記為此頁目前網址。Access/refresh token 只儲存在此瀏覽器的 localStorage。</small></p>
+<section style="border:1px solid #1b5e2e;padding:12px;margin:18px 0"><b style="color:#66f0ff">首次設定步驟</b><ol style="color:#c8f7d2;padding-left:22px"><li>開啟 Spotify Developer Dashboard，建立一個 App。</li><li>複製 App 的 <b>Client ID</b>，貼到上方欄位（不要貼 Client Secret）。</li><li>在 App Settings 的 Redirect URI，加入本測試頁的完整網址，包含檔名；必須與瀏覽器網址完全相同。</li><li>儲存 App 設定，再按「連接 Spotify / 讀取曲目」並完成授權。</li></ol><small>本頁採 Authorization Code + PKCE，不需要 Client Secret。Access/refresh token 只存在此瀏覽器的 localStorage。這是隔離測試頁，尚未整合回正式遊戲。</small></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
