@@ -897,7 +897,7 @@
     let currentRoom = 'counter';
     let roomAssignments = { counter: [], listening: [], lounge: [], smoking: [] };
     const ppacAudio = new Audio();
-    ppacAudio.preload = 'none';
+    ppacAudio.preload = 'metadata';
     ppacAudio.addEventListener('ended', () => stepTrack(1, true));
     ppacAudio.addEventListener('error', () => {
       isPlayingMusic = false;
@@ -931,6 +931,8 @@
     }
     function renderMusicPanel() {
       const pl = PLAYLISTS[currentPlaylistIdx], track = pl.tracks[currentTrackIdx];
+      // Warm the selected track's metadata when the panel is shown, rather than waiting for PLAY.
+      if (ppacAudio.src !== track.url) { ppacAudio.src = track.url; ppacAudio.load(); }
       document.getElementById('playlist-name').textContent = pl.name;
       document.getElementById('track-title').textContent = track.title + ' — ' + track.artist;
       document.getElementById('btn-toggle-play').textContent = isPlayingMusic ? 'PAUSE' : 'PLAY';
