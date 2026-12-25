@@ -854,8 +854,33 @@
         {title:'Lo-Fi Space Ambient Drone Music (1 Hour)',artist:'Forgotten Dawn',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Lo-Fi_Space_Ambient_Drone_Music_-_1_Hour.webm',license:'CC BY 4.0',source:'https://commons.wikimedia.org/wiki/File:Lo-Fi_Space_Ambient_Drone_Music_-_1_Hour.webm'}]}
     ];
 
-    let currentPlaylistIdx = Math.floor(Math.random() * PLAYLISTS.length);
+    // 播放清單必須與聆聽室 DJ 台上角色一致；初始值僅作尚未進房時的 fallback。
+    let currentPlaylistIdx = 0;
     let currentTrackIdx = 0;
+    const DJ_PLAYLIST_BY_CHARACTER = {
+      ranzou: 'Ranzou',
+      c: 'C',
+      occult: 'Occult',
+      kusg: 'K-USG',
+      tkse: 'TKSE',
+      ly13: 'LY#13',
+      eric: 'ERIC'
+    };
+    function syncListeningDj(charsInRoom) {
+      if (!Array.isArray(charsInRoom) || charsInRoom.length === 0) return;
+      // 目前場景 avatarSlots 的第一個角色即 DJ 台視覺位置上的主角色。
+      const stageCharacter = charsInRoom[0];
+      const djName = DJ_PLAYLIST_BY_CHARACTER[stageCharacter.id];
+      if (!djName) return;
+      const matchedIdx = PLAYLISTS.findIndex(pl => pl.dj === djName);
+      if (matchedIdx < 0) return;
+      if (matchedIdx !== currentPlaylistIdx) {
+        ppacAudio.pause();
+        isPlayingMusic = false;
+        currentPlaylistIdx = matchedIdx;
+        currentTrackIdx = 0;
+      }
+    }
     let isPlayingMusic = false;
     let customExternalPlaylistUrl = '';
     let currentRoom = 'counter';
@@ -881,9 +906,11 @@
       });
     }
     function shufflePlaylist() {
-      let idx = Math.floor(Math.random() * PLAYLISTS.length);
-      if (PLAYLISTS.length > 1 && idx === currentPlaylistIdx) idx = (idx + 1) % PLAYLISTS.length;
-      currentPlaylistIdx = idx; currentTrackIdx = Math.floor(Math.random() * PLAYLISTS[idx].tracks.length);
+      // 隨機清單按鈕只在當前台上 DJ 的曲目中抽選，不再切換到別的 DJ。
+      const tracks = PLAYLISTS[currentPlaylistIdx].tracks;
+      let idx = Math.floor(Math.random() * tracks.length);
+      if (tracks.length > 1 && idx === currentTrackIdx) idx = (idx + 1) % tracks.length;
+      currentTrackIdx = idx;
       ppacAudio.pause(); isPlayingMusic = false; renderMusicPanel();
     }
     function stepTrack(delta, autoplay = isPlayingMusic) {
@@ -1425,7 +1452,6 @@
       sceneContainer.classList.remove('hidden');
       if (roomId === 'listening') {
         musicPanel.classList.remove('hidden');
-        renderMusicPanel();
       } else {
         musicPanel.classList.add('hidden');
       }
@@ -1457,6 +1483,11 @@
         charsInRoom = HIDDEN_CHARACTERS.filter(h => Boolean(saveData.metHidden[h.id]));
       } else {
         charsInRoom = roomAssignments[roomId] || [];
+      }
+
+      if (roomId === 'listening') {
+        syncListeningDj(charsInRoom);
+        renderMusicPanel();
       }
 
       const djEquipmentHtml = (roomId === 'listening' && charsInRoom.length > 0) ? `
