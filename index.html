@@ -329,29 +329,9 @@
           </div>
         </div>
 
-        <!-- 外部播放清單（Spotify / 串流清單）連結列 -->
-        <div class="pt-2 border-t border-[#1b5e2e]/70 flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-[#66f0ff]">EXTERNAL LIST:</span>
-            <a
-              id="link-external-playlist"
-              href="https://open.spotify.com/search/midnight%20dub%20lofi"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-term btn-amber text-xs py-1 px-2.5 inline-block no-underline"
-            >
-              開啟外部清單 ↗
-            </a>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 flex-1 md:justify-end">
-            <input
-              id="input-external-playlist-url"
-              type="url"
-              placeholder="貼上 Spotify / 播放清單網址..."
-              class="w-full sm:w-64 bg-[#050805] border border-[#1b5e2e] focus:border-[#33ff66] text-[#c8f7d2] rounded px-2.5 py-1 text-xs focus:outline-none"
-            />
-            <button id="btn-save-external-url" type="button" class="btn-term text-xs py-1 px-2.5">套用連結</button>
-          </div>
+        <div class="pt-2 border-t border-[#1b5e2e]/70 text-xs text-[#c8f7d2]/70">
+          <span class="text-[#66f0ff]">TRACK CREDIT:</span>
+          <a id="link-external-playlist" href="#" target="_blank" rel="noopener noreferrer" class="text-[#ffb000] underline">SOURCE & LICENSE ↗</a>
         </div>
       </section>
 
@@ -851,110 +831,74 @@
      * 3. 播放清單與合成音效（Web Audio API）
      */
     const PLAYLISTS = [
-      {
-        name: 'MIDNIGHT DUB',
-        url: 'https://open.spotify.com/search/dub%20techno%20midnight',
-        tracks: ['01 // Sub-Zero Dub Plate', '02 // Echoes Behind Peitou', '03 // Slow Tape Delay']
-      },
-      {
-        name: 'STATIC TAPE',
-        url: 'https://open.spotify.com/search/ambient%20cassette%20tape',
-        tracks: ['01 // Cassette Hiss #04', '02 // 4AM Terminal Hum', '03 // Broken Reel Loop']
-      },
-      {
-        name: 'TOKYO ALLEY LO-FI',
-        url: 'https://open.spotify.com/search/tokyo%20night%20lofi',
-        tracks: ['01 // Rain on Tin Roof', '02 // Vinyl Crackle & Keys', '03 // Last Train Fender']
-      },
-      {
-        name: 'CONCRETE BASS',
-        url: 'https://open.spotify.com/search/deep%20bass%20underground',
-        tracks: ['01 // Basement Sine Wave', '02 // Cold Floor Pulse', '03 // Iron Shutter Groove']
-      }
+      { name:'RANZOU // UNDERGROUND RAP',dj:'Ranzou',style:'HIP-HOP / DRILL / UNDERGROUND RAP',tracks:[
+        {title:'Cloud Rap Beat (140 BPM)',artist:'Zanahary',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Cloud_rap_beat.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Cloud_rap_beat.ogg'},
+        {title:'Friendly Evil Gangsta Synth Hip Hop — Drum Stem',artist:'Mesostic',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Stem_3_from_%22Friendly_Evil_Gangsta_Synth_Hip_Hop%22_for_remixing.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Stem_3_from_%22Friendly_Evil_Gangsta_Synth_Hip_Hop%22_for_remixing.ogg'}]},
+      { name:'C // ELECTRONIC',dj:'C',style:'ELECTRONIC',tracks:[
+        {title:'Synth Pop with 4 on the Floor',artist:'Mesostic',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Synth_pop_with_4_on_the_floor.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Synth_pop_with_4_on_the_floor.ogg'},
+        {title:'Bitpop',artist:'Laurel Wreath of Victors',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Bitpop.wav',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Bitpop.wav'}]},
+      { name:'OCCULT // DARK ELECTRONIC',dj:'Occult',style:'DARK ELECTRONIC / INDUSTRIAL',tracks:[
+        {title:'Everyone',artist:'Loyalty Freak Music',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Loyalty_Freak_Music_-_06_-_Everyone.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Loyalty_Freak_Music_-_06_-_Everyone.ogg'},
+        {title:'Hard Bounce',artist:'Jason Shaw / Audionautix',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Audionautix-com-ccby-hardbounce.mp3',license:'CC BY 3.0 (attribution)',source:'https://commons.wikimedia.org/wiki/File:Audionautix-com-ccby-hardbounce.mp3'}]},
+      { name:'K-USG // SYNTH & CLUB',dj:'K-USG',style:'SYNTH / CLUB ELECTRONIC',tracks:[
+        {title:'Arpeggio Dreamer',artist:'dolphinana',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Arpeggio_Dreamer.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Arpeggio_Dreamer.ogg'},
+        {title:'126 Cha Cha Loop',artist:'Bauchamp',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Bauchamp_-_126_cha_cha_loop.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Bauchamp_-_126_cha_cha_loop.ogg'}]},
+      { name:'TKSE // ROCK',dj:'TKSE',style:'ROCK / POST-ROCK',tracks:[
+        {title:'Pop Rock',artist:'Wiki Learning Tec de Monterrey',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Pop_rock.ogg',license:'See Commons file license',source:'https://commons.wikimedia.org/wiki/File:Pop_rock.ogg'},
+        {title:'Broken Radio (Post-Rock)',artist:'Done with fish',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Done_with_fish_-_Broken_Radio_%28post-rock%29.opus',license:'CC BY 3.0',source:'https://commons.wikimedia.org/wiki/File:Done_with_fish_-_Broken_Radio_%28post-rock%29.opus'}]},
+      { name:'LY#13 // POP',dj:'LY#13',style:'POP / SYNTH POP',tracks:[
+        {title:'Synth Pop with 4 on the Floor',artist:'Mesostic',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Synth_pop_with_4_on_the_floor.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Synth_pop_with_4_on_the_floor.ogg'},
+        {title:'Thoughtness',artist:'Kian Moretz',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Thoughtness.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Thoughtness.ogg'}]},
+      { name:'ERIC // SIGNAL DRIFT',dj:'ERIC',style:'AMBIENT / DRONE / MINIMAL / ATMOSPHERIC EXPERIMENTAL',tracks:[
+        {title:'Foggy Trees',artist:'John Bartmann',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/John_Bartmann_-_foggy-trees-master.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:John_Bartmann_-_foggy-trees-master.ogg'},
+        {title:'Lo-Fi Space Ambient Drone Music (1 Hour)',artist:'Forgotten Dawn',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Lo-Fi_Space_Ambient_Drone_Music_-_1_Hour.webm',license:'CC BY 4.0',source:'https://commons.wikimedia.org/wiki/File:Lo-Fi_Space_Ambient_Drone_Music_-_1_Hour.webm'}]}
     ];
 
     let currentPlaylistIdx = Math.floor(Math.random() * PLAYLISTS.length);
     let currentTrackIdx = 0;
     let isPlayingMusic = false;
-    let audioCtx = null;
-    let musicInterval = null;
     let customExternalPlaylistUrl = '';
     let currentRoom = 'counter';
     let roomAssignments = { counter: [], listening: [], lounge: [], smoking: [] };
-
-    function toggleMusicPlayback(forceState = null) {
-      if (typeof forceState === 'boolean') {
-        isPlayingMusic = forceState;
-      } else {
-        isPlayingMusic = !isPlayingMusic;
-      }
-
+    const ppacAudio = new Audio();
+    ppacAudio.preload = 'none';
+    ppacAudio.addEventListener('ended', () => stepTrack(1, true));
+    ppacAudio.addEventListener('error', () => {
+      isPlayingMusic = false;
       const btn = document.getElementById('btn-toggle-play');
-      if (btn) btn.textContent = isPlayingMusic ? 'PAUSE' : 'PLAY';
-
-      if (musicInterval) {
-        clearInterval(musicInterval);
-        musicInterval = null;
-      }
-
-      if (isPlayingMusic) {
-        try {
-          if (!audioCtx) {
-            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-            audioCtx = new AudioContextClass();
-          }
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-
-          const notes = [110, 130.81, 146.83, 164.81, 196];
-          let step = 0;
-          const playPulse = () => {
-            if (!audioCtx || !isPlayingMusic) return;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = currentPlaylistIdx % 2 === 0 ? 'triangle' : 'sine';
-            const freq = notes[(step + currentTrackIdx) % notes.length];
-            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-            gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.08);
-            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.65);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.7);
-            step += 1;
-          };
-          playPulse();
-          musicInterval = setInterval(playPulse, 750);
-        } catch {
-          // 忽略瀏覽器音訊受限
-        }
-      }
+      if (btn) btn.textContent = 'PLAY';
+      const title = document.getElementById('track-title');
+      if (title) title.textContent = 'SOURCE ERROR — NEXT TRACK';
+    });
+    function toggleMusicPlayback(forceState = null) {
+      const shouldPlay = typeof forceState === 'boolean' ? forceState : !isPlayingMusic;
+      if (!shouldPlay) { ppacAudio.pause(); isPlayingMusic = false; document.getElementById('btn-toggle-play').textContent = 'PLAY'; return; }
+      const track = PLAYLISTS[currentPlaylistIdx].tracks[currentTrackIdx];
+      if (ppacAudio.src !== track.url) ppacAudio.src = track.url;
+      ppacAudio.play().then(() => { isPlayingMusic = true; document.getElementById('btn-toggle-play').textContent = 'PAUSE'; }).catch(() => {
+        isPlayingMusic = false; document.getElementById('btn-toggle-play').textContent = 'PLAY';
+        document.getElementById('track-title').textContent = 'PLAYBACK BLOCKED — TRY AGAIN';
+      });
     }
-
     function shufflePlaylist() {
-      if (PLAYLISTS.length > 1) {
-        let nextIdx = Math.floor(Math.random() * PLAYLISTS.length);
-        if (nextIdx === currentPlaylistIdx) nextIdx = (currentPlaylistIdx + 1) % PLAYLISTS.length;
-        currentPlaylistIdx = nextIdx;
-      }
-      currentTrackIdx = 0;
-      renderMusicPanel();
+      let idx = Math.floor(Math.random() * PLAYLISTS.length);
+      if (PLAYLISTS.length > 1 && idx === currentPlaylistIdx) idx = (idx + 1) % PLAYLISTS.length;
+      currentPlaylistIdx = idx; currentTrackIdx = Math.floor(Math.random() * PLAYLISTS[idx].tracks.length);
+      ppacAudio.pause(); isPlayingMusic = false; renderMusicPanel();
     }
-
-    function stepTrack(delta) {
+    function stepTrack(delta, autoplay = isPlayingMusic) {
       const tracks = PLAYLISTS[currentPlaylistIdx].tracks;
       currentTrackIdx = (currentTrackIdx + delta + tracks.length) % tracks.length;
-      renderMusicPanel();
+      ppacAudio.pause(); isPlayingMusic = false; renderMusicPanel(); if (autoplay) toggleMusicPlayback(true);
     }
-
     function renderMusicPanel() {
-      const pl = PLAYLISTS[currentPlaylistIdx];
+      const pl = PLAYLISTS[currentPlaylistIdx], track = pl.tracks[currentTrackIdx];
       document.getElementById('playlist-name').textContent = pl.name;
-      document.getElementById('track-title').textContent = pl.tracks[currentTrackIdx];
+      document.getElementById('track-title').textContent = track.title + ' — ' + track.artist;
       document.getElementById('btn-toggle-play').textContent = isPlayingMusic ? 'PAUSE' : 'PLAY';
-      const extLink = document.getElementById('link-external-playlist');
-      const activeUrl = customExternalPlaylistUrl || pl.url;
-      extLink.href = activeUrl;
+      const link = document.getElementById('link-external-playlist');
+      link.href = track.source; link.textContent = track.license + ' // SOURCE & LICENSE ↗';
+      link.title = 'Artist: ' + track.artist + ' | License: ' + track.license;
     }
 
     /**
@@ -2551,17 +2495,7 @@
     document.getElementById('btn-prev-track').addEventListener('click', () => stepTrack(-1));
     document.getElementById('btn-next-track').addEventListener('click', () => stepTrack(1));
     document.getElementById('btn-toggle-play').addEventListener('click', () => toggleMusicPlayback());
-    document.getElementById('btn-save-external-url').addEventListener('click', () => {
-      const val = document.getElementById('input-external-playlist-url').value.trim();
-      if (!val) {
-        customExternalPlaylistUrl = '';
-      } else if (/^https?:\/\//i.test(val)) {
-        customExternalPlaylistUrl = val;
-      } else {
-        customExternalPlaylistUrl = `https://${val}`;
-      }
-      renderMusicPanel();
-    });
+
 
     document.getElementById('btn-open-poker-log').addEventListener('click', openPokerLogInDialogue);
 
