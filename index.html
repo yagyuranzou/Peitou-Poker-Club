@@ -830,43 +830,118 @@
     /**
      * 3. 播放清單與合成音效（Web Audio API）
      */
+    const commonsTrack = (title, artist, file) => ({
+      title, artist,
+      url: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/' + encodeURIComponent(file),
+      license: 'See source page',
+      source: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file)
+    });
     const PLAYLISTS = [
       { name:'UNDERGROUND RAP // 140 BPM',dj:'Ranzou',style:'HIP-HOP / DRILL / UNDERGROUND RAP',tracks:[
-        {title:'Friendly Evil Gangsta Synth Hip Hop',artist:'Mesostic',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Friendly_Evil_Gangsta_Synth_Hip_Hop.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Friendly_Evil_Gangsta_Synth_Hip_Hop.ogg'},
-        {title:'Lofi Hip Hop Upbeat',artist:'Raspberrymusic',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Raspberrymusic_-_Lofi_Hip_Hop_Upbeat.ogg',license:'CC BY 4.0',source:'https://commons.wikimedia.org/wiki/File:Raspberrymusic_-_Lofi_Hip_Hop_Upbeat.ogg'},
-        {title:'Friend to friend',artist:'Loyalty Freak Music',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Loyalty_Freak_Music_-_02_-_Friend_to_friend.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Loyalty_Freak_Music_-_02_-_Friend_to_friend.ogg'},
-        {title:'Harsh Love',artist:'Loyalty Freak Music',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Loyalty_Freak_Music_-_13_-_Harsh_Love.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Loyalty_Freak_Music_-_13_-_Harsh_Love.ogg'}]},
-      { name:'ELECTRONIC // BITPOP',dj:'C',style:'ELECTRONIC',tracks:[
-        {title:'Synth Pop with 4 on the Floor',artist:'Mesostic',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Synth_pop_with_4_on_the_floor.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Synth_pop_with_4_on_the_floor.ogg'},
-        {title:'1984',artist:'Frank Schroeter',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/1984_by_Frank_Schroeter.ogg',license:'CC BY 4.0',source:'https://commons.wikimedia.org/wiki/File:1984_by_Frank_Schroeter.ogg'},
-        {title:'Algorithm',artist:'Jason Shaw / Audionautix',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Audionautix-com-ccby-algorithm.mp3',license:'CC BY 3.0 (credit music by audionautix.com)',source:'https://commons.wikimedia.org/wiki/File:Audionautix-com-ccby-algorithm.mp3'},
-        {title:'Beat electronic',artist:'beat',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Beat_electronic.ogg',license:'Public Domain',source:'https://commons.wikimedia.org/wiki/File:Beat_electronic.ogg'}]},
-      { name:'DARK ELECTRONIC // INDUSTRIAL',dj:'Occult',style:'DARK ELECTRONIC / INDUSTRIAL',tracks:[
-        {title:'Everyone',artist:'Loyalty Freak Music',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Loyalty_Freak_Music_-_06_-_Everyone.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Loyalty_Freak_Music_-_06_-_Everyone.ogg'},
-        {title:'Hard Bounce',artist:'Jason Shaw / Audionautix',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Audionautix-com-ccby-hardbounce.mp3',license:'CC BY 3.0 (attribution)',source:'https://commons.wikimedia.org/wiki/File:Audionautix-com-ccby-hardbounce.mp3'},
-        {title:'Silence — Electro 2',artist:'Silence',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/08-Silence-Electro_2_(LAL).ogg',license:'Free Art License',source:'https://commons.wikimedia.org/wiki/File:08-Silence-Electro_2_(LAL).ogg'},
-        {title:'Night Break',artist:'Kevin MacLeod',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Night_Break_(ISRC_USUAN1100380).mp3',license:'CC BY 3.0 (attribution)',source:'https://commons.wikimedia.org/wiki/File:Night_Break_(ISRC_USUAN1100380).mp3'}]},
-      { name:'SYNTH & CLUB // ARPEGGIO',dj:'K-USG',style:'SYNTH / CLUB ELECTRONIC',tracks:[
-        {title:'Arpeggio Dreamer',artist:'dolphinana',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Arpeggio_Dreamer.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Arpeggio_Dreamer.ogg'},
-        {title:'Synth Pop with 4 on the Floor',artist:'Mesostic',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Synth_pop_with_4_on_the_floor.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Synth_pop_with_4_on_the_floor.ogg'},
-        {title:'Far Away',artist:'DOS-88',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/DOS-88_-_Far_Away.opus',license:'CC BY 3.0',source:'https://commons.wikimedia.org/wiki/File:DOS-88_-_Far_Away.opus'},
-        {title:'Driving to the Night',artist:'Frank Schroeter',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Driving_to_the_Night_by_Frank_Schroeter.ogg',license:'CC BY 4.0',source:'https://commons.wikimedia.org/wiki/File:Driving_to_the_Night_by_Frank_Schroeter.ogg'}]},
-      { name:'ROCK // POST-ROCK',dj:'TKSE',style:'ROCK / POST-ROCK',tracks:[
-        {title:'Pop Rock',artist:'Wiki Learning Tec de Monterrey',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Pop_rock.ogg',license:'Free use (Wikimedia VRT)',source:'https://commons.wikimedia.org/wiki/File:Pop_rock.ogg'},
-        {title:'Broken Radio (Post-Rock)',artist:'Done with fish',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Done_with_fish_-_Broken_Radio_(post-rock).opus',license:'CC BY 3.0',source:'https://commons.wikimedia.org/wiki/File:Done_with_fish_-_Broken_Radio_(post-rock).opus'},
-        {title:'Blues Rock',artist:'Wiki Learning Tec de Monterrey',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Blues_Rock.ogg',license:'Free use (Wikimedia VRT)',source:'https://commons.wikimedia.org/wiki/File:Blues_Rock.ogg'},
-        {title:'Sax, Rock, and Roll',artist:'Kevin MacLeod',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Kevin_MacLeod_-_Sax,_Rock,_and_Roll.ogg',license:'CC BY 3.0 (attribution)',source:'https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Sax,_Rock,_and_Roll.ogg'}]},
-      { name:'POP // SYNTH POP',dj:'LY#13',style:'POP / SYNTH POP',tracks:[
-        {title:'Synth Pop with 4 on the Floor',artist:'Mesostic',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Synth_pop_with_4_on_the_floor.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Synth_pop_with_4_on_the_floor.ogg'},
-        {title:'Shoepop',artist:'Loyalty Freak Music',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Loyalty_Freak_Music_-_09_-_Shoepop.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Loyalty_Freak_Music_-_09_-_Shoepop.ogg'},
-        {title:'1984',artist:'Frank Schroeter',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/1984_by_Frank_Schroeter.ogg',license:'CC BY 4.0',source:'https://commons.wikimedia.org/wiki/File:1984_by_Frank_Schroeter.ogg'},
-        {title:'Night Break',artist:'Kevin MacLeod',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Night_Break_(ISRC_USUAN1100380).mp3',license:'CC BY 3.0 (attribution)',source:'https://commons.wikimedia.org/wiki/File:Night_Break_(ISRC_USUAN1100380).mp3'}]},
+        commonsTrack('Audial - Arabian Riches','Audial','Audial - Arabian Riches.ogg'),
+        commonsTrack('Ugly Knuckle Butt','Bobby Jimmy and the Critters','Bobby Jimmy and the Critters - Ugly Knuckle Butt.ogg'),
+        commonsTrack('Bookworm','Wikimedia Commons contributor','Bookworm.ogg'),
+        commonsTrack('Fake Mustache','Wikimedia Commons contributor','Fake Mustache.ogg'),
+        commonsTrack('Happy','Wikimedia Commons contributor','Happy.ogg'),
+        commonsTrack('I Have Too Many Feelings','Wikimedia Commons contributor','I Have Too Many Feelings.ogg'),
+        commonsTrack('The Hunt Is On (Hunter x Hunter Bump)','Offbeatninja','Offbeatninja - The Hunt Is On ( Hunter X Hunter Bump ).ogg'),
+        commonsTrack('Lofi Hip Hop Upbeat','Raspberrymusic','Raspberrymusic - Lofi Hip Hop Upbeat.ogg'),
+        commonsTrack('Mocassins','Razrfish','Razrfish - Mocassins.opus'),
+        commonsTrack('Sad Ending','Wikimedia Commons contributor','Sad Ending.ogg'),
+        commonsTrack('Calm (Cloud Rap Instrumental)','Soulker','Soulker - Calm (Cloud Rap Instrumental).opus'),
+        commonsTrack('Clouds (Cloud Rap Instrumental)','Soulker','Soulker - Clouds (Cloud Rap Instrumental).opus'),
+        commonsTrack('Memories (Cloud Rap Instrumental)','Soulker','Soulker - Memories (Cloud Rap Instrumental Xavier Wulf Type Beat).opus')
+      ]},
+      { name:'ELECTRONIC // BITPOP',dj:'C',style:'ELECTRONIC / IDM / SYNTH',tracks:[
+        commonsTrack('Erkenntnis','coinside','01 Erkenntnis.coinside.ogg'),
+        commonsTrack('Uvertura','Wikimedia Commons contributor','01-uvertura.opus'),
+        commonsTrack('V zvezdnom vihre','Wikimedia Commons contributor','04-v-zvezdnom-vihre.opus'),
+        commonsTrack('David Bowman se fue del Tiempo','Wikimedia Commons contributor','08 - David Bowman se fue del Tiempo.ogg'),
+        commonsTrack('Angel of New Life','Wikimedia Commons contributor','10-angel-of-new-life.opus'),
+        commonsTrack('To the Ghostly Light','Wikimedia Commons contributor','12-to-the-ghostly-light.opus'),
+        commonsTrack('200 Minutes','Wikimedia Commons contributor','15-200-minutes.opus'),
+        commonsTrack('Dream','Wikimedia Commons contributor','19-dream.opus'),
+        commonsTrack('Knot','Wikimedia Commons contributor','23-knot.opus'),
+        commonsTrack('Continuation of Yourself','Wikimedia Commons contributor','24-continuation-of-yourself.opus'),
+        commonsTrack('Impossible Your Way','Wikimedia Commons contributor','27-impossible-your-way.opus'),
+        commonsTrack('Winter','Wikimedia Commons contributor','31-winter.opus'),
+        commonsTrack('House Music Demo','Wikimedia Commons contributor','House Music Demo.ogg')
+      ]},
+      { name:'DARK ELECTRONIC // INDUSTRIAL',dj:'Occult',style:'DARK ELECTRONIC / INDUSTRIAL / EBM',tracks:[
+        commonsTrack('Industrial (Midtempo Dark Techno)','MokkaMusic','MokkaMusic - Industrial (Midtempo Dark Techno).opus'),
+        commonsTrack('In a Heartbeat','Kevin MacLeod','In a Heartbeat (ISRC USUAN1100197).mp3'),
+        commonsTrack('A.I. (Cyberpunk Energetic)','Infraction','Infraction – A.I. (Cyberpunk Energetic).opus'),
+        commonsTrack('Behind (Cyberpunk Future Electro)','Infraction','Infraction – Behind (Cyberpunk Future Electro).opus'),
+        commonsTrack('No Escape (Cyberpunk Dynamic Dark Sport)','Infraction','Infraction – No Escape (Cyberpunk-Dynamic-Dark-Sport style).opus'),
+        commonsTrack('The Shining','Mezhdunami','Mezhdunami - The Shining.oga'),
+        commonsTrack('Insane','Wikimedia Commons contributor','Insane.ogg'),
+        commonsTrack('Dig Monkey','Magnetic Myths','Magnetic Myths - Dig monkey.wav'),
+        commonsTrack('Red Sleeves','Magnetic Myths','Magnetic Myths - Red Sleaves.wav'),
+        commonsTrack('Sashasonjon','Jon Appleton','Jon Appleton - Sashasonjon.oga'),
+        commonsTrack('Metal Trance','Damiano Baldoni','Damiano Baldoni - Metal Trance.ogg'),
+        commonsTrack('Dub Techno (Live Session)','Oskars Upenieks','Dub Techno music.opus'),
+        commonsTrack('Night Break','Kevin MacLeod','Night Break (ISRC USUAN1100380).mp3')
+      ]},
+      { name:'SYNTH & CLUB // ARPEGGIO',dj:'K-USG',style:'SYNTH / CLUB / HOUSE / DRUM & BASS',tracks:[
+        commonsTrack('Sea of Love','Housemouse','Housemouse - Sea Of Love (feat. Miss Sparx).ogg'),
+        commonsTrack('Hustla Flow','PETO','Hustla Flow （三维模型Part2） - PETO.ogg'),
+        commonsTrack('I Got an A!','PETO','I got a A!（奔驰） - PETO.ogg'),
+        commonsTrack('Ice On Me','PETO','Ice On me（钻石） - PETO.ogg'),
+        commonsTrack('JAMECA TIME','PETO','JAMECA TIME （香蕉） - PETO.ogg'),
+        commonsTrack('JingYong','PETO','JingYong（快递） - PETO.ogg'),
+        commonsTrack('Mandem','JXEY','JXEY – Mandem (bru-c x drum and bass type beat).opus'),
+        commonsTrack('Liquid Drum and Bass','Wikimedia Commons contributor','Liquid Drum And Bass.wav'),
+        commonsTrack('Dance in the Dancingzone','LyroG','LyroG - Dance in the Dancingzone.ogg'),
+        commonsTrack('Dancing on the Stratosphere','LyroG','LyroG - Dancing on the Stratosphere.ogg'),
+        commonsTrack('Walking in Vain','LyroG','LyroG - Walikng in Vain.ogg'),
+        commonsTrack('Solarity (Acid-Techno)','MJ-PIA','MJ-PIA - Solarity (Acid-Techno).ogg'),
+        commonsTrack('Play Techno','Play House','Play Techno.ogg')
+      ]},
+      { name:'ROCK // POST-ROCK',dj:'TKSE',style:'ROCK / POST-ROCK / NOISE ROCK',tracks:[
+        commonsTrack('To Be Like a Chased Rabbit','Alpha Hydrae','Alpha Hydrae - 01 - To be like a chased rabbit.ogg'),
+        commonsTrack('Paix','Alpha Hydrae','Alpha Hydrae - 03 - Paix.ogg'),
+        commonsTrack('All You Need Is Noise','Alpha Hydrae','Alpha Hydrae - 04 - All you need is noise.ogg'),
+        commonsTrack('Histoire de fantome chinois V','Alpha Hydrae','Alpha Hydrae - 05 - Histoire de fantome chinois V.ogg'),
+        commonsTrack('Amour','Alpha Hydrae','Alpha Hydrae - 06 - Amour.ogg'),
+        commonsTrack('Feet Gone Wild','Alpha Hydrae','Alpha Hydrae - 07 - Feet gone wild.ogg'),
+        commonsTrack('Une copie dune copie dune copie','Alpha Hydrae','Alpha Hydrae - 07 - Une copie dune copie dune copie.ogg'),
+        commonsTrack('Respect','Alpha Hydrae','Alpha Hydrae - 08 - Respect (audio).ogg'),
+        commonsTrack('Il y a du bruit partout','Alpha Hydrae','Alpha Hydrae - 09 - Il y a du bruit partout.ogg'),
+        commonsTrack('Ce qui traverse','Alpha Hydrae','Alpha Hydrae - 10 - Ce qui traverse.ogg'),
+        commonsTrack('Keratine rust and clear soul','Alpha Hydrae','Alpha Hydrae - 11 - Keratine rust and clear soul.ogg'),
+        commonsTrack('Looping','Alpha Hydrae','Alpha Hydrae - 12 - Looping.ogg'),
+        commonsTrack('Six jours sans pluie','Alpha Hydrae','Alpha Hydrae - 13 - Six jours sans pluie.ogg')
+      ]},
+      { name:'POP // SYNTH POP',dj:'LY#13',style:'POP / SYNTH POP / INDIE ELECTRO',tracks:[
+        commonsTrack('Memory Bank','Airglow','Airglow - 01 - Memory Bank.ogg'),
+        commonsTrack('Cepheid Disk','Airglow','Airglow - 02 - Cepheid Disk.ogg'),
+        commonsTrack('Electrifying Landscape','Airglow','Airglow - 03 - Electrifying Landscape.ogg'),
+        commonsTrack('Blueshift','Airglow','Airglow - 04 - Blueshift.ogg'),
+        commonsTrack('Far Apart','Airglow','Airglow - 05 - Far Apart.ogg'),
+        commonsTrack('Lisa','Airglow','Airglow - 06 - Lisa.ogg'),
+        commonsTrack('New Touch','Airglow','Airglow - 07 - New Touch.ogg'),
+        commonsTrack('Spliff and Wesson','Airglow','Airglow - 08 - Spliff and Wesson.ogg'),
+        commonsTrack('Innermission','Airglow','Airglow - 09 - Innermission.ogg'),
+        commonsTrack('System Shutdown','Airglow','Airglow - 10 - System Shutdown.ogg'),
+        commonsTrack('Lucidity','Soft and Furious','Soft and Furious - 03 - Lucidity.ogg'),
+        commonsTrack('Post Yes','Soft and Furious','Soft and Furious - 03 - Post Yes.ogg'),
+        commonsTrack('Violet Son','Soft and Furious','Soft and Furious - 03 - Violet Son.ogg')
+      ]},
       { name:'SIGNAL DRIFT // AMBIENT',dj:'ERIC',style:'AMBIENT / DRONE / MINIMAL / ATMOSPHERIC EXPERIMENTAL',tracks:[
-        {title:'Foggy Trees',artist:'John Bartmann',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/John_Bartmann_-_foggy-trees-master.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:John_Bartmann_-_foggy-trees-master.ogg'},
-        {title:'Ambient Voyager',artist:'Zeropage',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Ambient_Voyager_by_Zeropage.ogg',license:'CC BY 3.0',source:'https://commons.wikimedia.org/wiki/File:Ambient_Voyager_by_Zeropage.ogg'},
-        {title:'Ambient Dance',artist:'Zeropage',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Ambient_Dance_by_Zeropage.ogg',license:'CC BY 3.0',source:'https://commons.wikimedia.org/wiki/File:Ambient_Dance_by_Zeropage.ogg'},
-        {title:'Promise',artist:'Keith Adler',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Promise.ogg',license:'Public Domain',source:'https://commons.wikimedia.org/wiki/File:Promise.ogg'},
-        {title:'Winterstorm I',artist:'Kjartan Abel',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Winterstorm-I-by-Kjartan-Abel.ogg',license:'CC BY-SA 4.0',source:'https://commons.wikimedia.org/wiki/File:Winterstorm-I-by-Kjartan-Abel.ogg'}]}
+        commonsTrack('Galactic Ambient','AI-EmeraldApple','AI-EmeraldApple - Galactic Ambient (Scifi Ambient Music with AI Art Showcase - Lost Among the Vast Galaxy).opus'),
+        commonsTrack('Deep (Dark Ambient)','Alex-Productions','Alex-Productions - Deep (Dark Ambient Background music).oga'),
+        commonsTrack('Ambient','Brenticus','Brenticus - Ambient.ogg'),
+        commonsTrack('Zero Point','Dreamstate Logic','Dreamstate Logic - Zero Point (space ambient, dark ambient).ogg'),
+        commonsTrack('Ambient','Execration','Execration - Ambient.ogg'),
+        commonsTrack('Lost in the Freezing Fog','Fingers In The Noise','Fingers In The Noise - Lost in the Freezing Fog.ogg'),
+        commonsTrack('Cascade','Hoving ft Laniakea','Hoving ft Laniakea - Cascade (Ambient).opus'),
+        commonsTrack('Homesick','IndusTree','IndusTree-Homesick.ogg'),
+        commonsTrack('A Slow Ambient Subtle Melancholic Track','Oleg Mazur','Memory - A Slow Ambient Subtle Melancholic Track - by Oleg Mazur.ogg'),
+        commonsTrack('Science Fiction','Pim Philips','Pim Philips – Science Fiction.opus'),
+        commonsTrack('Aurora','Scott Buckley','Scott Buckley - Aurora.mp3'),
+        commonsTrack('The Distant Sun (Monomyth 1)','Scott Buckley','Scott Buckley - The Distant Sun (Monomyth 1).oga'),
+        commonsTrack('The Old Ones','Scott Buckley','Scott Buckley - The Old Ones.oga')
+      ]}
     ];
 
     // 播放清單必須與聆聽室 DJ 台上角色一致；初始值僅作尚未進房時的 fallback。
