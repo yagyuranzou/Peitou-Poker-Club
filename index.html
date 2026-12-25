@@ -317,6 +317,8 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="min-w-0">
             <div class="text-xs text-[#66f0ff]">
+              DJ: <span id="playlist-dj-name" class="font-bold text-[#66f0ff]">---</span>
+              <span class="mx-1 text-[#1b5e2e]">/</span>
               PLAYLIST: <span id="playlist-name" class="font-bold text-[#ffb000]">---</span>
             </div>
             <div id="track-title" class="text-sm font-bold glow truncate mt-0.5">---</div>
@@ -866,12 +868,23 @@
       ly13: 'LY#13',
       eric: 'ERIC'
     };
-    function syncListeningDj(charsInRoom) {
-      if (!Array.isArray(charsInRoom) || charsInRoom.length === 0) return;
-      // 目前場景 avatarSlots 的第一個角色即 DJ 台視覺位置上的主角色。
-      const stageCharacter = charsInRoom[0];
+    function getListeningStageDj(charsInRoom) {
+      if (!Array.isArray(charsInRoom) || charsInRoom.length === 0) return null;
+      const slots = ROOM_CONFIG.listening.avatarSlots;
+      // DJ 台位於場景上方中央；以 avatar slot 與 DJ 台中心的距離決定真正站台者。
+      const deckX = 48, deckY = 34;
+      let best = null, bestDistance = Infinity;
+      charsInRoom.forEach((character, index) => {
+        const slot = slots[index % slots.length];
+        const x = parseFloat(slot.left), y = parseFloat(slot.top);
+        const distance = Math.hypot(x - deckX, y - deckY);
+        if (distance < bestDistance) { bestDistance = distance; best = character; }
+      });
+      return best;
+    }
+    function syncListeningDj(stageCharacter) {
+      if (!stageCharacter) return;
       const djName = DJ_PLAYLIST_BY_CHARACTER[stageCharacter.id];
-      if (!djName) return;
       const matchedIdx = PLAYLISTS.findIndex(pl => pl.dj === djName);
       if (matchedIdx < 0) return;
       if (matchedIdx !== currentPlaylistIdx) {
@@ -880,6 +893,8 @@
         currentPlaylistIdx = matchedIdx;
         currentTrackIdx = 0;
       }
+      const djLabel = document.getElementById('playlist-dj-name');
+      if (djLabel) djLabel.textContent = stageCharacter.name;
     }
     let isPlayingMusic = false;
     let customExternalPlaylistUrl = '';
@@ -1485,8 +1500,9 @@
         charsInRoom = roomAssignments[roomId] || [];
       }
 
+      const stageDj = roomId === 'listening' ? getListeningStageDj(charsInRoom) : null;
       if (roomId === 'listening') {
-        syncListeningDj(charsInRoom);
+        syncListeningDj(stageDj);
         renderMusicPanel();
       }
 
@@ -1502,11 +1518,13 @@
 
       const avatarsHtml = charsInRoom.map((charObj, i) => {
         const slot = cfg.avatarSlots[i % cfg.avatarSlots.length];
+        const isStageDj = roomId === 'listening' && stageDj && charObj.id === stageDj.id;
         const isOrange = roomId === 'office' || Boolean(charObj.isHidden);
         return `
           <button
             type="button"
             class="avatar-token ${isOrange ? 'office-token' : ''}"
+            ${isStageDj ? 'data-stage-dj="true" title="CURRENT DJ — PLAYLIST MATCHED"' : ''}
             style="left:${slot.left};top:${slot.top};transform:translate(-50%, -50%);"
             data-char-id="${charObj.id}"
             aria-label="與角色交談"
