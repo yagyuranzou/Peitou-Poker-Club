@@ -317,8 +317,6 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="min-w-0">
             <div class="text-xs text-[#66f0ff]">
-              DJ: <span id="playlist-dj-name" class="font-bold text-[#66f0ff]">---</span>
-              <span class="mx-1 text-[#1b5e2e]">/</span>
               PLAYLIST: <span id="playlist-name" class="font-bold text-[#ffb000]">---</span>
             </div>
             <div id="track-title" class="text-sm font-bold glow truncate mt-0.5">---</div>
@@ -833,25 +831,25 @@
      * 3. 播放清單與合成音效（Web Audio API）
      */
     const PLAYLISTS = [
-      { name:'RANZOU // UNDERGROUND RAP',dj:'Ranzou',style:'HIP-HOP / DRILL / UNDERGROUND RAP',tracks:[
+      { name:'UNDERGROUND RAP // 140 BPM',dj:'Ranzou',style:'HIP-HOP / DRILL / UNDERGROUND RAP',tracks:[
         {title:'Cloud Rap Beat (140 BPM)',artist:'Zanahary',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Cloud_rap_beat.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Cloud_rap_beat.ogg'},
         {title:'Friendly Evil Gangsta Synth Hip Hop — Drum Stem',artist:'Mesostic',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Stem_3_from_%22Friendly_Evil_Gangsta_Synth_Hip_Hop%22_for_remixing.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Stem_3_from_%22Friendly_Evil_Gangsta_Synth_Hip_Hop%22_for_remixing.ogg'}]},
-      { name:'C // ELECTRONIC',dj:'C',style:'ELECTRONIC',tracks:[
+      { name:'ELECTRONIC // BITPOP',dj:'C',style:'ELECTRONIC',tracks:[
         {title:'Synth Pop with 4 on the Floor',artist:'Mesostic',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Synth_pop_with_4_on_the_floor.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Synth_pop_with_4_on_the_floor.ogg'},
         {title:'Bitpop',artist:'Laurel Wreath of Victors',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Bitpop.wav',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Bitpop.wav'}]},
-      { name:'OCCULT // DARK ELECTRONIC',dj:'Occult',style:'DARK ELECTRONIC / INDUSTRIAL',tracks:[
+      { name:'DARK ELECTRONIC // INDUSTRIAL',dj:'Occult',style:'DARK ELECTRONIC / INDUSTRIAL',tracks:[
         {title:'Everyone',artist:'Loyalty Freak Music',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Loyalty_Freak_Music_-_06_-_Everyone.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Loyalty_Freak_Music_-_06_-_Everyone.ogg'},
         {title:'Hard Bounce',artist:'Jason Shaw / Audionautix',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Audionautix-com-ccby-hardbounce.mp3',license:'CC BY 3.0 (attribution)',source:'https://commons.wikimedia.org/wiki/File:Audionautix-com-ccby-hardbounce.mp3'}]},
-      { name:'K-USG // SYNTH & CLUB',dj:'K-USG',style:'SYNTH / CLUB ELECTRONIC',tracks:[
+      { name:'SYNTH & CLUB // ARPEGGIO',dj:'K-USG',style:'SYNTH / CLUB ELECTRONIC',tracks:[
         {title:'Arpeggio Dreamer',artist:'dolphinana',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Arpeggio_Dreamer.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Arpeggio_Dreamer.ogg'},
         {title:'126 Cha Cha Loop',artist:'Bauchamp',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Bauchamp_-_126_cha_cha_loop.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Bauchamp_-_126_cha_cha_loop.ogg'}]},
-      { name:'TKSE // ROCK',dj:'TKSE',style:'ROCK / POST-ROCK',tracks:[
+      { name:'ROCK // POST-ROCK',dj:'TKSE',style:'ROCK / POST-ROCK',tracks:[
         {title:'Pop Rock',artist:'Wiki Learning Tec de Monterrey',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Pop_rock.ogg',license:'See Commons file license',source:'https://commons.wikimedia.org/wiki/File:Pop_rock.ogg'},
         {title:'Broken Radio (Post-Rock)',artist:'Done with fish',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Done_with_fish_-_Broken_Radio_%28post-rock%29.opus',license:'CC BY 3.0',source:'https://commons.wikimedia.org/wiki/File:Done_with_fish_-_Broken_Radio_%28post-rock%29.opus'}]},
-      { name:'LY#13 // POP',dj:'LY#13',style:'POP / SYNTH POP',tracks:[
+      { name:'POP // SYNTH POP',dj:'LY#13',style:'POP / SYNTH POP',tracks:[
         {title:'Synth Pop with 4 on the Floor',artist:'Mesostic',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Synth_pop_with_4_on_the_floor.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Synth_pop_with_4_on_the_floor.ogg'},
         {title:'Thoughtness',artist:'Kian Moretz',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Thoughtness.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Thoughtness.ogg'}]},
-      { name:'ERIC // SIGNAL DRIFT',dj:'ERIC',style:'AMBIENT / DRONE / MINIMAL / ATMOSPHERIC EXPERIMENTAL',tracks:[
+      { name:'SIGNAL DRIFT // AMBIENT',dj:'ERIC',style:'AMBIENT / DRONE / MINIMAL / ATMOSPHERIC EXPERIMENTAL',tracks:[
         {title:'Foggy Trees',artist:'John Bartmann',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/John_Bartmann_-_foggy-trees-master.ogg',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:John_Bartmann_-_foggy-trees-master.ogg'},
         {title:'Lo-Fi Space Ambient Drone Music (1 Hour)',artist:'Forgotten Dawn',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Lo-Fi_Space_Ambient_Drone_Music_-_1_Hour.webm',license:'CC BY 4.0',source:'https://commons.wikimedia.org/wiki/File:Lo-Fi_Space_Ambient_Drone_Music_-_1_Hour.webm'}]}
     ];
@@ -893,8 +891,6 @@
         currentPlaylistIdx = matchedIdx;
         currentTrackIdx = 0;
       }
-      const djLabel = document.getElementById('playlist-dj-name');
-      if (djLabel) djLabel.textContent = stageCharacter.name;
     }
     let isPlayingMusic = false;
     let customExternalPlaylistUrl = '';
